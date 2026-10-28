@@ -418,7 +418,9 @@ interval is the true positions minus the arm (95%). The e values of the shared a
 - **The truth sits at a noise floor.** Its fresh worst cut is 0.143 to 0.145 on every family, and its coarse one 0.051
   to 0.053: the same number whatever W is, which is what the sampling noise of A around the true P gives. Fitted
   positions can go below that floor (hard EM reaches 0.040 on sbm5) because they are chosen on the same edges and
-  absorb part of the noise. Point assignments overfit the cut, not only soft ones.
+  absorb part of the noise. Point assignments overfit the cut, not only soft ones. *Correction (the interval test below):* the larger cause is
+  that the cut is taken over cells, and fitted arms put their nodes in far fewer cells (hard EM on sbm5 uses 5), so
+  their worst cut ranges over far fewer sets.
 - **The cut norm does separate bad orderings from good ones.** The truth is far below the degree, Fiedler and angular
   ranks wherever they are poor (−0.13 to −0.27 fresh), and the Spearman correlation between worst cut and e across the
   point arms is positive on every seed (sbm5 +0.68, ring +0.36 to +0.39, smooth_decay +0.71 to +0.82, powerlaw +0.32 to
@@ -505,6 +507,48 @@ remove one or both parts of that.
 - **Also reported:** e of each arm, and the Spearman correlation between each measure and e across the point arms on
   each seed (descriptive).
 - **Smoke test.** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
+
+**Results (2026-10-28).** Mean over 3 seeds; intervals are the truth minus the arm (95%). Interval cut relative to
+observed pairs × density; held-out cut relative to hidden pairs × density.
+
+| Family | Truth: interval / held-out | Truth − hard EM: interval | Truth − soft EM argmax: interval | Truth − hard EM: held-out | Truth − soft EM argmax: held-out | Verdict: interval / held-out |
+|---|---|---|---|---|---|---|
+| sbm5 | 0.039 / 0.107 | +0.003 [−0.000, +0.006] | −0.002 [−0.004, +0.001] | +0.013 [+0.006, +0.020] | +0.012 [+0.010, +0.015] | mixed / fails |
+| ring | 0.040 / 0.128 | −0.046 [−0.071, −0.021] | −0.003 [−0.009, +0.003] | −0.012 [−0.050, +0.027] | +0.004 [−0.020, +0.029] | mixed / mixed |
+| smooth_decay | 0.039 / 0.122 | −0.034 [−0.049, −0.019] | −0.014 [−0.025, −0.002] | −0.006 [−0.022, +0.010] | −0.011 [−0.023, +0.002] | **correct** / mixed |
+| powerlaw | 0.040 / 0.113 | +0.003 [−0.006, +0.013] | −0.015 [−0.025, −0.005] | −0.028 [−0.045, −0.011] | −0.039 [−0.057, −0.020] | mixed / mixed |
+
+- **Intervals lower the floor and fix most of the ranking, but not all of it.** The truth's worst cut falls from 0.144
+  (any subset) to 0.039 to 0.040 (intervals), and the truth is no longer above hard EM or soft EM, argmax on any
+  family. It ranks points correctly on smooth_decay. Elsewhere it only ties hard EM (sbm5, powerlaw) or soft EM,
+  argmax (sbm5, ring), and it stays above the cut-norm E step's argmax on sbm5 (+0.010) and ring (+0.015).
+- **Soft R still beats the truth.** Under the interval cut the truth is above soft EM (+0.008 to +0.027) and the
+  cut-norm E step (+0.021 to +0.036) on every family, all intervals above zero.
+- **Held-out pairs alone do not fix it.** On sbm5 the truth is above hard EM and soft EM, argmax even on the pairs no
+  fit has seen. Elsewhere the held-out measure is mixed (about 150 hidden edges per graph, so intervals are wide). It
+  does track e best across point arms: Spearman +0.57 to +1.00 per seed, against +0.57 to +0.96 for the interval cut.
+- **Selection.** No rule is better on any family. The interval pick and the held-out pick tie the likelihood pick
+  everywhere except hard EM on ring, where both are worse (+0.289 and +0.138).
+- **Consequence (as fixed).** The interval cut ranks points correctly on smooth_decay only, so an interval-cut E step
+  over point assignments is built and H2 rerun on smooth_decay only, as exploratory. The held-out measure is not
+  better at selection on any family, so it is not recommended.
+- **What the descriptive measure shows: the cut is over cells, not nodes.** On the hidden pairs, which no fit has
+  seen, the any-subset worst cut is 0.42 to 0.43 for the truth and 0.11 to 0.39 for hard EM (0.11 on sbm5). Absorbing
+  noise cannot explain that. A post-hoc check on one graph per family (seed 0, graph 0;
+  descriptive) counts the cells each arm occupies:
+
+  | Family | True positions | Hard EM | Cut-norm E step, argmax | Fiedler rank |
+  |---|---|---|---|---|
+  | sbm5 | 256 | 5 | 37 | 256 |
+  | ring | 256 | 107 | 94 | 256 |
+  | smooth_decay | 256 | 112 | 133 | 256 |
+  | powerlaw | 256 | 131 | 137 | 256 |
+
+  `cut_matrix` sums the graph into cells before taking the maximum, so it ranges over sets of *cells*. An arm that
+  puts its nodes in few cells is measured over few sets: on sbm5, hard EM's worst cut is a maximum over a 5 × 5
+  matrix. The true positions put about one node per cell and face the full noise. So the cell-level cut is not
+  comparable across point arms that occupy different numbers of cells. This confounds the point test above and this
+  one; a soft R spread over every cell is affected differently (by averaging, as noted earlier).
 
 ## Results so far (2026-10-02)
 

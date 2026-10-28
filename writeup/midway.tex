@@ -111,9 +111,16 @@ $+0.017$ and $+0.007$ on five-block, ring, smooth and power law. Every interval 
   \item \emph{Not only the soft relaxation.} A soft $R$ averages each node's edge noise over cells, which lowers every
         cut. But among point positions alone, the truth's worst cut is still above hard EM's on five-block ($+0.103$
         fine, $+0.011$ coarse) and power law ($+0.050$ fine), and it only ties the likelihood arms on ring and smooth.
-        The truth sits at a noise floor (0.14 fine, 0.05 coarse, whatever $W$ is), and fitted positions go below it by
-        absorbing noise. The cut norm does rank the rank orderings well below the truth, and it correlates positively
-        with $e$ across point arms ($\rho = 0.3$ to $0.8$): it detects gross misplacement but not finer error.
+        The truth sits at a noise floor (0.14 fine, 0.05 coarse, whatever $W$ is). The main reason fitted positions
+        go below it is that the cut matrix sums the graph into cells before the maximum, so it ranges over sets of
+        cells, and fitted arms use few cells (hard EM puts all 300 nodes in 5 cells on five-block). The cut norm does
+        rank the rank orderings well below the truth, and it correlates positively with $e$ across point arms
+        ($\rho = 0.3$ to $0.8$): it detects gross misplacement but not finer error.
+  \item \emph{Intervals and held-out pairs help only partly.} Restricting the maximum to interval $\times$ interval
+        cell sets (computed exactly) cuts the truth's floor to 0.04, and the truth is no longer above hard EM or soft
+        EM's argmax on any family. It ranks point positions correctly on smooth only, and soft EM's $R$ still has a
+        smaller interval cut than the truth on every family. The cut on the 10\% held-out pairs fails on five-block
+        and is mixed elsewhere.
   \item \emph{Nor as a selection rule.} Choosing among the three starts by smallest worst cut, instead of by
         objective (1), never lowers $e$. It ties for soft EM on every family, and for hard EM it is worse on ring
         ($+0.285$) and smooth ($+0.126$). The likelihood rule already matches the best single start.

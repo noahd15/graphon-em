@@ -1,0 +1,52 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+seed 0: 10 graphs  [24 s]
+seed 1: 10 graphs  [46 s]
+seed 2: 10 graphs  [68 s]
+gph_sbm5_n300: true W sbm5, 3 seeds x 10 graphs (confirm.py's); interval cut / (pairs x density)
+  true positions           e 0.000   interval 0.0389   held-out 0.1065   held-out any subset 0.4186
+  hard EM                  e 0.375   interval 0.0360   held-out 0.0933   held-out any subset 0.1085
+  soft EM, argmax          e 0.258   interval 0.0406   held-out 0.0941   held-out any subset 0.1758
+  cut-norm E step, argmax  e 0.421   interval 0.0287   held-out 0.1131   held-out any subset 0.1661
+  degree rank              e 1.108   interval 0.2877   held-out 0.2200   held-out any subset 0.4396
+  fiedler rank             e 0.877   interval 0.1041   held-out 0.1448   held-out any subset 0.4324
+  angular rank             e 0.861   interval 0.0709   held-out 0.1450   held-out any subset 0.4374
+  soft EM                  e 0.229   interval 0.0308   held-out 0.0830   held-out any subset 0.1003
+  cut-norm E step          e 0.391   interval 0.0179   held-out 0.1053   held-out any subset 0.1211
+  soft EM from fiedler     e 0.332   interval 0.0361   held-out 0.0916   held-out any subset 0.1109
+  soft EM from degree      e 0.567   interval 0.0670   held-out 0.1528   held-out any subset 0.1670
+  soft EM from angular     e 0.302   interval 0.0344   held-out 0.0881   held-out any subset 0.1073
+  hard EM from fiedler     e 0.463   interval 0.0407   held-out 0.0955   held-out any subset 0.1165
+  hard EM from degree      e 0.856   interval 0.0799   held-out 0.1967   held-out any subset 0.2131
+  hard EM from angular     e 0.534   interval 0.0460   held-out 0.1133   held-out any subset 0.1354
+  Spearman(interval cut, e) over the point arms, per seed: +0.68 +0.68 +0.68
+  Spearman(held-out cut, e) over the point arms, per seed: +0.82 +0.86 +0.86
+  Spearman(held-out any subset cut, e) over the point arms, per seed: +0.64 +0.68 +0.64
+  truth_vs_hard EM_interval                    [true positions] - [hard EM] = +0.0029  95% [-0.0004, +0.0062]  
+  truth_vs_soft EM, argmax_interval            [true positions] - [soft EM, argmax] = -0.0017  95% [-0.0042, +0.0008]  
+  truth_vs_cut-norm E step, argmax_interval    [true positions] - [cut-norm E step, argmax] = +0.0102  95% [+0.0063, +0.0141]  
+  truth_vs_degree rank_interval                [true positions] - [degree rank] = -0.2488  95% [-0.2571, -0.2406]  
+  truth_vs_fiedler rank_interval               [true positions] - [fiedler rank] = -0.0652  95% [-0.0922, -0.0381]  
+  truth_vs_angular rank_interval               [true positions] - [angular rank] = -0.0320  95% [-0.0380, -0.0260]  
+  truth_vs_soft EM_interval                    [true positions] - [soft EM] = +0.0081  95% [+0.0060, +0.0101]  
+  truth_vs_cut-norm E step_interval            [true positions] - [cut-norm E step] = +0.0210  95% [+0.0180, +0.0239]  
+  truth_vs_hard EM_held-out                    [true positions] - [hard EM] = +0.0132  95% [+0.0060, +0.0203]  
+  truth_vs_soft EM, argmax_held-out            [true positions] - [soft EM, argmax] = +0.0124  95% [+0.0099, +0.0150]  
+  truth_vs_cut-norm E step, argmax_held-out    [true positions] - [cut-norm E step, argmax] = -0.0066  95% [-0.0209, +0.0076]  
+  truth_vs_degree rank_held-out                [true positions] - [degree rank] = -0.1135  95% [-0.1574, -0.0696]  
+  truth_vs_fiedler rank_held-out               [true positions] - [fiedler rank] = -0.0383  95% [-0.0717, -0.0049]  
+  truth_vs_angular rank_held-out               [true positions] - [angular rank] = -0.0385  95% [-0.0690, -0.0080]  
+  truth_vs_soft EM_held-out                    [true positions] - [soft EM] = +0.0235  95% [+0.0213, +0.0256]  
+  truth_vs_cut-norm E step_held-out            [true positions] - [cut-norm E step] = +0.0012  95% [-0.0130, +0.0155]  
+  truth_vs_hard EM_held-out any subset         [true positions] - [hard EM] = +0.3101  95% [+0.2768, +0.3433]  
+  truth_vs_soft EM, argmax_held-out any subset [true positions] - [soft EM, argmax] = +0.2428  95% [+0.1624, +0.3232]  
+  truth_vs_cut-norm E step, argmax_held-out any subset [true positions] - [cut-norm E step, argmax] = +0.2525  95% [+0.2045, +0.3005]  
+  truth_vs_degree rank_held-out any subset     [true positions] - [degree rank] = -0.0210  95% [-0.0294, -0.0126]  
+  truth_vs_fiedler rank_held-out any subset    [true positions] - [fiedler rank] = -0.0138  95% [-0.0272, -0.0004]  
+  truth_vs_angular rank_held-out any subset    [true positions] - [angular rank] = -0.0188  95% [-0.0263, -0.0114]  
+  truth_vs_soft EM_held-out any subset         [true positions] - [soft EM] = +0.3183  95% [+0.2891, +0.3476]  
+  truth_vs_cut-norm E step_held-out any subset [true positions] - [cut-norm E step] = +0.2975  95% [+0.2690, +0.3260]  
+  select_soft_interval                         [soft EM, interval pick] - [soft EM, likelihood pick] = +0.0186  95% [-0.0307, +0.0679]  {'verdict': 'tie', 'agree': '15 of 30 graphs'}
+  select_hard_interval                         [hard EM, interval pick] - [hard EM, likelihood pick] = +0.0283  95% [-0.0356, +0.0922]  {'verdict': 'tie', 'agree': '25 of 30 graphs'}
+  select_soft_held-out                         [soft EM, held-out pick] - [soft EM, likelihood pick] = +0.0381  95% [-0.0378, +0.1139]  {'verdict': 'tie', 'agree': '19 of 30 graphs'}
+  select_hard_held-out                         [hard EM, held-out pick] - [hard EM, likelihood pick] = +0.0572  95% [-0.0157, +0.1301]  {'verdict': 'tie', 'agree': '18 of 30 graphs'}
+  point ranking: {'interval': 'mixed', 'held-out': 'objective fails'}
