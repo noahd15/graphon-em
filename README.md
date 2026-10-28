@@ -465,6 +465,47 @@ start on each seed (it uses the truth); per-graph selection can beat it, as soft
 - **For the report.** The cut norm is a usable yardstick for gross failures (it ranks the rank orderings correctly),
   but at n = 300 it is too noisy to choose among reasonable fits, let alone to fit them.
 
+### A cut norm with less noise to absorb: intervals and held-out pairs (fixed 2026-10-28, committed before the run)
+
+`confirm_intervalcut.py`, true W, all four families, on `confirm.py`'s graphs (same seeds and draws). The two tests
+above failed for one reason: the worst cut is a maximum over every pair of cell sets. Over that many sets, edge noise
+alone sets a floor (about 0.14), and positions fitted to the same edges go below it by absorbing noise. Two measures
+remove one or both parts of that.
+
+- **Interval cut.** The maximum is restricted to interval × interval sets of cells (linear intervals on every
+  family, ring included). Positions live on a line, so the misplacements that matter are runs of positions. There
+  are about 10^9 such pairs of sets, against 2^512, so the noise floor should be far lower. The value is exact (for
+  each pair of row bounds, the best column interval is the spread of the column prefix sums), so there is no
+  optimizer and no start; it is checked against brute force on small matrices. It is computed on the observed pairs,
+  relative to observed pairs × density.
+- **Held-out interval cut.** The same, on the 10% of pairs that every E step hides (`prepare`'s hidden pairs),
+  relative to hidden pairs × density. The noise there is independent of the fit, so fitted positions cannot absorb
+  it. There are only about 150 hidden edges per graph, so this measure is noisy, and it cannot be fitted to (fitting
+  would use the hidden pairs). Its use is selection.
+- **Descriptive only:** the any-subset worst cut on the hidden pairs (fresh ascent, 256 starts, seed 1), which
+  separates the effect of fewer sets from the effect of independent noise.
+- **Arms.** As in the point test: the true positions; hard EM; soft EM, argmax; the cut-norm E step, argmax; the
+  degree, Fiedler and angular ranks. Soft EM and the cut-norm E step (soft R) are also reported against the truth
+  (truth minus arm, with an interval) but do not enter the verdict.
+- **Test 1, per measure (interval, held-out).** The truth minus each point arm, paired over 3 seeds with a t interval.
+  - **Ranks points correctly** on a family if the truth's interval lies below zero against every other point arm.
+  - **Objective fails** if it lies above zero against hard EM or soft EM, argmax.
+  - Otherwise **mixed**.
+- **Test 2, per measure (interval, held-out).** Per graph, among each kind of EM's three starts, keep the smallest cut.
+  d = e(cut-selected) − e(likelihood-selected), paired over 3 seeds: *better* if the interval lies below zero, *worse*
+  if above, else *tie*. How often the two rules agree is also reported.
+- **Consequences fixed now.**
+  - If the interval cut ranks points correctly on sbm5 and ring, build an interval-cut E step and rerun H2 with it on
+    all four families. If it does so on some families only, build it and rerun H2 on those families only, reported as
+    exploratory and outside this protocol.
+  - If the interval cut fails or is mixed on every family, the report concludes that at n = 300 the per-graph cut
+    norm cannot place nodes, whether as a loss, an interval-restricted loss or a selection rule.
+  - The held-out measure has no fitting consequence. If it is *better* at selection on any family, the report
+    recommends it as a selection rule there.
+- **Also reported:** e of each arm, and the Spearman correlation between each measure and e across the point arms on
+  each seed (descriptive).
+- **Smoke test.** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
