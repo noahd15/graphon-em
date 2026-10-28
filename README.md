@@ -279,6 +279,29 @@ drifting to where the bound is loose".
 - **Also reported:** the true positions against soft EM under each measure.
 - **Smoke test.** One smoke test (ring, seed 100, 1 graph) checked only that the script runs.
 
+**Results (2026-10-28).** All values are worst cuts relative to observed pairs × density, as the mean over 3 seeds.
+"Drop" is the cut-norm step minus soft EM, with a 95% interval. The e values reproduce `confirm.py`.
+
+| Family | Soft EM: optimizer / fresh / coarse | Cut-norm step: optimizer / fresh / coarse | Drop, coarse | True positions: fresh / coarse |
+|---|---|---|---|---|
+| sbm5 | 0.033 / 0.033 / 0.032 | 0.018 / 0.020 / 0.018 | −0.014 [−0.018, −0.010] | 0.143 / 0.051 |
+| ring | 0.046 / 0.046 / 0.037 | 0.012 / 0.012 / 0.008 | −0.030 [−0.037, −0.022] | 0.145 / 0.053 |
+| smooth_decay | 0.031 / 0.031 / 0.030 | 0.007 / 0.007 / 0.004 | −0.026 [−0.028, −0.025] | 0.145 / 0.051 |
+| powerlaw | 0.016 / 0.016 / 0.014 | 0.007 / 0.007 / 0.004 | −0.010 [−0.012, −0.008] | 0.144 / 0.053 |
+
+- **No drift.** The drop is real under all three measures on every family. The fresh ascent, with 16× the starts and
+  a seed the optimizer never saw, finds essentially the same worst cut as the optimizer's own ascent. The exact coarse
+  value falls by about as much. So the cut-norm E step really does minimise the cut norm, and H2's verdict rests on
+  the objective, not on a weak optimizer.
+- **The objective ranks positions the wrong way.** Even by exact enumeration at 16 blocks, the true positions have a
+  *larger* worst cut than soft EM on every family: +0.016 to +0.038, all intervals above zero. That is about 3× soft
+  EM's on ring and powerlaw. On the fine grid the gap is +0.10 to +0.13. At n = 300, the empirical cut norm against
+  the true W is minimised away from the truth, so minimising it further moves positions away from the truth.
+- **Caveat on the comparison.** The true positions are points (each node on two cells), while soft EM's R is spread
+  out. Spreading a node over cells averages its edge noise across them, which lowers every cut. This plausibly
+  explains why the truth's fine-grid cut (0.14) is so much larger than its coarse one (0.05). It is part of what the
+  cut-norm step exploits.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
