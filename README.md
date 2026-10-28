@@ -400,6 +400,33 @@ distance of graph limits only relabels nodes, so this test compares point positi
 - **Also reported:** e of each arm, and the Spearman correlation between worst cut and e across the point arms on
   each seed. This is descriptive.
 
+**Results (2026-10-28).** All cuts are worst cuts relative to observed pairs × density, as the mean over 3 seeds. Each
+interval is the true positions minus the arm (95%). The e values of the shared arms reproduce `confirm.py`.
+
+| Family | True positions: fresh / coarse | Hard EM: fresh / coarse | Soft EM, argmax: fresh / coarse | Truth − hard EM, fresh | Truth − soft EM argmax, fresh | Verdict |
+|---|---|---|---|---|---|---|
+| sbm5 | 0.143 / 0.051 | 0.040 / 0.040 | 0.075 / 0.056 | +0.103 [+0.096, +0.111] | +0.069 [+0.050, +0.088] | objective fails |
+| ring | 0.145 / 0.053 | 0.141 / 0.090 | 0.146 / 0.055 | +0.004 [−0.005, +0.012] | −0.002 [−0.004, +0.001] | mixed |
+| smooth_decay | 0.145 / 0.051 | 0.155 / 0.087 | 0.145 / 0.066 | −0.010 [−0.016, −0.005] | +0.000 [−0.003, +0.003] | mixed |
+| powerlaw | 0.144 / 0.053 | 0.094 / 0.045 | 0.100 / 0.055 | +0.050 [+0.040, +0.060] | +0.044 [+0.033, +0.054] | objective fails |
+
+- **The soft relaxation is not the whole story.** Among point positions only, the truth's worst cut is still above hard
+  EM's on sbm5 (under both measures; coarse +0.011 [+0.009, +0.013]) and on powerlaw (fresh), and above soft EM,
+  argmax under the fresh measure on both. It is also above the cut-norm E step's argmax on ring under both measures
+  (+0.030 fresh, +0.020 coarse) and on smooth_decay (fresh), and above the degree rank on powerlaw (fresh). On ring and
+  smooth_decay the truth ties the likelihood arms rather than beating them. No family meets "ranks points correctly".
+- **The truth sits at a noise floor.** Its fresh worst cut is 0.143 to 0.145 on every family, and its coarse one 0.051
+  to 0.053: the same number whatever W is, which is what the sampling noise of A around the true P gives. Fitted
+  positions can go below that floor (hard EM reaches 0.040 on sbm5) because they are chosen on the same edges and
+  absorb part of the noise. Point assignments overfit the cut, not only soft ones.
+- **The cut norm does separate bad orderings from good ones.** The truth is far below the degree, Fiedler and angular
+  ranks wherever they are poor (−0.13 to −0.27 fresh), and the Spearman correlation between worst cut and e across the
+  point arms is positive on every seed (sbm5 +0.68, ring +0.36 to +0.39, smooth_decay +0.71 to +0.82, powerlaw +0.32 to
+  +0.46). It fails only among positions already close to the truth, where the differences fall below the noise floor.
+- **Consequence (as fixed).** The cut norm does not rank points correctly on sbm5 or ring, so a cut-norm E step over
+  point assignments is not built. At n = 300 the per-graph cut norm cannot place nodes, even without the soft
+  relaxation.
+
 ### Using the cut norm to choose, not to fit (fixed 2026-10-28, committed before the run)
 
 The same script and graphs. Fitting positions to the cut norm failed, but cut distance is the right yardstick for a
@@ -415,6 +442,28 @@ fitted graphon. This test uses it only to *select* among the outputs of likeliho
 - **Also reported:** how often the two rules pick the same start. The best start per seed (the lowest e, which uses
   the truth) is reported as a ceiling, descriptive only.
 - **Smoke test (both tests).** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
+
+**Results (2026-10-28).** d = e(cut-selected) − e(likelihood-selected), mean over 3 seeds with a 95% interval;
+"agree" counts graphs where both rules keep the same start, out of 30. The ceiling is the lowest e of any single
+start on each seed (it uses the truth); per-graph selection can beat it, as soft EM does on sbm5.
+
+| Family | Soft EM: d | Agree | Soft EM e (likelihood) / ceiling | Hard EM: d | Agree | Hard EM e (likelihood) / ceiling |
+|---|---|---|---|---|---|---|
+| sbm5 | +0.025 [−0.078, +0.128], tie | 17 | 0.229 / 0.274 | +0.004 [−0.019, +0.027], tie | 27 | 0.375 / 0.463 |
+| ring | +0.020 [−0.053, +0.092], tie | 26 | 0.435 / 0.435 | +0.285 [+0.227, +0.344], **worse** | 6 | 0.568 / 0.568 |
+| smooth_decay | +0.005 [−0.008, +0.017], tie | 24 | 0.406 / 0.406 | +0.126 [+0.103, +0.148], **worse** | 11 | 0.503 / 0.503 |
+| powerlaw | −0.000 [−0.000, +0.000], tie | 11 | 0.312 / 0.312 | −0.000 [−0.001, +0.001], tie | 9 | 0.349 / 0.348 |
+
+- **Cut-norm selection never helps.** It ties the likelihood rule for soft EM on all four families, and is worse for
+  hard EM on ring (+0.285) and smooth_decay (+0.126). On powerlaw every start reaches the same answer, so neither rule
+  can matter (the low agreement there is choice among identical runs).
+- **The likelihood rule is already at the ceiling.** For soft EM it matches the best single start on ring,
+  smooth_decay and powerlaw, and beats it on sbm5 by choosing per graph. There is little room for any selection rule.
+- **Why hard EM goes wrong.** On ring and smooth_decay, hard EM's worst cut is at or above the noise floor from every
+  start (0.135 to 0.19 fresh, against the truth's 0.145), so the cut picks among starts largely by noise. It often keeps
+  a start whose e is 0.19 to 0.35 worse; the likelihood separates them.
+- **For the report.** The cut norm is a usable yardstick for gross failures (it ranks the rank orderings correctly),
+  but at n = 300 it is too noisy to choose among reasonable fits, let alone to fit them.
 
 ## Results so far (2026-10-02)
 
