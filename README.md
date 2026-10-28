@@ -259,6 +259,26 @@ from graphdiff's `third_party/SaGess/data/ego-facebook/raw/facebook`.
   protocol fixed the scaled version as primary, so that is what is reported.
 - All 10 W fits kept the degree start.
 
+### Is the cut-norm step's drop in the worst cut real? (fixed 2026-10-28, committed before the run)
+
+`confirm_cutcheck.py`, true W, all four families, on `confirm.py`'s graphs (same seeds and draws, so its arms reproduce).
+The cut-norm E step maximises its inner cut by ascent with a fixed seed and 16 starts. Its outer step could therefore
+learn to move R where those particular starts miss the worst cut. The proposal named this failure: "the outer step
+drifting to where the bound is loose".
+
+- **Measures.** For soft EM, the cut-norm E step from it and the true positions, the worst cut of the graph against W
+  at those positions (relative to observed pairs × density), measured three ways:
+  - *Optimizer:* the ascent the E step maximises against (16 starts, seed 0).
+  - *Fresh:* ascent with 256 starts from seed 1, which the E step never saw.
+  - *Coarse:* exact, by enumeration, over the cuts that are unions of 16 blocks of 16 cells. This is a lower bound on
+    the cut norm that involves no search.
+- **Test.** For each measure, the cut-norm step minus soft EM, paired over 3 seeds with a t interval.
+  - The drop is *real* under a measure if the interval lies below zero.
+  - If it is real under the optimizer's measure but not under the fresh one, the step drifted.
+  - If the fresh drop holds but the coarse one does not, the drop comes only from cuts finer than 16 blocks.
+- **Also reported:** the true positions against soft EM under each measure.
+- **Smoke test.** One smoke test (ring, seed 100, 1 graph) checked only that the script runs.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
