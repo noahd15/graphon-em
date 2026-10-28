@@ -67,6 +67,26 @@ supplying the alignment map.
   Sanity check: the worst cut falls. The argmax of the cut-norm R is reported as `H2_argmax`.
 - Nothing is tuned after the run. Results go to `results/confirm_<dataset>.json`.
 
+### Confirmatory results (2026-10-28)
+
+e is the mean over 3 seeds; the paired 95% intervals are on per-seed differences (t, 2 dof).
+
+| Family | Soft EM | Best competitor | H1: soft − best | Cut-norm E step | H2: cut − soft | Worst cut, soft → cut (truth) |
+|---|---|---|---|---|---|---|
+| sbm5 | 0.229 | hard EM 0.375 | **−0.146 [−0.206, −0.086]** | 0.391 | +0.163 [+0.160, +0.165] | 0.033 → 0.018 (0.143) |
+| ring | 0.435 | angular rank 0.550 | **−0.115 [−0.124, −0.106]** | 0.470 | +0.035 [+0.029, +0.041] | 0.046 → 0.012 (0.144) |
+| smooth_decay | 0.406 | hard EM 0.503 | (−0.097 [−0.101, −0.092]) | 0.423 | +0.017 [+0.013, +0.021] | 0.031 → 0.007 (0.145) |
+| powerlaw | 0.312 | degree rank 0.300 | (+0.012 [+0.006, +0.019]) | 0.319 | +0.007 [+0.002, +0.013] | 0.016 → 0.007 (0.144) |
+
+- **H1 holds** on sbm5 and ring. It holds only with the start chosen by the objective. With the literal Fiedler start it
+  fails on both families: on sbm5 soft − hard EM is −0.131 [−0.356, +0.094], and on ring soft − angular rank is
+  +0.135 [+0.072, +0.198]. The start rule picks angular on all 30 ring graphs and Fiedler on all 30 smooth_decay graphs,
+  and mixes starts on sbm5. On sbm5 the mix (0.229) beats every single start (≥ 0.302).
+- **H2 is not refuted.** The cut-norm E step raises e on every family, and every interval lies above zero, while the
+  worst cut falls on every family to well below its value at the true positions. The argmax variant is worse still.
+- Caveat on powerlaw: under the old pair error (MAP cell, L1), the cut-norm step *improves* powerlaw (0.318 → 0.294, as
+  in the 10-02 single-seed run), whereas under e it worsens it. The H2 verdict on powerlaw therefore depends on the metric.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
