@@ -192,6 +192,28 @@ reproduced exactly.
   "near the Bayes-optimal e" (squared loss on P, under the model). The data's even spacing departs from the model's
   iid prior, so that claim is with respect to the model.
 
+**Convergence check results (2026-10-28, ring, seed 0, 10 graphs, 5000 sweeps).** The chains do **not** count as
+converged under the rule above, so the claim about Bayes-optimal e is not made.
+
+| Chain (predictive e) | 1000 sweeps | 5000 sweeps |
+|---|---|---|
+| From degree | – | 0.423 |
+| From angular | – | 0.423 |
+| From Fiedler | 0.443 | 0.443 |
+| Selected by log-likelihood | 0.423 | 0.423 |
+
+- **The agreement test fails.** The degree and angular chains agree, and the selected chain matches its 1000-sweep
+  value. But the Fiedler chain stays 0.020 behind, the same as at 1000 sweeps, so the spread across the three chains
+  exceeds 0.01. On some graphs the Fiedler chain sits in a separate mode it does not leave in 5000 sweeps. Ring's
+  posterior is therefore not fully explored by single-site Gibbs either.
+- **The earlier reading needs one qualification.** The ring failure of mean field from Fiedler (0.701) is still mostly
+  a mean-field local optimum: Gibbs from the same start reaches 0.443, and mean field with 25,000 passes reaches 0.573.
+  But a small residual (0.020) is multimodality that the sampler shares.
+- **Soft EM with start selection is within 0.016 of the best chain found** (0.439 against 0.423).
+- **The longer chains drift along the ring's rotation symmetry**, so the marginal readout degrades while the predictive
+  readout does not: marginals 0.444 against predictive 0.423 (at 1000 sweeps they agreed to 0.003). This is why the
+  predictive readout was fixed as primary.
+
 ### Facebook: leave-one-ego-net-out AUC (fixed 2026-10-28, committed before the run)
 
 `confirm_facebook.py`, the proposal's real-data test (week 3). The data are SNAP ego-Facebook, with the per-ego files
