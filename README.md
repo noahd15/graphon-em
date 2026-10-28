@@ -302,6 +302,28 @@ drifting to where the bound is loose".
   explains why the truth's fine-grid cut (0.14) is so much larger than its coarse one (0.05). It is part of what the
   cut-norm step exploits.
 
+### Scaling in n and K (fixed 2026-10-28, committed before the run)
+
+The proposal's intervention axes, trimmed. K does not enter at the true W, because e only pools over more graphs, so K
+is varied only with W learned. Every family is run, because compute is cheap: about 4 s per graph at n = 1000.
+
+- **n at the true W.** `N=100` and `N=1000 ./run.sh confirm.py gph_<family>_n300`. The existing n = 300 runs are the
+  middle point.
+  - Graphs are drawn at the split's density, i.e. W is fixed while n grows, with average degree 3.3, 10 and 33. This
+    is the regime of the theory. The split sampler's alternative, average degree 10 at every n, keeps the information
+    per node constant, so it is not run.
+  - Everything else is `confirm.py` unchanged: the same arms, and the H1 and H2 tests with the same rules at each n.
+- **K with W learned.** `K_TRAIN=1, 5, 20 ./run.sh confirm_learned.py gph_<family>_n300`. Each seed always has 10 test
+  graphs. The existing K = 10 runs are the fourth point. Everything else is `confirm_learned.py` unchanged, including
+  the H2 and inconclusive rules at each K.
+- **Expectations, stated before the run.**
+  - Soft EM's e falls with n on every family.
+  - The cut-norm step's excess over soft EM shrinks with n. The empirical cut against the true W at the true positions
+    falls with n, so the cut objective should track the truth better.
+  - The learned-W likelihood arm improves with K and fails, or is inconclusive, at K = 1.
+- **Smoke tests.** These were run at seed 100 and checked only that the scripts run. Default outputs reproduce byte for
+  byte.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.

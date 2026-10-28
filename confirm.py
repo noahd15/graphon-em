@@ -13,6 +13,7 @@ test graphs under 3 hold-out masks, which made the seeds near-identical):
            if the interval is below zero on any family. Sanity check: the worst cut falls.
 em_explore.py is executed up to its runs (which executes em_positions.py up to its arms), so nothing there changes.
   ./run.sh confirm.py gph_ring_n300          (SEED0=100 K=1 SEEDS=1 for a smoke test off the confirmatory seeds)
+  N=1000 ./run.sh confirm.py gph_ring_n300   graphs of N nodes at the split's density (average degree 10 (N - 1) / (n - 1))
 """
 import json, os, sys, time
 from pathlib import Path
@@ -34,7 +35,9 @@ M, cand, soft_init, logs, soft_e_step, hard_e_step, prepare, score, even = (ns[k
     "M cand soft_init logs soft_e_step hard_e_step prepare score even".split())
 W_true, density, family, uniform, test, sg, STARTS = (ns[k] for k in "W_true density family uniform test sg STARTS".split())
 cut_e_step, cut_value, eval_graphon_pairs = (ns["ns"][k] for k in "cut_e_step cut_value eval_graphon_pairs".split())
-n = test[0].number_of_nodes()
+n_split = test[0].number_of_nodes()
+n = int(os.environ.get("N", n_split))
+AVG_DEG = 10.0 * (n - 1) / (n_split - 1)      # the split's density at any n: W fixed, n grows
 L = ROOT / "results"
 START_NAMES = ("fiedler", "degree", "angular")
 
@@ -109,7 +112,7 @@ for seed in range(SEED0, SEED0 + SEEDS):
     rng, gen = np.random.default_rng((seed, sg.names().index(family))), torch.Generator().manual_seed(seed)
     acc = {}
     for k in range(K):
-        A, obs, extra = prepare(sample_graph(w_sample, n, 10.0, rng), gen, True)
+        A, obs, extra = prepare(sample_graph(w_sample, n, AVG_DEG, rng), gen, True)
         t = dict(A=A, obs=obs, **extra)
         torch.manual_seed(seed * 1000 + k)
         arms, picks, cuts = run_graph(t)
@@ -153,4 +156,4 @@ for k, v in tests.items():
 json.dump(dict(per_seed=per_seed, tests=tests, start_picks=pick_counts, worst_cut=c, worst_cut_per_seed=c_seed,
                config=dict(dataset=dataset, seeds=list(range(SEED0, SEED0 + SEEDS)), K=K, n=n, M=M, iters=ns["ITERS"], hold=ns["ns"]["HOLD"],
                            cut_steps=ns["ns"]["CUT_STEPS"], cut_k=ns["ns"]["CUT_K"])),
-          open(L / f"confirm_{dataset}{'' if SEED0 == 0 and K == 10 and SEEDS == 3 else '_smoke'}.json", "w"), indent=1)
+          open(L / f"confirm_{dataset}{'' if n == n_split else f'_n{n}'}{'' if SEED0 == 0 and K == 10 and SEEDS == 3 else '_smoke'}.json", "w"), indent=1)

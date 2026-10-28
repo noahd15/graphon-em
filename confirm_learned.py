@@ -11,6 +11,7 @@ the run (2026-10-28). Per seed, K fresh training graphs and K fresh test graphs 
   H2 (learned W)   e(cut arm) - e(likelihood arm), paired over seeds, t interval; refuted if below zero on a family
 Cut distance of each learned W to the truth (em_positions.py's cut_report on the training responsibilities) alongside.
   ./run.sh confirm_learned.py gph_sbm5_n300          (SEED0=100 K=2 SEEDS=1 ROUNDS=1 for a smoke test)
+  K_TRAIN=20 ./run.sh confirm_learned.py gph_sbm5_n300   K_TRAIN training graphs per seed, K test graphs
 """
 import json, os, sys, time
 from pathlib import Path
@@ -33,11 +34,12 @@ soft_init, soft_e_step, cand, W_true = (cs[k] for k in "soft_init soft_e_step ca
 E = cs["ns"]["ns"]                      # em_positions.py's namespace
 m_step, cut_e_step, cut_report, eval_graphon_pairs = (E[k] for k in "m_step cut_e_step cut_report eval_graphon_pairs".split())
 L = ROOT / "results"
+K_TRAIN = int(os.environ.get("K_TRAIN", K))
 
 
-def draw(rng, gen, hold):
+def draw(rng, gen, hold, count):
     out = []
-    for _ in range(K):
+    for _ in range(count):
         A, obs, extra = prepare(sample_graph(w_sample, n, 10.0, rng), gen, hold)
         out.append(dict(A=A, obs=obs, **extra))
     return out
@@ -65,8 +67,8 @@ w_sample = sg.graphon(family)
 fi = sg.names().index(family)
 per_seed = []
 for seed in range(SEED0, SEED0 + SEEDS):
-    trains = draw(np.random.default_rng((seed, fi, 1)), torch.Generator().manual_seed(seed), False)
-    tests = draw(np.random.default_rng((seed, fi, 2)), torch.Generator().manual_seed(seed + 10_000), True)
+    trains = draw(np.random.default_rng((seed, fi, 1)), torch.Generator().manual_seed(seed), False, K_TRAIN)
+    tests = draw(np.random.default_rng((seed, fi, 2)), torch.Generator().manual_seed(seed + 10_000), True, K)
     W0, ll0 = {}, {}
     for s in START_NAMES:
         rs = [soft_init(STARTS[s](t)) for t in trains]
@@ -89,10 +91,10 @@ for seed in range(SEED0, SEED0 + SEEDS):
 d = np.array([r["cut-norm"]["e"] - r["likelihood"]["e"] for r in per_seed])
 half = stats.t.ppf(0.975, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d)) if len(d) > 1 else float("nan")
 h2 = dict(mean=float(d.mean()), lo=float(d.mean() - half), hi=float(d.mean() + half), per_seed=d.tolist(), refuted=bool(d.mean() + half < 0))
-print(f"{dataset}: learned W, {SEEDS} seeds x {K} train + {K} test graphs, {ROUNDS} rounds")
+print(f"{dataset}: learned W, {SEEDS} seeds x {K_TRAIN} train + {K} test graphs, {ROUNDS} rounds")
 for arm in ("likelihood", "cut-norm"):
     print(f"  {arm:10s} arm  e {np.mean([r[arm]['e'] for r in per_seed]):.3f}   cut distance (em alignment) {np.mean([r[arm]['cut_em'] for r in per_seed]):.3f}")
 print(f"  H2 (learned W)  e[cut-norm] - e[likelihood] = {h2['mean']:+.4f}  95% [{h2['lo']:+.4f}, {h2['hi']:+.4f}]  refuted {h2['refuted']}", flush=True)
-json.dump(dict(per_seed=per_seed, H2_learned=h2, config=dict(dataset=dataset, seeds=list(range(SEED0, SEED0 + SEEDS)), K=K, n=n, M=M,
+json.dump(dict(per_seed=per_seed, H2_learned=h2, config=dict(dataset=dataset, seeds=list(range(SEED0, SEED0 + SEEDS)), K=K, k_train=K_TRAIN, n=n, M=M,
                rounds=ROUNDS, pseudo=E["PSEUDO"], cut_steps=E["CUT_STEPS"])),
-          open(L / f"confirm_learned_{dataset}{'' if SEED0 == 0 and K == 10 and SEEDS == 3 and ROUNDS == 8 else '_smoke'}.json", "w"), indent=1)
+          open(L / f"confirm_learned_{dataset}{'' if K_TRAIN == K else f'_ktrain{K_TRAIN}'}{'' if SEED0 == 0 and K == 10 and SEEDS == 3 and ROUNDS == 8 else '_smoke'}.json", "w"), indent=1)
