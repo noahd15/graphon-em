@@ -146,6 +146,32 @@ reproduce exactly), so every comparison is paired.
   - S–K readout vs. predictive on the same chains. This asks whether their readout loses information under symmetry.
   - Soft EM vs. the S–K baseline, i.e. selected-start Gibbs with the S–K readout.
 
+**Results (2026-10-28).** Values are e, the mean over 3 seeds, with paired 95% intervals. The `confirm.py` arms
+reproduced exactly.
+
+| Family | Soft EM, Fiedler start (40 / 25k passes) | Gibbs, Fiedler start | Soft EM, selected | Gibbs, selected | Gibbs with S–K readout | Soft EM − S–K baseline |
+|---|---|---|---|---|---|---|
+| sbm5 | 0.332 / 0.285 | 0.228 | 0.229 | 0.229 | 0.336 | −0.107 [−0.109, −0.106] |
+| ring | 0.685 / 0.574 | 0.436 | 0.435 | 0.422 | 0.703 | −0.268 [−0.291, −0.245] |
+| smooth_decay | 0.406 / 0.406 | 0.407 | 0.406 | 0.406 | 0.468 | −0.062 [−0.066, −0.057] |
+| powerlaw | 0.312 / 0.312 | 0.314 | 0.312 | 0.314 | 0.326 | −0.014 [−0.022, −0.006] |
+
+- **The ring failure is mean field's local optimum, not multimodality of the posterior.** Gibbs from the Fiedler start
+  reaches 0.436, against 0.685 for mean field from the same start (−0.249 [−0.331, −0.166]). With 25,000 passes, about
+  the same wall-clock, mean field is still stuck at 0.574 (−0.138 [−0.174, −0.102]). The sampler is insensitive to the
+  start: chains from all three starts reach the same likelihood, and the pick splits about evenly. On sbm5 the effect has
+  the same sign but the interval includes zero, because mean field from Fiedler varies a lot between seeds. On smooth_decay
+  and powerlaw the two methods agree.
+- **Mean field plus start selection matches Gibbs** to within ±0.015 on every family, at roughly 1/600 of the compute
+  (3 × 40 passes against 3 chains of 14.5 s). Ring is the one family where Gibbs is ahead by a small margin:
+  −0.013 [−0.020, −0.005].
+- **The S–K readout, not the sampler, is what loses.** Ranking posterior means and spreading them evenly costs +0.281
+  on ring, +0.107 on sbm5, +0.061 on smooth_decay, and +0.012 on powerlaw, all with intervals above zero. On
+  symmetric graphons a posterior mean averages across equivalent positions. Soft EM beats the S–K baseline on all four
+  families.
+- The predictive and marginal readouts agree to within 0.003, so the samples carry no useful dependence beyond the
+  marginals at this n.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.

@@ -1,0 +1,32 @@
+gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
+seed 0: 10 graphs  [615 s]
+seed 1: 10 graphs  [1232 s]
+seed 2: 10 graphs  [1829 s]
+gph_ring_n300: true W ring, 3 seeds x 10 graphs (confirm.py's); Gibbs 1000 sweeps, burn 500, thin 5
+  fiedler rank                         e 0.914  (seeds 0.913 0.917 0.914)
+  soft EM from fiedler                 e 0.685  (seeds 0.701 0.698 0.655)
+  hard EM from fiedler                 e 0.867  (seeds 0.863 0.869 0.869)
+  degree rank                          e 1.103  (seeds 1.102 1.101 1.105)
+  soft EM from degree                  e 0.575  (seeds 0.577 0.563 0.584)
+  hard EM from degree                  e 0.922  (seeds 0.908 0.903 0.955)
+  angular rank                         e 0.550  (seeds 0.550 0.550 0.550)
+  soft EM from angular                 e 0.435  (seeds 0.439 0.432 0.434)
+  hard EM from angular                 e 0.568  (seeds 0.568 0.565 0.570)
+  soft EM                              e 0.435  (seeds 0.439 0.432 0.434)
+  hard EM                              e 0.568  (seeds 0.568 0.565 0.570)
+  cut-norm E step                      e 0.470  (seeds 0.476 0.466 0.467)
+  cut-norm E step, argmax              e 0.570  (seeds 0.571 0.568 0.570)
+  true positions (floor)               e 0.000  (seeds 0.000 0.000 0.000)
+  Gibbs from fiedler, predictive       e 0.436  (seeds 0.443 0.422 0.443)
+  Gibbs from fiedler, marginals        e 0.439  (seeds 0.445 0.424 0.449)
+  Gibbs from fiedler, S-K readout      e 0.716  (seeds 0.712 0.718 0.717)
+  Gibbs, predictive                    e 0.422  (seeds 0.423 0.421 0.423)
+  Gibbs, marginals                     e 0.424  (seeds 0.423 0.423 0.427)
+  Gibbs, S-K readout                   e 0.703  (seeds 0.696 0.706 0.707)
+  soft EM from fiedler, 25000 passes   e 0.574  (seeds 0.573 0.550 0.598)
+  Gibbs start kept by log-likelihood, graphs: {'degree': 10, 'fiedler': 10, 'angular': 10}
+  sampler_vs_meanfield           e[Gibbs from fiedler, predictive] - e[soft EM from fiedler] = -0.2487  95% [-0.3309, -0.1664]
+  sampler_vs_meanfield_matched   e[Gibbs from fiedler, predictive] - e[soft EM from fiedler, 25000 passes] = -0.1376  95% [-0.1736, -0.1017]
+  selected_gibbs_vs_soft_EM      e[Gibbs, predictive] - e[soft EM] = -0.0125  95% [-0.0198, -0.0053]
+  sk_readout_vs_predictive       e[Gibbs, S-K readout] - e[Gibbs, predictive] = +0.2806  95% [+0.2651, +0.2961]
+  soft_EM_vs_sk_baseline         e[soft EM] - e[Gibbs, S-K readout] = -0.2681  95% [-0.2908, -0.2453]
