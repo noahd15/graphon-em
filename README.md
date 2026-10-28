@@ -43,6 +43,30 @@ supplying the alignment map.
 - `em_order_probe.py`: the 2026-10-01 probe that started the project (Facebook, n ≤ 6000): EM under even spacing does not
   beat the Fiedler rank on held-out edges (top-4E recall flat at 0.244), free positions do (about 0.40).
 
+## Confirmatory protocol for H1 and H2 (fixed 2026-10-28, committed before the run)
+
+`confirm.py`, W fixed to the truth, four families. Where it departs from `writeup/proposal.tex`, the departure and its reason:
+
+- **Seeds.** Seed s ∈ {0, 1, 2} draws K = 10 fresh graphs of n = 300 from the true W with graphdiff's split sampler
+  (average degree 10) and the 10% hold-out mask. All arms see the same graphs and masks. (em_explore.py's seeds only
+  re-drew the mask on the fixed split, which made them near-identical.)
+- **Score.** e(R) = ‖P̂ − P‖_F / ‖P‖_F as in the proposal: over i ≠ j, pooled over the seed's 10 graphs, with
+  P̂ᵢⱼ = rᵢᵀ W rⱼ. Point positions (rank orderings) enter as bilinear weights on their two bracketing cells, so that
+  P̂ = W(uᵢ, uⱼ) and the true positions score exactly 0. The old pair error is reported next to it.
+- **Likelihood solution ("soft EM").** Damped mean field, 40 passes, run from the Fiedler, degree, and angular (2nd/3rd
+  eigenvector angle) starts. Each graph keeps the run with the highest objective (1) on its observed pairs, so the truth
+  is never used. Hard EM uses the same rule. *Departure:* the proposal fixed a single initialization. em_explore.py then
+  showed that the start decides ring (soft EM from Fiedler 0.55 vs. from the truth 0.24), so a fixed start would test the
+  start, not the objective. The literal Fiedler-start comparison is reported as `H1_fiedler_start`.
+- **Baselines for H1.** Degree rank, Fiedler rank, angular rank, and hard EM. The angular rank is an added spectral
+  ordering: em_explore.py found it at 0.29 on ring, ahead of Fiedler-start soft EM.
+- **H1** (sbm5, ring): d = e(soft EM) − e(best competitor), where the best competitor has the lowest mean e over the 3
+  seeds. Paired t interval with 2 dof. H1 holds on a family iff the 95% interval lies below zero, and it must hold on both.
+- **H2** (all four): d = e(cut-norm E step warm-started from soft EM) − e(soft EM), with the cut-norm step as in
+  em_positions.py (60 steps, full grid) and its soft R scored. H2 is refuted if the interval lies below zero on any family.
+  Sanity check: the worst cut falls. The argmax of the cut-norm R is reported as `H2_argmax`.
+- Nothing is tuned after the run. Results go to `results/confirm_<dataset>.json`.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
