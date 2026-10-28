@@ -550,6 +550,49 @@ observed pairs × density; held-out cut relative to hidden pairs × density.
   comparable across point arms that occupy different numbers of cells. This confounds the point test above and this
   one; a soft R spread over every cell is affected differently (by averaging, as noted earlier).
 
+### The cut norm over node sets (fixed 2026-10-28, committed before the run)
+
+`confirm_nodecut.py`, true W, all four families, on `confirm.py`'s graphs (same seeds and draws). The interval run
+showed that `cut_matrix` sums the graph into cells before the maximum, so an arm with few occupied cells is measured
+over few sets. Here the worst cut is taken over sets of *nodes*, of the n × n matrix obs ∘ (A − R W Rᵀ): the cut
+distance between the graph and W at fixed labels. The noise term obs ∘ (A − P) is then identical for every arm. Arms
+differ only by their bias P − R W Rᵀ, so soft and point arms are comparable, and all of them enter the test.
+
+- **Measures.**
+  - *node*: on the observed pairs, alternating ascent with 256 starts, seed 1, relative to observed pairs × density.
+  - *node held-out*: the same on the 10% hidden pairs, relative to hidden pairs × density.
+  - *node check* (descriptive): the observed-pair cut by a second ascent, 16 starts, seed 0. Agreement with *node*
+    shows the ascent has converged; there is no exact value at n = 300.
+- **Arms.** True positions; hard EM; soft EM, argmax; the cut-norm E step, argmax; the degree, Fiedler and angular
+  ranks; soft EM; the cut-norm E step.
+- **Expectation for the held-out measure.** The hidden noise is independent of every fit, so for symmetric noise the
+  expected worst cut of noise minus any fixed bias is at least that of the noise alone. The truth should therefore be
+  at or below every arm on the hidden pairs, up to the asymmetry of Bernoulli noise. A clear failure there would point
+  at the ascent, not the objective.
+- **Test 1, per measure (node, node held-out).** The truth minus each arm, paired over 3 seeds with a t interval.
+  - **Ranks all arms correctly** on a family if the interval lies below zero against every other arm.
+  - **Ranks points correctly** if it does so against every point arm but not every soft arm.
+  - **Objective fails** if it lies above zero against hard EM, soft EM, argmax or soft EM.
+  - Otherwise **mixed**.
+- **Test 2, per measure.** Per graph, among each kind of EM's three starts, keep the smallest cut;
+  d = e(cut-selected) − e(likelihood-selected), paired over 3 seeds: *better* if the interval lies below zero, *worse*
+  if above, else *tie*. Agreement counts are reported.
+- **Consequences fixed now.**
+  - If the node cut on observed pairs ranks all arms correctly on sbm5 and ring, build a node-level cut-norm E step
+    (the existing E step's gradient scheme, on obs ∘ (A − R W Rᵀ), warm-started from soft EM) and rerun H2 with it on
+    all four families. If it does so on some families only, build it and rerun H2 on those, as exploratory.
+  - If it ranks only points correctly, or is mixed or fails everywhere, no E step is built. The report concludes
+    that at n = 300 the cut norm, even at the node level, cannot place nodes.
+  - If the held-out node cut is *better* at selection on any family, the report recommends it as a selection rule
+    there.
+- **Amendment to the interval protocol above.** Its consequence (an interval-cut E step and an H2 rerun on
+  smooth_decay) is dropped, not deferred. After that run, the interval cut was found to share the cell-occupancy
+  confound: an arm with few occupied cells has fewer distinct intervals of nodes. Its pass on smooth_decay cannot be
+  told apart from that effect. This test replaces it.
+- **Also reported:** e of each arm, and the Spearman correlation between each measure and e across all arms on each
+  seed (descriptive).
+- **Smoke test.** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
