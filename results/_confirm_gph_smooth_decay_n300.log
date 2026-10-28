@@ -1,7 +1,7 @@
 gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
-seed 0: 10 graphs  [13 s]
-seed 1: 10 graphs  [24 s]
-seed 2: 10 graphs  [36 s]
+seed 0: 10 graphs  [23 s]
+seed 1: 10 graphs  [43 s]
+seed 2: 10 graphs  [61 s]
 gph_smooth_decay_n300: true W smooth_decay, 3 seeds x 10 fresh graphs of n 300; e = ||P_hat - P||_F / ||P||_F, pair error alongside
   fiedler rank                 e 0.572  (seeds 0.577 0.574 0.565)   pair error 0.527
   soft EM from fiedler         e 0.406  (seeds 0.414 0.406 0.399)   pair error 0.417

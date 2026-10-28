@@ -1,0 +1,60 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+net 0 (333 nodes): W fit on the other 9 nets, start degree  [5 s]
+  seed 0: 238 hidden edges of 5484 pairs; soft EM 0.943, cut-norm 0.940, degree product 0.820  [7 s]
+  seed 1: 251 hidden edges of 5452 pairs; soft EM 0.934, cut-norm 0.937, degree product 0.815  [9 s]
+  seed 2: 266 hidden edges of 5661 pairs; soft EM 0.943, cut-norm 0.929, degree product 0.806  [10 s]
+net 107 (1034 nodes): W fit on the other 9 nets, start degree  [13 s]
+  seed 0: 2688 hidden edges of 53238 pairs; soft EM 0.955, cut-norm 0.949, degree product 0.816  [16 s]
+  seed 1: 2652 hidden edges of 53162 pairs; soft EM 0.958, cut-norm 0.949, degree product 0.817  [19 s]
+  seed 2: 2673 hidden edges of 53714 pairs; soft EM 0.956, cut-norm 0.951, degree product 0.810  [22 s]
+net 348 (224 nodes): W fit on the other 9 nets, start degree  [26 s]
+  seed 0: 349 hidden edges of 2486 pairs; soft EM 0.883, cut-norm 0.887, degree product 0.839  [28 s]
+  seed 1: 282 hidden edges of 2474 pairs; soft EM 0.903, cut-norm 0.900, degree product 0.852  [29 s]
+  seed 2: 344 hidden edges of 2583 pairs; soft EM 0.887, cut-norm 0.872, degree product 0.835  [30 s]
+net 414 (150 nodes): W fit on the other 9 nets, start degree  [34 s]
+  seed 0: 182 hidden edges of 1147 pairs; soft EM 0.954, cut-norm 0.957, degree product 0.768  [35 s]
+  seed 1: 166 hidden edges of 1117 pairs; soft EM 0.937, cut-norm 0.936, degree product 0.759  [36 s]
+  seed 2: 177 hidden edges of 1165 pairs; soft EM 0.951, cut-norm 0.945, degree product 0.784  [37 s]
+net 686 (168 nodes): W fit on the other 9 nets, start degree  [42 s]
+  seed 0: 156 hidden edges of 1428 pairs; soft EM 0.848, cut-norm 0.855, degree product 0.804  [44 s]
+  seed 1: 188 hidden edges of 1410 pairs; soft EM 0.891, cut-norm 0.894, degree product 0.855  [45 s]
+  seed 2: 188 hidden edges of 1467 pairs; soft EM 0.889, cut-norm 0.877, degree product 0.821  [47 s]
+net 698 (61 nodes): W fit on the other 9 nets, start degree  [53 s]
+  seed 0: 25 hidden edges of 198 pairs; soft EM 0.984, cut-norm 0.978, degree product 0.750  [54 s]
+  seed 1: 24 hidden edges of 178 pairs; soft EM 0.948, cut-norm 0.974, degree product 0.627  [55 s]
+  seed 2: 28 hidden edges of 207 pairs; soft EM 0.971, cut-norm 0.969, degree product 0.739  [57 s]
+net 1684 (786 nodes): W fit on the other 9 nets, start degree  [62 s]
+  seed 0: 1432 hidden edges of 30836 pairs; soft EM 0.935, cut-norm 0.927, degree product 0.796  [65 s]
+  seed 1: 1345 hidden edges of 30771 pairs; soft EM 0.934, cut-norm 0.918, degree product 0.804  [68 s]
+  seed 2: 1444 hidden edges of 31110 pairs; soft EM 0.936, cut-norm 0.927, degree product 0.797  [72 s]
+net 1912 (747 nodes): W fit on the other 9 nets, start degree  [76 s]
+  seed 0: 3040 hidden edges of 27796 pairs; soft EM 0.966, cut-norm 0.962, degree product 0.845  [79 s]
+  seed 1: 2921 hidden edges of 27755 pairs; soft EM 0.969, cut-norm 0.966, degree product 0.850  [81 s]
+  seed 2: 2998 hidden edges of 28020 pairs; soft EM 0.969, cut-norm 0.966, degree product 0.844  [84 s]
+net 3437 (534 nodes): W fit on the other 9 nets, start degree  [89 s]
+  seed 0: 479 hidden edges of 14107 pairs; soft EM 0.942, cut-norm 0.931, degree product 0.776  [91 s]
+  seed 1: 465 hidden edges of 14040 pairs; soft EM 0.937, cut-norm 0.922, degree product 0.765  [93 s]
+  seed 2: 496 hidden edges of 14212 pairs; soft EM 0.951, cut-norm 0.930, degree product 0.762  [95 s]
+net 3980 (52 nodes): W fit on the other 9 nets, start degree  [100 s]
+  seed 0: 11 hidden edges of 128 pairs; soft EM 0.931, cut-norm 0.934, degree product 0.754  [101 s]
+  seed 1: 17 hidden edges of 114 pairs; soft EM 0.867, cut-norm 0.864, degree product 0.746  [102 s]
+  seed 2: 13 hidden edges of 156 pairs; soft EM 0.805, cut-norm 0.824, degree product 0.627  [103 s]
+ego-Facebook, leave one net out: 10 nets x 3 masks; AUC on the hidden pairs (mean over nets)
+  fiedler rank             AUC 0.703  (nets 0.742 0.789 0.720 0.664 0.661 0.803 0.688 0.777 0.680 0.513)
+  soft EM from fiedler     AUC 0.927  (nets 0.939 0.956 0.889 0.944 0.878 0.968 0.937 0.968 0.933 0.861)
+  hard EM from fiedler     AUC 0.914  (nets 0.922 0.951 0.876 0.928 0.851 0.916 0.930 0.965 0.927 0.879)
+  degree rank              AUC 0.725  (nets 0.728 0.774 0.732 0.722 0.704 0.727 0.736 0.772 0.691 0.669)
+  soft EM from degree      AUC 0.923  (nets 0.935 0.954 0.895 0.932 0.871 0.940 0.935 0.968 0.938 0.867)
+  hard EM from degree      AUC 0.910  (nets 0.922 0.943 0.880 0.915 0.852 0.906 0.914 0.964 0.914 0.891)
+  angular rank             AUC 0.631  (nets 0.522 0.728 0.627 0.697 0.611 0.562 0.531 0.680 0.732 0.622)
+  soft EM from angular     AUC 0.925  (nets 0.927 0.956 0.893 0.951 0.863 0.940 0.927 0.965 0.943 0.888)
+  hard EM from angular     AUC 0.902  (nets 0.905 0.950 0.886 0.926 0.831 0.873 0.910 0.963 0.941 0.836)
+  soft EM                  AUC 0.929  (nets 0.940 0.956 0.891 0.948 0.876 0.968 0.935 0.968 0.943 0.868)
+  hard EM                  AUC 0.917  (nets 0.926 0.950 0.891 0.933 0.840 0.913 0.930 0.964 0.941 0.879)
+  cut-norm E step          AUC 0.926  (nets 0.935 0.950 0.886 0.946 0.875 0.974 0.924 0.965 0.928 0.874)
+  soft EM, W unscaled      AUC 0.936  (nets 0.931 0.956 0.910 0.953 0.892 0.965 0.933 0.971 0.939 0.915)
+  degree product (no W)    AUC 0.789  (nets 0.813 0.814 0.842 0.770 0.827 0.705 0.799 0.846 0.767 0.709)
+  H1                 AUC[soft EM] - AUC[hard EM] = +0.0126  95% [-0.0011, +0.0263]  {'holds': False}
+  H2                 AUC[cut-norm E step] - AUC[soft EM] = -0.0037  95% [-0.0085, +0.0011]  {'refuted': False}
+  vs_degree_product  AUC[soft EM] - AUC[degree product (no W)] = +0.1400  95% [+0.0954, +0.1846]  
+  scaled_vs_unscaled AUC[soft EM] - AUC[soft EM, W unscaled] = -0.0071  95% [-0.0190, +0.0048]  

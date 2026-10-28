@@ -116,10 +116,18 @@ constant graphon. The start rule picked angular on every sbm5 seed and Fiedler o
 |---|---|---|---|---|
 | sbm5 | 0.262 | 0.677 | +0.415 [+0.368, +0.463] | 0.052, 0.151; 0.160 |
 | smooth_decay | 0.415 | 0.530 | +0.114 [+0.110, +0.118] | 0.074, 0.158; 0.171 |
+| ring (amendment) | 0.450 | 0.595 | +0.145 [+0.127, +0.163] | 0.043, 0.088; 0.152 |
+| powerlaw (amendment) | 0.314 | 0.412 | +0.097 [+0.095, +0.100] | 0.107, 0.163; 0.319 |
 
 Reading: each graph's cut-norm E step fits that graph's sampling noise, and the M step then averages those
 noise-fitted positions into a flatter W. The next round has less structure to place nodes by, so the error compounds,
 as expected from the true-W result.
+
+**Amendment results (ring, powerlaw).** With the start rule, learned-W EM no longer fails on either family, which was
+the proposal's main expected failure. The likelihood arm reaches e 0.450 on ring and 0.314 on powerlaw, against 0.435
+and 0.312 for soft EM at the true W. The start rule picked angular on every ring seed and degree on every powerlaw seed.
+Both families are conclusive, and H2 is again not refuted. On powerlaw, the EM alignment overstates the cut distance:
+it is 0.107, while the identity alignment gives 0.018 for the likelihood arm.
 
 ### Sischka–Kauermann E step as a baseline (fixed 2026-10-28, committed before the run)
 
@@ -208,6 +216,26 @@ from graphdiff's `third_party/SaGess/data/ego-facebook/raw/facebook`.
     It holds if the interval is above zero.
   - *H2 (Facebook):* the cut-norm E step minus soft EM. It is refuted if the interval is above zero.
 - **Smoke test.** One smoke test (net 3980, seed 100, 1 round) checked only that the script runs; nothing was tuned.
+
+**Results (2026-10-28).** AUC is the mean over the 10 held-out nets, with paired 95% intervals over nets.
+
+| Arm | AUC |
+|---|---|
+| Soft EM (start kept by objective) | 0.929 |
+| Cut-norm E step from soft EM | 0.926 |
+| Hard EM | 0.917 |
+| Degree / Fiedler / angular rank under W | 0.725 / 0.703 / 0.631 |
+| Degree product dᵢdⱼ (no W) | 0.789 |
+| Soft EM, W unscaled | 0.936 |
+
+- **H2 (Facebook) is not refuted.** Cut-norm minus soft EM is −0.004 [−0.009, +0.001].
+- **H1 (Facebook) does not hold.** Soft EM minus hard EM, the best competitor, is +0.013 [−0.001, +0.026]. The sign is
+  positive on 9 of 10 nets, and the interval just includes zero.
+- **The orderings alone lose by a wide margin.** Soft EM beats the best ordering by about 0.2 AUC, and it beats the
+  degree product, which needs no W, by +0.140 [+0.095, +0.185]. The W fitted on the other 9 nets transfers.
+- **Rescaling W to each net's density did not help.** It costs −0.007 [−0.019, +0.005] against the unscaled W. The
+  protocol fixed the scaled version as primary, so that is what is reported.
+- All 10 W fits kept the degree start.
 
 ## Results so far (2026-10-02)
 

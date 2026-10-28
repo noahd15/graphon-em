@@ -1,7 +1,7 @@
 gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
-seed 0: 10 graphs  [7 s]
-seed 1: 10 graphs  [14 s]
-seed 2: 10 graphs  [20 s]
+seed 0: 10 graphs  [12 s]
+seed 1: 10 graphs  [23 s]
+seed 2: 10 graphs  [34 s]
 gph_sbm5_n300: true W sbm5, 3 seeds x 10 fresh graphs of n 300; e = ||P_hat - P||_F / ||P||_F, pair error alongside
   fiedler rank                 e 0.877  (seeds 0.879 0.866 0.885)   pair error 0.641
   soft EM from fiedler         e 0.332  (seeds 0.262 0.416 0.318)   pair error 0.121

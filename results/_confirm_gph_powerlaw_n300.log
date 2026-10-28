@@ -1,7 +1,7 @@
 gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
-seed 0: 10 graphs  [11 s]
-seed 1: 10 graphs  [21 s]
-seed 2: 10 graphs  [31 s]
+seed 0: 10 graphs  [20 s]
+seed 1: 10 graphs  [38 s]
+seed 2: 10 graphs  [55 s]
 gph_powerlaw_n300: true W powerlaw, 3 seeds x 10 fresh graphs of n 300; e = ||P_hat - P||_F / ||P||_F, pair error alongside
   fiedler rank                 e 1.004  (seeds 1.019 1.003 0.989)   pair error 0.857
   soft EM from fiedler         e 0.312  (seeds 0.317 0.311 0.308)   pair error 0.318

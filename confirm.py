@@ -115,7 +115,7 @@ for seed in range(SEED0, SEED0 + SEEDS):
         arms, picks, cuts = run_graph(t)
         for kind, s in picks.items():
             pick_counts.setdefault(kind, {}).setdefault(s, 0); pick_counts[kind][s] += 1
-        cut_rows.append(cuts)
+        cut_rows.append(dict(cuts, seed=seed))
         for name, (R, u) in arms.items():
             err, ref = sq_errors(R, P_true)
             a = acc.setdefault(name, [0.0, 0.0, []]); a[0] += err; a[1] += ref; a[2].append(score(t, u, W_true)[0])
@@ -129,7 +129,8 @@ print(f"{dataset}: true W {family}, {SEEDS} seeds x {K} fresh graphs of n {n}; e
 for name in names:
     print(f"  {name:28s} e {e[name].mean():.3f}  (seeds {' '.join(f'{x:.3f}' for x in e[name])})   pair error {pe[name].mean():.3f}", flush=True)
 print(f"  start kept by objective (1), graphs: " + "; ".join(f"{k} EM {v}" for k, v in pick_counts.items()))
-c = {k: float(np.mean([r[k] for r in cut_rows])) for k in cut_rows[0]}
+c = {k: float(np.mean([r[k] for r in cut_rows])) for k in cut_rows[0] if k != "seed"}
+c_seed = [{k: float(np.mean([r[k] for r in cut_rows if r["seed"] == seed])) for k in c} for seed in range(SEED0, SEED0 + SEEDS)]
 print(f"  worst cut (relative): soft EM {c['soft_before']:.3f} -> cut-norm E step {c['soft_after']:.3f};  true positions {c['truth']:.3f}")
 
 
@@ -149,7 +150,7 @@ tests["H2"]["refuted"] = tests["H2"]["hi"] < 0
 for k, v in tests.items():
     verdict = {kk: vv for kk, vv in v.items() if kk in ("holds", "refuted")}
     print(f"  {k:17s} e[{v['a']}] - e[{v['b']}] = {v['mean']:+.4f}  95% [{v['lo']:+.4f}, {v['hi']:+.4f}]  {verdict or ''}", flush=True)
-json.dump(dict(per_seed=per_seed, tests=tests, start_picks=pick_counts, worst_cut=c,
+json.dump(dict(per_seed=per_seed, tests=tests, start_picks=pick_counts, worst_cut=c, worst_cut_per_seed=c_seed,
                config=dict(dataset=dataset, seeds=list(range(SEED0, SEED0 + SEEDS)), K=K, n=n, M=M, iters=ns["ITERS"], hold=ns["ns"]["HOLD"],
                            cut_steps=ns["ns"]["CUT_STEPS"], cut_k=ns["ns"]["CUT_K"])),
           open(L / f"confirm_{dataset}{'' if SEED0 == 0 and K == 10 and SEEDS == 3 else '_smoke'}.json", "w"), indent=1)
