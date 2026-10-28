@@ -184,6 +184,31 @@ reproduced exactly.
   "near the Bayes-optimal e" (squared loss on P, under the model). The data's even spacing departs from the model's
   iid prior, so that claim is with respect to the model.
 
+### Facebook: leave-one-ego-net-out AUC (fixed 2026-10-28, committed before the run)
+
+`confirm_facebook.py`, the proposal's real-data test (week 3). The data are SNAP ego-Facebook, with the per-ego files
+from graphdiff's `third_party/SaGess/data/ego-facebook/raw/facebook`.
+
+- **Nets.** The 10 ego nets, each the nodes in `<ego>.edges` (52 to 1,034 nodes). The ego is dropped: it is adjacent
+  to every node by construction of the sample, so any method would predict its pairs. The proposal's table counted the
+  ego (53 to 1,035). Without it, net 0 is the anchor's 333-actor net.
+- **Fit.** For each held-out net, W is learned on the other 9 nets with all their pairs, by `confirm_learned.py`'s
+  likelihood arm: the start is kept by objective (1) summed over the nets, then 8 rounds. This gives one W per
+  held-out net, the same for every seed.
+- **Inference.** On the held-out net, the 10% mask from seed s (s = 0, 1, 2) is hidden. W is frozen up to a scalar: it
+  is rescaled so that its mean equals the net's observed density. The nets' densities differ 4× (0.036 to 0.15), and
+  the model has one shape and a density per net.
+- **Arms.** As in `confirm.py`: degree, Fiedler and angular rank; soft and hard EM from each, kept per net by objective
+  (1); and the cut-norm E step from soft EM.
+- **Score.** P̂ = R W Rᵀ on the hidden pairs, then the AUC of hidden edges against hidden non-edges.
+- **References.** The degree product dᵢdⱼ of the observed graph (no W), and soft EM under the unscaled W.
+- **Tests.** Per net, the AUC is averaged over the 3 masks. Differences are paired over the 10 nets, with a t interval
+  on 9 dof; each net counts once, so the small nets (about 15 to 20 hidden edges) make the interval noisy.
+  - *H1 (Facebook):* soft EM minus the best of degree, Fiedler and angular rank and hard EM (best = highest mean AUC).
+    It holds if the interval is above zero.
+  - *H2 (Facebook):* the cut-norm E step minus soft EM. It is refuted if the interval is above zero.
+- **Smoke test.** One smoke test (net 3980, seed 100, 1 round) checked only that the script runs; nothing was tuned.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
