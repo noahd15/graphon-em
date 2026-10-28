@@ -1,0 +1,21 @@
+facebook: 18 train, 10 test graphs (n <= 6000); W of facebook_graphon_L2_recal_mnaug_k16_fiedler_T100_hm (R 64); 10% of test pairs hidden
+  degree rank, even                  masked bits/edge  9.129  top-4E recall 0.299 | generated degree W1/mean 0.610  transitivity diff 0.033  isolated 0.000   [26 s]
+  Fiedler rank, even (default)       masked bits/edge  9.265  top-4E recall 0.241 | generated degree W1/mean 0.610  transitivity diff 0.033  isolated 0.000   [51 s]
+ round 1: candidates occupied per graph 149 of 256, pi entropy 4.58 of 8.00 bits
+  free positions, record W           masked bits/edge  6.310  top-4E recall 0.363 | generated degree W1/mean 0.240  transitivity diff 0.132  isolated 0.000   [101 s]
+  EM round 1 (pi only, record W)     masked bits/edge  6.323  top-4E recall 0.366 | generated degree W1/mean 0.240  transitivity diff 0.132  isolated 0.000   [120 s]
+ round 2: candidates occupied per graph 29 of 256, pi entropy 2.60 of 8.00 bits
+  EM round 2 (pi only, record W)     masked bits/edge  6.321  top-4E recall 0.365 | generated degree W1/mean 0.252  transitivity diff 0.137  isolated 0.000   [161 s]
+ round 3: candidates occupied per graph 18 of 256, pi entropy 2.24 of 8.00 bits
+  EM round 3 (pi only, record W)     masked bits/edge  6.320  top-4E recall 0.364 | generated degree W1/mean 0.250  transitivity diff 0.139  isolated 0.000   [202 s]
+ round 4: candidates occupied per graph 15 of 256, pi entropy 2.21 of 8.00 bits
+  EM round 4 (pi only, record W)     masked bits/edge  6.318  top-4E recall 0.364 | generated degree W1/mean 0.250  transitivity diff 0.139  isolated 0.000   [243 s]
+ round 5: candidates occupied per graph 14 of 256, pi entropy 2.20 of 8.00 bits
+  EM round 5 (pi only, record W)     masked bits/edge  6.325  top-4E recall 0.359 | generated degree W1/mean 0.250  transitivity diff 0.139  isolated 0.000   [285 s]
+ round 6: candidates occupied per graph 14 of 256, pi entropy 2.20 of 8.00 bits
+  EM round 6 (pi only, record W)     masked bits/edge  6.319  top-4E recall 0.361 | generated degree W1/mean 0.250  transitivity diff 0.139  isolated 0.000   [327 s]
+ round 7: candidates occupied per graph 14 of 256, pi entropy 2.20 of 8.00 bits
+  EM round 7 (pi only, record W)     masked bits/edge  6.318  top-4E recall 0.363 | generated degree W1/mean 0.250  transitivity diff 0.140  isolated 0.000   [368 s]
+ round 8: candidates occupied per graph 14 of 256, pi entropy 2.20 of 8.00 bits
+  EM round 8 (pi only, record W)     masked bits/edge  6.319  top-4E recall 0.363 | generated degree W1/mean 0.250  transitivity diff 0.140  isolated 0.000   [410 s]
+pass rule (EM round 8 beats even Fiedler on masked bits and generated degree W1): True

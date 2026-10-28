@@ -1,0 +1,8 @@
+#!/bin/bash
+# Run a project script on CPU with the graphdiff checkout (library + splits) on the path:  ./run.sh em_positions.py gph_sbm5_n300
+HERE=$(dirname "$(realpath "$0")")
+GRAPHDIFF=$(realpath "${GRAPHDIFF:-$HERE/../graphdiff}")
+PY=${PY:-/array/dahlenw/miniconda3/envs/digress/bin/python3}
+SCRIPT=$1; shift
+cd "$GRAPHDIFF" && LD_PRELOAD=/array/dahlenw/miniconda3/envs/digress/lib/libgomp.so.1 PYTHONPATH="$GRAPHDIFF:$HERE" \
+  CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=${OMP_NUM_THREADS:-8} nice -n 10 "$PY" "$HERE/$SCRIPT" "$@"

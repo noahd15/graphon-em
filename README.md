@@ -1,0 +1,82 @@
+# graphon-em
+
+Latent node positions under a graphon by EM. Noah Dahle's Advanced ML class project (started 2026-10-01). Separate from the
+graphdiff paper repo on purpose: it uses graphdiff as a library (synthetic graphon families, dataset splits, degree and
+Fiedler rankings, the sort-and-smooth estimator) and reads a few of its recorded fits, but nothing here changes the paper's
+code, defaults, or queues, and it runs on CPU only.
+
+## Setup
+
+The graphdiff checkout is expected at `../graphdiff` (override with `GRAPHDIFF=/path`). Everything runs through the wrapper,
+which puts both repos on `PYTHONPATH`, uses the digress conda interpreter, and nices the process:
+
+    ./run.sh em_positions.py gph_sbm5_n300            # families: smooth_decay, powerlaw, sbm5, ring (n 300 splits)
+    ./run.sh em_spacing.py gph_powerlaw_n300 sortsmooth
+    ./run.sh em_order_probe.py facebook
+    ./run.sh cutnorm.py                               # self-check
+
+Environment knobs: `ROUNDS` (EM rounds for the learned-W arms, 4), `QUICK=k` (first k graphs), `CHAINS` and `START` for
+em_spacing (see its docstring). Outputs go to `results/` as JSON plus a `_<name>.log` per run.
+
+## The question
+
+A graphon W is only identified up to a measure-preserving rearrangement of [0,1], so "the position of a node" is only
+defined relative to a W. The synthetic splits put node i at position (i + 0.5)/n of a known W, so the truth is the node
+label, and the main experiment holds W fixed to the truth and asks whether EM recovers the positions better than the
+degree or Fiedler rankings the paper uses (`em_positions.py`). A second block learns W from the training graphs by EM
+and scores the learned W against the truth; cut distance (`cutnorm.py`) is the recovery metric, with the EM responsibilities
+supplying the alignment map.
+
+## Scripts
+
+- `em_positions.py`: mean-field (soft) EM over 256 candidate positions, damped, 40 passes; hard EM for comparison; scores
+  are the pairwise edge-probability error against the truth (invariant to the symmetries of W), rank correlation, and bits
+  per hidden edge (10% of each test graph's pairs are hidden from the E step). Learned-W arms run EM rounds from the
+  Fiedler positions with W in absolute edge-probability units (no per-graph density scale: that leaves a gauge freedom).
+- `cutnorm.py`: cut norm of a grid function. Exact on a grid of at most 20 cells (max over 2^k sets S, the best T is a
+  sign test); coarsening gives an exact lower bound and, with the L1 remainder, an upper bound; alternating ascent from
+  random starts on the fine grid gives a lower bound that is tight in practice. `cut_distance` applies a given alignment
+  (so it is an upper bound on δ□).
+- `em_spacing.py`: the earlier question, learning the position density π instead of even spacing (Facebook and the
+  synthetic families). Finding: learned spacing repairs a misfit W rather than recovering position structure; π collapses
+  to a few atoms (TV to uniform 0.78 to 0.98), which is the block-model rearrangement of W, not new information.
+- `em_order_probe.py`: the 2026-10-01 probe that started the project (Facebook, n ≤ 6000): EM under even spacing does not
+  beat the Fiedler rank on held-out edges (top-4E recall flat at 0.244), free positions do (about 0.40).
+
+## Results so far (2026-10-02)
+
+Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
+
+| Family | Degree rank | Fiedler rank | Hard EM | Soft EM | Soft EM, learned W |
+|---|---|---|---|---|---|
+| smooth_decay | 1.024 | 0.525 | 0.448 | 0.426 | 0.449 |
+| powerlaw | 0.254 | 0.856 | 0.303 | 0.310 | 0.599 |
+| sbm5 | 1.015 | 0.648 | 0.157 | 0.093 | 0.108 |
+| ring | 1.159 | 0.799 | 0.688 | 0.522 | 0.817 |
+
+Pass rule (fixed before the run: soft EM at the true W beats the Fiedler rank on every family) holds on all four. Soft EM
+beats hard EM where the posterior is multimodal (sbm5, ring) and π stays within 0.2 bits of uniform. EM recovers from a
+bad start (powerlaw from Fiedler: rank correlation 0.08 to 0.77) but does not beat a good one (degree rank 0.82 there).
+Learning W works on sbm5 and smooth_decay and not yet on powerlaw and ring. Cut distance of the learned W (uniform π,
+4 rounds) to the truth, relative to density, fine-grid ascent with the certified coarse interval in brackets:
+
+| Family | EM alignment | Identity | Degree sorted | Constant graphon |
+|---|---|---|---|---|
+| smooth_decay | 0.070 [0.059, 0.346] | 0.057 [0.055, 0.119] | 0.165 [0.047, 0.814] | 0.171 |
+| powerlaw | 0.253 [0.230, 0.533] | 0.274 [0.272, 0.336] | 0.226 [0.225, 0.354] | 0.319 |
+| sbm5 | 0.051 [0.040, 0.297] | 0.057 [0.045, 0.234] | 0.181 [0.154, 1.178] | 0.160 |
+| ring | 0.145 [0.145, 0.516] | 0.100 [0.099, 0.291] | 0.161 [0.156, 0.936] | 0.152 |
+
+Cut-norm E step (`CUT=1` default, `CUT_STEPS` 60, `CUT_K` cells seen by the objective, 256): minimises the cut norm of
+RᵀAR − W∘(Rᵀ obs R) by alternation (inner worst cut, outer Adam step on softmax logits), warm-started from soft EM at the
+true W. Negative result at n 300: the worst cut falls on every family (soft R 0.037 → 0.018 on sbm5) but pair error gets
+worse on three of four (sbm5 0.093 → 0.184, ring 0.522 → 0.567, smooth_decay 0.426 → 0.454; powerlaw 0.310 → 0.288) and
+grows with the step count. The true positions sit at a worst cut of ~0.18 (sampling noise) while any fitted assignment
+reaches 0.02 to 0.08, so the minimiser is not the truth; posterior entropy is unchanged, so softness is not the leak.
+`CUT_K=16` does not help. Numbers under `cut-norm EM` in the JSONs. Next, if picked up again: cut norm as a penalty on
+the likelihood or as the M-step objective, not an E-step replacement.
+
+The EM alignment is the per-graph matching (pooling the coupling over graphs is flat under W's symmetries); it matches
+identity on sbm5 and smooth_decay and beats degree sorting on all four. Learned π moves these by under 0.01 except
+powerlaw (0.299). Full records in `results/em_positions_*.json` under `W_recovery_*`. Write-up: `writeup/method.tex`
+(method and the comparison with Sischka & Kauermann 2022, arXiv 1903.06936, the closest prior work).

@@ -1,0 +1,171 @@
+% CS 6362 Fall 2026 -- Project proposal (template headings, font, margins unchanged).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\bibsep}{2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+
+\newcommand{\cut}{\square}
+
+\title{Can likelihood or cut norm recover graphon node positions?\\[2pt]
+  \large CS 6362 Project Proposal}
+\author{Noah Dahle (noah.dahle@vanderbilt.edu)}
+\date{October 11, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section{Research question and hypotheses}
+\textbf{Question.} When degree does not identify a node's latent position, do positions inferred under the likelihood or
+the cut norm beat degree and spectral orderings, and do the two objectives agree?
+
+\textbf{Formal problem.} A graphon $W:[0,1]^2\to[0,1]$ draws $t_i\sim\mathrm{U}[0,1]$ and
+$A_{ij}\sim\mathrm{Bernoulli}(W(t_i,t_j))$. With $[0,1]$ cut into $M=256$ cells, $W\in[0,1]^{M\times M}$ is symmetric
+and node $i$ of graph $g$ has a posterior $\bm r_i\in\Delta_M$ over cells, stacked as $R_g$. Given graphs
+$A_1,\dots,A_K$ from one graphon, the likelihood problem maximizes the evidence lower bound of
+$\sum_g\log\sum_{t}p(A_g\mid t,W)\,p(t)$:
+\begin{equation}
+  \max_{W,\,R_1,\dots,R_K}\ \sum_{g=1}^K\Big[\sum_{i<j}\sum_{a,b} r_{ia}r_{jb}\big(A_{ij}\log W_{ab}+(1-A_{ij})\log(1-W_{ab})\big)
+  -\sum_i \mathrm{KL}\big(\bm r_i\,\|\,\mathrm{U}_M\big)\Big].
+  \label{eq:elbo}
+\end{equation}
+The cut-norm problem keeps the latents and replaces the likelihood by a block-level discrepancy,
+\begin{equation}
+  \min_{R}\ \big\|\hat W(R)-W\big\|_\cut,\qquad
+  \hat W_{ab}(R)=\frac{(R^\top A R)_{ab}}{c_ac_b-(R^\top R)_{ab}},\qquad
+  \|U\|_\cut=\max_{S,T\subseteq[M]}\frac{1}{M^2}\Big|\sum_{a\in S,b\in T}U_{ab}\Big|,
+  \label{eq:cut}
+\end{equation}
+with $\bm c=R^\top\mathbf 1$. The quantity H1 and H2 concern is the pairwise error $e(R)=\|\hat P-P\|_F/\|P\|_F$ over $i\neq j$,
+$P_{ij}=W^\star(t_i,t_j)$, $\hat P_{ij}=\bm r_i^\top W\bm r_j$, an edge-probability error blind to the symmetries
+of $W$.
+
+\begin{enumerate}[label=\textbf{H\arabic*.},leftmargin=2.5em]
+  \item On the equal-degree families (five-block, ring) at the true $W$, soft EM on \eqref{eq:elbo} has lower $e$ than
+        degree ordering, spectral ordering, and hard EM. \emph{Refuted if:} on either family, soft EM's $e$ is not below
+        the best baseline's by more than the 95\% interval across 3 seeds.
+  \item The cut-norm E step \eqref{eq:cut}, warm-started from the likelihood solution, does not lower $e$ on any family,
+        even though it lowers $\|\hat W(R)-W\|_\cut$ (a sanity check on the optimizer, not the claim).
+        \emph{Refuted if:} on any family $e$ drops by more than its 95\% interval across 3 seeds.
+\end{enumerate}
+
+\section{Contribution and related work}
+\textbf{Anchor paper.} Sischka and Kauermann~\cite{sischka2022} estimate a smooth B-spline graphon and node positions by
+EM with a Gibbs E step, one network at a time, positions being ranks of posterior means. On two simulated graphons at
+$N=500$, one with constant degree, EM from the degree ordering recovers positions where the one-step degree fit does
+not; recovery is judged by eye, and random restarts hit local optima (segment swaps, reversals).
+
+\textbf{My contribution.} A cut-norm objective for positions, compared with the likelihood on the same soft, multi-graph
+latent variables; positions scored numerically against degree, spectral, and hard-EM baselines over seeds; cut-distance
+evaluation with exact bounds. The anchor judges recovery by eye and never asks which objective positions should optimize.
+
+\textbf{Related work.} With cells read as classes, \eqref{eq:elbo} is the variational EM for the stochastic block
+model~\cite{daudin2008}; the algorithm is not new, the question is. Sogan and Rebafka~\cite{sogan2026jgs} estimate a
+graphon from many networks by jointly sorting all nodes by degree, which needs an injective degree; they then show
+degree fails on constant-degree graphons and equal-degree block models and propose rooted motif
+signatures~\cite{sogan2026motif}; I instead infer positions by likelihood or cut norm and score them against truth. Theory is stated in cut distance~\cite{klopp2019}, yet estimates are scored by grid MSE since the cut norm is
+NP-hard; I optimize and evaluate in it.
+
+\section{Experimental design}
+\textbf{Data.}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Source & \# samples & \# groups & Split \\
+\midrule
+Synthetic & my code & $K\times n$ nodes & 4 families, $K$ graphs & truth only \\
+Facebook ego nets & \href{https://snap.stanford.edu/data/ego-Facebook.html}{SNAP} & 4{,}039 nodes, 88{,}234 edges & 10 nets, 53--1{,}035 nodes & 1 net held out \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Both load. Families: five-block, ring, smooth $W(t,s)=e^{-6|t-s|}$, power law. Degree identifies position
+only in the power law: five-block and ring have constant degree, and the smooth kernel's is symmetric about
+$\tfrac12$, giving $|t-\tfrac12|$ only. Defaults $n=300$, $K=10$; scaling uses $n\in\{100,300,1000\}$,
+$K\in\{1,5,20\}$. Facebook (one net is the anchor's 333-actor one): fit $W$ on 9 nets, infer positions on the held-out
+net from 90\% of its edges with $W$ frozen, score AUC on the other 10\%, rotate.
+
+\textbf{Model and notation.} Likelihood E step: damped mean-field fixed point; M step: expected edges over expected
+pairs per cell pair, pooled over graphs, shrunk. Cut-norm E step: inner $\max_{S,T}$ by alternating ascent from random
+starts, outer gradient step on the softmax parameters of $R$.
+
+\textbf{Baseline.} Joint degree ordering over the $K$ graphs~\cite{sogan2026jgs}; Fiedler ordering; hard EM;
+MCMC-EM~\cite{sischka2022}.
+
+\textbf{Intervention.} Objective, soft/hard, $W$ known/learned, family, $n$, $K$, one at a time from the defaults
+(true $W$, soft, $n=300$, $K=10$); fixed: $M=256$, spectral init, damping, shrinkage, budget.
+
+\textbf{Metric.} Positions: $e(R)$ (\S1); Facebook: held-out edge AUC under the same frozen $W$. A
+learned $W$ is scored by $\|U\|_\cut$, $U=W^\star-\hat W^\varphi$ ($\varphi$ from the responsibilities), bracketed
+exactly via its $k\times k$ block average ($k=16$):
+$\|U_{\mathcal P}\|_\cut\le\|U\|_\cut\le\|U_{\mathcal P}\|_\cut+\|U-U_{\mathcal P}\|_1$, the left side by enumeration.
+
+\textbf{Controls.} 3 seeds (graphs, cut-norm restarts); equal iteration budgets; no tuning on truth.
+
+\textbf{Compute.} CPU, 8 threads (Threadripper 5995WX). At $n=300$, $K=10$: orderings and true-$W$ EM 1--6 s,
+learned-$W$ EM 7--24 s; cut-norm and MCMC-EM at $n=1000$, $K=20$ about 5 min. 4 families $\times$ 10 arms $\times$
+3 seeds $\times$ 9 $(n,K)$ $\approx1{,}100$ runs, $\approx$25 h.
+
+\section{Planned results and evidence}
+\textbf{Key figure.} Left: $e$ per family, bars per method; under H1 soft EM's bar sits below degree, spectral,
+and hard EM on five-block and ring, else it overlaps or tops one. Right: cut-norm gap vs.\ $e$ per run; under H2
+cut-norm points sit left of likelihood points, not lower; if false, lower and left.
+
+\textbf{Uncertainty.} 95\% intervals over 3 seeds on every bar and point, and over held-out nets for AUC.
+
+\textbf{Ablation.} Soft posterior $\to$ argmax (hard EM): $e$ rises on five-block and ring only.
+
+\textbf{Expected failure cases.} Learned-$W$ EM failing on ring and power law; a local optimum in the inner cut-norm
+max, checked by enumeration at $k=16$; and, as ascent only lower-bounds that max, the outer step drifting
+to where the bound is loose, caught by rerunning with more restarts.
+
+\section{Scientific reasoning}
+On five-block and ring $d(t)=\int_0^1W(t,s)\,ds$ is constant, so degree ordering is a random permutation. The
+likelihood uses the full adjacency row, separating blocks once $n(p_{\mathrm{in}}-p_{\mathrm{out}})^2/\bar p$ is large. With a multimodal posterior (within a block, rotations of the ring) the argmax picks modes independently per
+node, so soft should beat hard; preliminary runs at the true $W$ agree ($e$ for soft EM, hard
+EM, spectral: 0.09, 0.16, 0.65 on five-block; 0.52, 0.69, 0.80 on ring), and on the power law EM does not beat degree
+(0.31 vs.\ 0.25). H2 follows from the cut norm's weakness: swapping a few nodes moves $\hat W(R)$ by $O(1/n)$ in cut
+norm but changes rows of $\hat P$, a flat direction (true positions: cut gap 0.18; fitted $R$: 0.02--0.08).
+
+\textbf{If H1 holds:} the likelihood identifies position beyond degree, justifying inferred positions over degree
+sorting in my graphon-prior generation model.
+\textbf{If H1 fails:} the likely cause is optimization, not the objective; EM started at the truth tells them apart
+(only an objective failure drifts away).
+\textbf{If H2 holds:} the cut norm is the right metric for $W$ but the wrong objective for positions.
+\textbf{If H2 fails:} the flat-direction argument breaks, likely because a soft $R$ makes swaps non-isolated;
+checked by hard-assigning $R$ first.
+
+\section{Plan to midway}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Week & Task \\
+\midrule
+1 & Cut-norm E step at the true $W$ against the likelihood E step on all four families, 3 seeds \\
+2 & Cut-norm E step inside the full EM loop; Sischka--Kauermann baseline on the same graphs \\
+3 & Exact coarse cut-distance bounds; leave-one-ego-net-out AUC on Facebook; first key figure \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Main risk and fallback.} Learned-$W$ EM works on five-block and smooth (relative cut distance 0.05, 0.07 vs.\
+0.16--0.17 for a constant graphon), not yet on ring and power law; if that persists, full-EM claims cover five-block
+and smooth only, and H1 and H2 still use the true $W$.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,105 @@
+{
+ "scores": {
+  "degree rank, even": {
+   "pair_error": 1.1590837522397475,
+   "rank_corr": 0.1927510583450927,
+   "masked_bits": 7.734127008627052
+  },
+  "Fiedler rank, even": {
+   "pair_error": 0.798809969269083,
+   "rank_corr": 0.4437586806520072,
+   "masked_bits": 6.861925142122946
+  },
+  "hard EM": {
+   "pair_error": 0.6882945209788195,
+   "rank_corr": 0.4960915009956759,
+   "masked_bits": 6.743450295140378
+  },
+  "soft EM": {
+   "pair_error": 0.521518912984814,
+   "rank_corr": 0.6151368168258786,
+   "masked_bits": 6.302526416262468
+  },
+  "cut-norm EM (from soft EM)": {
+   "pair_error": 0.5673199452290878,
+   "rank_corr": 0.591115216795155,
+   "masked_bits": 6.395355810832132,
+   "cut_soft_before": 0.06314272099907338,
+   "cut_soft_after": 0.027713042001407086,
+   "cut_hard_before": 0.1518686216503514,
+   "cut_hard_after": 0.12762439393812308,
+   "cut_truth": 0.1816365750060198
+  },
+  "soft EM, learned W (round 4)": {
+   "pair_error": 0.816821830430191,
+   "rank_corr": 0.4197917888304561,
+   "masked_bits": 5.862828004556771
+  },
+  "W_recovery_W": {
+   "degree_sorted": null,
+   "spectral": 0.14718565344810486,
+   "cut": {
+    "em": {
+     "coarse_lower": 0.1446700668391996,
+     "upper": 0.5157780262824001,
+     "ascent": 0.14517117467545088,
+     "ascent_median_over_graphs": 0.15180429551634486
+    },
+    "identity": {
+     "coarse_lower": 0.0993333628807658,
+     "upper": 0.29095290942372937,
+     "ascent": 0.09994890706587783
+    },
+    "degree": {
+     "coarse_lower": 0.15577899931447842,
+     "upper": 0.9361417685251249,
+     "ascent": 0.16113021151950427
+    }
+   },
+   "constant_cut": 0.15191875672114172
+  },
+  "soft EM, learned W and pi (round 4)": {
+   "pair_error": 0.7243888267811803,
+   "rank_corr": 0.4635899136092913,
+   "masked_bits": 5.863196096972266
+  },
+  "W_recovery_W_pi": {
+   "degree_sorted": null,
+   "spectral": 0.1472039520740509,
+   "cut": {
+    "em": {
+     "coarse_lower": 0.14403443792869464,
+     "upper": 0.5214177102546826,
+     "ascent": 0.14446485046879212,
+     "ascent_median_over_graphs": 0.15127103046115675
+    },
+    "identity": {
+     "coarse_lower": 0.09896391537984382,
+     "upper": 0.2907825763156549,
+     "ascent": 0.09948586911297148
+    },
+    "degree": {
+     "coarse_lower": 0.1553920359360628,
+     "upper": 0.9272078836327842,
+     "ascent": 0.16075506026311367
+    }
+   },
+   "constant_cut": 0.15191875672114172
+  }
+ },
+ "passed": true,
+ "config": {
+  "dataset": "gph_ring_n300",
+  "M": 256,
+  "iters": 40,
+  "hold": 0.1,
+  "rounds": 4,
+  "damp": 0.5,
+  "sigma0": 0.05,
+  "quick": 0,
+  "cut_steps": 60,
+  "cut_lr": 0.2,
+  "cut_starts": 16,
+  "cut_k": 256
+ }
+}
