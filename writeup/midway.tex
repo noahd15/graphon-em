@@ -1,0 +1,206 @@
+% CS 6362 Fall 2026 -- Midway report (DRAFT; preamble as in proposal.tex). Every number is from results/ (README.md has
+% the protocols, each committed before its run).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\bibsep}{2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+
+\newcommand{\cut}{\square}
+
+\title{Can likelihood or cut norm recover graphon node positions?\\[2pt]
+  \large CS 6362 Midway Report}
+\author{Noah Dahle (noah.dahle@vanderbilt.edu)}
+\date{October 28, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section{Question, hypotheses, and one correction}
+\textbf{Question} (unchanged). When degree does not identify a node's latent position, do positions inferred under the
+likelihood or the cut norm beat degree and spectral orderings, and do the two objectives agree? The likelihood problem
+is the evidence lower bound (1) of the proposal: soft responsibilities $R_g\in\Delta_M^{n}$ over $M=256$ cells per
+graph, mean-field E step, and an M step that pools expected edges over graphs.
+
+\textbf{Correction to the cut-norm objective (2).} As stated in the proposal, (2) compares $\hat W(R)$, pooled over all
+graphs, with $W$. But $\hat W(R)$ is exactly the unshrunk M step. Minimizing over $W$ therefore makes the pooled
+discrepancy zero for every $R$, so it cannot select positions, and a cut-norm M step or M-step penalty reduces to the
+likelihood M step. The objective I optimize is the per-graph cut distance between the observed graph and $W$ at
+positions $R_g$:
+\begin{equation}
+  \min_{R_g}\ \frac{1}{\rho\,|O_g|}\,\big\|R_g^\top A_g R_g - W\circ(R_g^\top O_g R_g)\big\|_\cut,\qquad
+  \|U\|_\cut=\max_{S,T\subseteq[M]}\Big|\sum_{a\in S,\,b\in T}U_{ab}\Big|,
+  \label{eq:cut}
+\end{equation}
+where $O_g$ is the observed-pair mask (no diagonal, no held-out pairs), $|O_g|$ its number of pairs, and $\rho$ the
+density. The E step runs 60 Adam steps on the softmax parameters of $R_g$. Each step takes the subgradient at the
+worst $(S,T)$ found by alternating ascent from 16 starts.
+
+\textbf{Score.} $e(R)=\|\hat P-P\|_F/\|P\|_F$ over $i\neq j$, pooled over a seed's graphs, with
+$\hat P_{ij}=\bm r_i^\top W\bm r_j$. Point positions enter as bilinear weights on their two neighbouring cells, so the
+true positions score exactly $e=0$; one-hot nearest cells left a floor of 0.06--0.09 on the sharp-edged families. The
+proposal's preliminary numbers (e.g.\ 0.09 for soft EM on five-block) were a different score, the mean $|\hat P-P|$
+over pairs divided by the density. They are superseded by the values below.
+
+\textbf{Hypotheses} (unchanged). \textbf{H1}: on five-block and ring at the true $W$, soft EM has lower $e$ than degree
+ordering, spectral ordering, and hard EM. \textbf{H2}: the cut-norm E step, warm-started from soft EM, does not lower
+$e$ on any family.
+
+\section{What was done (weeks 1--3)}
+Each test below had its protocol and script committed before its run (repository \texttt{README.md}). There was no
+tuning on the truth.
+\begin{itemize}
+  \item \textbf{Data.} Each seed $s\in\{0,1,2\}$ draws $K=10$ fresh graphs with $n=300$ per family, using the
+        sampler of my generation codebase (average degree 10), and a 10\% held-out pair mask.
+  \item \textbf{Starts.} One start was added to the plan: an \emph{angular} ordering, the angle of each node in the
+        plane of the 2nd and 3rd eigenvectors of $D^{-1/2}AD^{-1/2}$, which a ring needs. Soft and hard EM run from the
+        Fiedler, degree, and angular orderings, and each graph keeps the run with the highest objective (1) on its
+        observed pairs. This uses no truth.
+  \item \textbf{Week 1.} The cut-norm E step against soft EM at the true $W$, on all four families.
+  \item \textbf{Week 2.} The cut-norm E step inside the learned-$W$ EM loop (8 rounds; the test graphs are separate).
+        The Sischka--Kauermann E step~\cite{sischka2022}, run as single-site Gibbs on the grid, with their readout.
+  \item \textbf{Week 3.} A check that the cut-norm optimizer is not exploiting its own search (exact enumeration at
+        $k=16$). Leave-one-ego-net-out AUC on SNAP Facebook. The key figure (Fig.~\ref{fig:key}).
+\end{itemize}
+
+\section{Results}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/key_figure.pdf}
+  \caption{Left: $e$ at the true $W$, mean over 3 seeds with 95\% $t$ intervals ($n=300$, 10 graphs per seed). Right:
+  worst cut (relative to observed pairs $\times$ density) against $e$, one point per seed. Arrows go from soft EM to
+  the cut-norm E step started from it. The true positions have $e=0$ and the largest cut on every family.}
+  \label{fig:key}
+\end{figure}
+
+\textbf{H1 holds on both equal-degree families}, but only with start selection (Fig.~\ref{fig:key}, left).
+\begin{itemize}
+  \item \emph{Five-block:} soft EM 0.229 against hard EM 0.375, the best competitor. The difference is
+        $-0.146$ $[-0.206,-0.086]$.
+  \item \emph{Ring:} soft EM 0.435 against the angular ordering 0.550, $-0.115$ $[-0.124,-0.106]$.
+  \item \emph{From the Fiedler start alone, H1 fails on ring:} soft EM gets 0.685, which is $+0.135$ worse than the
+        angular ordering. On five-block the interval includes zero.
+  \item \emph{The other families,} which are outside H1, behave as expected. On smooth, soft EM beats hard EM by 0.096.
+        On power law, degree identifies position and the degree ordering is slightly better: 0.300 against 0.312.
+\end{itemize}
+
+\textbf{H2 is not refuted on any family.} The cut-norm step raises $e$ on every family: by $+0.163$, $+0.035$,
+$+0.017$ and $+0.007$ on five-block, ring, smooth and power law. Every interval lies above zero.
+\begin{itemize}
+  \item \emph{The optimizer is not the cause.} The drop in the worst cut is real under all three measures: the
+        optimizer's own ascent, a fresh ascent with $16\times$ the starts and an unseen seed, and the exact maximum
+        over unions of 16 blocks.
+  \item \emph{The objective is the cause.} Even by exact enumeration at 16 blocks, the true positions have a
+        \emph{larger} worst cut than soft EM on every family: $+0.016$ to $+0.038$, all intervals above zero. At
+        $n=300$ the empirical cut distance is minimized away from the truth, so minimizing it further moves away from
+        the truth.
+  \item \emph{Caveat.} Part of the gap is that a soft $R$ averages each node's edge noise over cells, which lowers
+        every cut; the true positions are points.
+  \item \emph{One metric exception.} On power law the old pair-error score improves (0.318 to 0.294) while $e$
+        worsens.
+\end{itemize}
+
+\textbf{Learned $W$.} The proposal's main risk was that learned-$W$ EM would fail on ring and power law. It did not:
+with the start rule, the likelihood arm comes close to soft EM at the true $W$ on every family. Putting the cut-norm
+step in the loop makes everything worse, because it pulls $W$ toward the constant graphon.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & five-block & ring & smooth & power law \\
+\midrule
+$e$, likelihood loop (true-$W$ soft EM) & 0.262 (0.229) & 0.450 (0.435) & 0.415 (0.406) & 0.314 (0.312) \\
+$e$, cut-norm loop $-$ likelihood loop & $+0.415$ & $+0.145$ & $+0.114$ & $+0.097$ \\
+cut distance of $W$ to truth: likelihood / cut-norm / constant & 0.05 / 0.15 / 0.16 & 0.04 / 0.09 / 0.15 & 0.07 / 0.16 / 0.17 & 0.11 / 0.16 / 0.32 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All differences have 95\% intervals above zero.
+
+\textbf{MCMC baseline} (the Sischka--Kauermann E step at the true $W$, on the same graphs).
+\begin{itemize}
+  \item \emph{The ring failure from the Fiedler start is mostly a mean-field local optimum.} From that start, Gibbs
+        reaches 0.436, mean field 0.685, and mean field with 25{,}000 passes (about the same wall-clock) 0.574.
+  \item \emph{Mean field with start selection matches Gibbs} to within 0.015 on every family, at about $1/600$ of the
+        compute.
+  \item \emph{Their readout is what loses.} Ranking posterior means and spreading them evenly costs $+0.28$ on ring
+        and $+0.11$ on five-block, because on a symmetric graphon the posterior mean averages equivalent positions.
+        Soft EM beats their baseline on all four families.
+  \item \emph{The chains did not converge on ring} by the rule fixed in advance. With $5\times$ longer chains, the
+        chain from Fiedler stays 0.020 behind the chains from the other starts. So I claim only that soft EM is within
+        0.016 of the best chain found, not that it is near the Bayes-optimal $e$.
+\end{itemize}
+
+\textbf{Facebook} (SNAP ego nets; $W$ fitted on 9 nets, positions inferred on the held-out net from 90\% of its
+pairs, AUC on the other 10\%, rotated over all 10 nets, 3 masks each).
+\begin{itemize}
+  \item \emph{H2 again:} soft EM gets AUC 0.929 and the cut-norm step 0.926, a difference of $-0.004$
+        $[-0.009,+0.001]$.
+  \item \emph{H1 is not significant:} soft EM against hard EM, the best competitor, is $+0.013$ $[-0.001,+0.026]$,
+        positive on 9 of 10 nets.
+  \item \emph{The orderings alone reach only 0.63--0.73,} and soft EM beats the degree-product predictor, which needs
+        no $W$, by $+0.140$ $[+0.095,+0.185]$. So a $W$ fitted on other nets transfers.
+\end{itemize}
+
+\textbf{Scaling} (Fig.~\ref{fig:scaling}; protocol fixed before the runs).
+\begin{itemize}
+  \item \emph{More nodes} ($n=100,300,1000$ at the true $W$, density fixed). Soft EM's $e$ falls on every family,
+        about $3\times$ over the range ($10\times$ on five-block). H1 holds at every $n$; on five-block at $n=1000$,
+        hard EM nearly catches up ($-0.003$).
+  \item \emph{The cut-norm excess shrinks only partly.} On ring it goes $+0.037$, $+0.035$, $+0.027$, so it grows
+        relative to $e$. H2 is not refuted at any $n$. At $n=1000$ the true positions still have $2$--$9\times$ soft
+        EM's worst cut, so the objective still ranks them the wrong way.
+  \item \emph{More training graphs} ($K=1,5,10,20$, $W$ learned). The likelihood loop saturates by $K=5$, within 0.012
+        of true-$W$ soft EM at $K=20$. At $K=1$ it fails on five-block (its $W$ is at the constant graphon). The
+        cut-norm loop's excess shrinks with $K$ on three families (ring: $+0.249$ to $+0.097$) but stays at $+0.42$ on
+        five-block.
+\end{itemize}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/scaling.pdf}
+  \caption{$e$ against $n$ at the true $W$ (left) and against the number of training graphs with $W$ learned (right).
+  Mean over 3 seeds, 95\% $t$ intervals.}
+  \label{fig:scaling}
+\end{figure}
+
+\section{Changes from the proposal}
+\begin{itemize}
+  \item The cut-norm objective is the per-graph form \eqref{eq:cut}. The pooled form, as a cut-norm M step or a
+        penalty, is degenerate (\S1).
+  \item An angular start and per-graph start selection by objective (1) were added. Without them H1 fails on ring.
+  \item $e$ uses bilinear weights for point positions, so the floor at the truth is zero.
+  \item The MCMC baseline is the E step and readout only, on the grid and at the true $W$. Their B-spline M step is
+        out of scope for H1.
+  \item \emph{Facebook:} the ego node is dropped, because it is adjacent to every node by construction. This makes
+        net 0 the anchor's 333-actor net. $W$ is rescaled to each held-out net's density, since densities differ
+        $4\times$; the unscaled $W$ was no better ($-0.007$ $[-0.019,+0.005]$).
+  \item \emph{Scaling grid trimmed:} $K$ varies only with $W$ learned, since at the true $W$ it only pools graphs. The
+        density is held fixed as $n$ grows.
+\end{itemize}
+
+\section{Plan to the final report}
+\begin{itemize}
+  \item The scaling results: does the excess of the cut-norm step shrink as $n$ grows, and how many graphs does the
+        learned $W$ need?
+  \item The downstream test that motivated the project: inferred positions in place of the degree ordering in my
+        graphon-prior generation model.
+  \item The final write-up, with the figure updated for scaling.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,25 @@
+gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
+seed 0: 10 graphs  [15 s]
+seed 1: 10 graphs  [27 s]
+seed 2: 10 graphs  [39 s]
+gph_smooth_decay_n300: true W smooth_decay, 3 seeds x 10 fresh graphs of n 100; e = ||P_hat - P||_F / ||P||_F, pair error alongside
+  fiedler rank                 e 0.856  (seeds 0.836 0.866 0.865)   pair error 0.849
+  soft EM from fiedler         e 0.679  (seeds 0.673 0.687 0.676)   pair error 0.819
+  hard EM from fiedler         e 0.855  (seeds 0.845 0.861 0.858)   pair error 0.837
+  degree rank                  e 0.949  (seeds 0.947 0.944 0.955)   pair error 1.001
+  soft EM from degree          e 0.724  (seeds 0.722 0.721 0.729)   pair error 0.882
+  hard EM from degree          e 0.938  (seeds 0.930 0.935 0.948)   pair error 0.971
+  angular rank                 e 0.875  (seeds 0.866 0.889 0.870)   pair error 0.886
+  soft EM from angular         e 0.718  (seeds 0.734 0.719 0.700)   pair error 0.870
+  hard EM from angular         e 0.874  (seeds 0.874 0.876 0.873)   pair error 0.875
+  soft EM                      e 0.676  (seeds 0.673 0.696 0.659)   pair error 0.814
+  hard EM                      e 0.851  (seeds 0.845 0.851 0.858)   pair error 0.832
+  cut-norm E step              e 0.707  (seeds 0.705 0.726 0.691)   pair error 0.872
+  cut-norm E step, argmax      e 0.901  (seeds 0.905 0.905 0.893)   pair error 0.872
+  true positions (floor)       e 0.000  (seeds 0.000 0.000 0.000)   pair error 0.000
+  start kept by objective (1), graphs: soft EM {'fiedler': 24, 'angular': 5, 'degree': 1}; hard EM {'fiedler': 28, 'angular': 2}
+  worst cut (relative): soft EM 0.079 -> cut-norm E step 0.014;  true positions 0.348
+  H1                e[soft EM] - e[hard EM] = -0.1754  95% [-0.2312, -0.1196]  {'holds': None}
+  H1_fiedler_start  e[soft EM from fiedler] - e[hard EM from fiedler] = -0.1762  95% [-0.1895, -0.1629]  
+  H2                e[cut-norm E step] - e[soft EM] = +0.0314  95% [+0.0291, +0.0338]  {'refuted': False}
+  H2_argmax         e[cut-norm E step, argmax] - e[soft EM] = +0.2252  95% [+0.1916, +0.2588]  

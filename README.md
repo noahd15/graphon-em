@@ -324,6 +324,53 @@ is varied only with W learned. Every family is run, because compute is cheap: ab
 - **Smoke tests.** These were run at seed 100 and checked only that the scripts run. Default outputs reproduce byte for
   byte.
 
+**Results in n (2026-10-28).** e at the true W, mean over 3 seeds × 10 graphs, at n = 100 / 300 / 1000. The cut-norm
+excess is the cut-norm step minus soft EM, with a 95% interval. The worst cut is the optimizer's measure, relative to
+observed pairs × density.
+
+| Family | Soft EM | Best competitor | Cut-norm excess, n = 100 | n = 300 | n = 1000 | Worst cut, soft EM / truth |
+|---|---|---|---|---|---|---|
+| sbm5 | 0.822 / 0.229 / 0.081 | hard EM 0.996 / 0.375 / 0.084 | +0.102 [+0.047, +0.156] | +0.163 [+0.160, +0.165] | +0.027 [+0.023, +0.031] | 0.092 / 0.354, 0.033 / 0.143, 0.011 / 0.044 |
+| ring | 0.753 / 0.435 / 0.235 | hard EM 0.923, angular 0.550, hard EM 0.320 | +0.037 [+0.017, +0.057] | +0.035 [+0.029, +0.041] | +0.027 [+0.021, +0.033] | 0.101 / 0.345, 0.046 / 0.144, 0.025 / 0.044 |
+| smooth_decay | 0.676 / 0.406 / 0.233 | hard EM 0.851 / 0.503 / 0.266 | +0.031 [+0.029, +0.034] | +0.017 [+0.013, +0.021] | +0.009 [+0.009, +0.010] | 0.079 / 0.348, 0.031 / 0.145, 0.013 / 0.046 |
+| powerlaw | 0.483 / 0.312 / 0.184 | degree 0.461 / 0.300 / 0.179 | +0.007 [−0.004, +0.019] | +0.007 [+0.002, +0.013] | +0.004 [+0.004, +0.004] | 0.042 / 0.336, 0.016 / 0.144, 0.005 / 0.045 |
+
+- **Soft EM's e falls with n on every family, as expected.** From n = 100 to 1000 it falls about 3× on ring, smooth
+  and powerlaw (about √10) and 10× on sbm5, where the blocks become separable.
+- **H1 holds at every n on sbm5 and ring**, by the same rule. Its margin shrinks on sbm5, where hard EM catches up as the
+  posteriors concentrate (−0.003 at n = 1000). From the Fiedler start alone, H1 fails on ring at n = 1000 (+0.127)
+  as at 300, but not at n = 100, where every method is poor.
+- **Degree still beats soft EM on powerlaw** at every n, by 0.022, 0.012 and 0.005.
+- **The cut-norm excess shrinks only partly, against the expectation.** From n = 300 to 1000 it shrinks on every
+  family, but it stays above zero everywhere except powerlaw at n = 100. H2 is not refuted at any n. It is not
+  monotone: on sbm5 it peaks at n = 300, and on ring it barely moves (0.037, 0.035, 0.027). Relative to soft EM's e,
+  the ring excess *grows* (5%, 8%, 11%).
+- **The truth's worst cut stays larger than soft EM's.** From n = 100 to 1000 the truth's drops about 8× and soft EM's
+  4–8× (least on ring). At n = 1000 the true positions still have 2–9× soft EM's worst cut.
+
+**Results in K (2026-10-28).** W learned, n = 300, 10 test graphs per seed; e is the mean over 3 seeds at
+K = 1 / 5 / 10 / 20 training graphs. The cut distance of the likelihood arm's W to the truth uses the EM alignment.
+
+| Family | e, likelihood | e, cut − likelihood | Cut distance of W (likelihood; constant graphon) | True-W soft EM |
+|---|---|---|---|---|
+| sbm5 | 0.662 / 0.279 / 0.262 / 0.241 | +0.119 [−0.142, +0.380] / +0.427 / +0.415 / +0.418 | 0.159 / 0.065 / 0.052 / 0.038; 0.160 | 0.229 |
+| ring | 0.530 / 0.454 / 0.450 / 0.448 | +0.249 / +0.197 / +0.145 / +0.097 | 0.082 / 0.050 / 0.043 / 0.040; 0.152 | 0.435 |
+| smooth_decay | 0.524 / 0.420 / 0.415 / 0.412 | +0.166 / +0.149 / +0.114 / +0.089 | 0.157 / 0.075 / 0.074 / 0.071; 0.171 | 0.406 |
+| powerlaw | 0.331 / 0.317 / 0.314 / 0.314 | +0.364 / +0.134 / +0.097 / +0.069 | 0.218 / 0.128 / 0.107 / 0.115; 0.319 | 0.312 |
+
+Every e difference not shown with an interval has its interval above zero.
+
+- **The likelihood arm improves with K and saturates by K = 5.** At K = 20 it is within 0.012 of soft EM at the true W
+  on every family.
+- **K = 1 fails on sbm5, as expected.** The learned W is at the constant graphon (0.159 against 0.160; one of three
+  seeds lies above it), so the family is inconclusive there, and H2's interval includes zero. On smooth_decay, K = 1
+  is borderline: 0.157 against 0.171, with one seed above. Ring and powerlaw already work at K = 1, where the start
+  rule picks angular or degree on every seed.
+- **H2 is not refuted at any K.** The cut-norm loop's excess shrinks with K on ring, smooth_decay and powerlaw
+  (ring: +0.249 to +0.097), because with more graphs the M step averages out more of each graph's noise-fitted
+  positions. On sbm5 it stays at about +0.42, and the cut-norm loop's W stays at the constant graphon (0.150 at K = 20). So the
+  objective's ranking of truth against soft EM has not flipped by n = 1000 at this density.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
