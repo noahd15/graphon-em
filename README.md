@@ -172,6 +172,18 @@ reproduced exactly.
 - The predictive and marginal readouts agree to within 0.003, so the samples carry no useful dependence beyond the
   marginals at this n.
 
+### Amendments (2026-10-28, committed before these runs)
+
+- **Learned W on ring and powerlaw.** `confirm_learned.py` is run unchanged on the two remaining families. The same
+  inconclusive rule applies. This tests whether the start rule fixes the learned-W failures that em_explore.py found
+  on these families (proposal, main risk).
+- **Convergence of the Gibbs chains on ring.** `confirm_gibbs.py` with chains 5× longer (5000 sweeps, burn-in 2500,
+  thin 25, so 100 samples), seed 0 only, reporting each start's chain on its own. The chains count as converged if the
+  three long chains' predictive e agree to within 0.01, and agree to within 0.01 with the 1000-sweep selected chain on
+  seed 0 (0.423). If they converge, the claim that "soft EM matches the posterior predictive" can be stated as
+  "near the Bayes-optimal e" (squared loss on P, under the model). The data's even spacing departs from the model's
+  iid prior, so that claim is with respect to the model.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.

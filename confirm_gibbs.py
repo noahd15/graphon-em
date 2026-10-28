@@ -10,6 +10,7 @@ before the run (2026-10-28). Their M step (B-spline W) is out of scope: H1 is at
   matched  soft EM from Fiedler with MATCHED passes, about one Gibbs chain's wall-clock
 Comparisons (paired over seeds, t interval) are descriptive; H1 keeps its competitor list.
   ./run.sh confirm_gibbs.py gph_ring_n300          (SEED0=100 K=1 SEEDS=1 TIMING=1 to time a chain and a pass only)
+  SWEEPS=5000 BURN=2500 THIN=25 SEEDS=1 TAG=_long  the convergence check: 5x longer chains on seed 0
 """
 import json, os, sys, time
 from pathlib import Path
@@ -19,7 +20,8 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent
 dataset = sys.argv[1] if len(sys.argv) > 1 else "gph_ring_n300"
-SWEEPS, BURN, THIN, MATCHED = 1000, 500, 5, int(os.environ.get("MATCHED", 25000))
+SWEEPS, BURN, THIN = (int(os.environ.get(k, v)) for k, v in (("SWEEPS", 1000), ("BURN", 500), ("THIN", 5)))
+MATCHED, TAG = int(os.environ.get("MATCHED", 25000)), os.environ.get("TAG", "")
 lib = (ROOT / "confirm.py").read_text().split("\nt0 = time.time()")[0]
 sys.argv = [str(ROOT / "confirm.py"), dataset]
 cs = {"__name__": "confirm_lib", "__file__": str(ROOT / "confirm.py")}
@@ -92,6 +94,8 @@ for seed in range(SEED0, SEED0 + SEEDS):
         arms = {name: sq_errors(R, P_true) for name, (R, _) in run_graph(t)[0].items()}
         chains = {s: gibbs(t, STARTS[s](t), W_true, np.random.default_rng((seed, k, i))) for i, s in enumerate(START_NAMES)}
         best = max(chains, key=lambda s: chains[s]["ll"]); picks[best] = picks.get(best, 0) + 1
+        for s in ("degree", "angular"):     # every chain on its own: agreement across starts is the convergence check
+            arms[f"Gibbs from {s}, predictive"] = sq_errors_P(chains[s]["P"], P_true)
         for label, c in (("Gibbs from fiedler", chains["fiedler"]), ("Gibbs", chains[best])):
             arms[f"{label}, predictive"] = sq_errors_P(c["P"], P_true)
             arms[f"{label}, marginals"] = sq_errors(c["R"], P_true)
@@ -126,4 +130,4 @@ for k, v in comparisons.items():
     print(f"  {k:30s} e[{v['a']}] - e[{v['b']}] = {v['mean']:+.4f}  95% [{v['lo']:+.4f}, {v['hi']:+.4f}]", flush=True)
 json.dump(dict(per_seed=per_seed, comparisons=comparisons, gibbs_start_picks=picks,
                config=dict(dataset=dataset, seeds=list(range(SEED0, SEED0 + SEEDS)), K=K, n=n, M=M, sweeps=SWEEPS, burn=BURN, thin=THIN, matched=MATCHED)),
-          open(L / f"confirm_gibbs_{dataset}{'' if SEED0 == 0 and K == 10 and SEEDS == 3 else '_smoke'}.json", "w"), indent=1)
+          open(L / f"confirm_gibbs_{dataset}{TAG}{'' if SEED0 == 0 and K == 10 and (SEEDS == 3 or TAG) else '_smoke'}.json", "w"), indent=1)
