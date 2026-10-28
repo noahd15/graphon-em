@@ -68,10 +68,11 @@ def objective(A, obs, r, W):
     return float(ll / 2 - kl) / float(obs.sum() / 2)
 
 
-def sq_errors(R, P_true):
-    """(sum of squared errors, sum of squared truth) over i != j: the pieces of e(R), pooled over graphs by the caller."""
+def sq_errors(R, P_true, W=None):
+    """(sum of squared errors, sum of squared truth) over i != j: the pieces of e(R), pooled over graphs by the caller.
+    W is the arm's graphon (the truth unless learned)."""
     off = ~torch.eye(R.size(0), dtype=torch.bool)
-    D = (R @ W_true @ R.T - P_true)[off]
+    D = (R @ (W_true if W is None else W) @ R.T - P_true)[off]
     return float((D.double() ** 2).sum()), float((P_true[off].double() ** 2).sum())
 
 

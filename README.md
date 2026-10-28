@@ -87,6 +87,27 @@ e is the mean over 3 seeds; the paired 95% intervals are on per-seed differences
 - Caveat on powerlaw: under the old pair error (MAP cell, L1), the cut-norm step *improves* powerlaw (0.318 → 0.294, as
   in the 10-02 single-seed run), whereas under e it worsens it. The H2 verdict on powerlaw therefore depends on the metric.
 
+### H2 with W learned (fixed 2026-10-28, committed before the run)
+
+`confirm_learned.py`, run on sbm5 and smooth_decay, the two families where learned-W EM works.
+
+- **Data.** Seed s ∈ {0, 1, 2} draws K = 10 fresh training graphs and 10 fresh test graphs, n = 300, with the same
+  sampler as above (the proposal's default K).
+- **Start.** Each of the three starts gives a round-0 W. Training keeps the start with the highest objective (1) summed
+  over the training graphs, and both arms start from it.
+- **Arms.** Each arm runs 8 rounds with PSEUDO 5 and uniform π.
+  - *Likelihood:* soft E step, then M step.
+  - *Cut-norm:* soft E step, then the per-graph cut-norm E step warm-started from it, then M step.
+  - The cut norm is used in its per-graph form because the pooled form of (2) is exactly zero after an unshrunk M step
+    (Ŵ(R) *is* that M step), and with shrinkage nearly zero, so it cannot move R. For the same reason, a cut-norm M step
+    or penalty reduces to the likelihood M step and is not run.
+- **Test.** Under each arm's own W, positions come from soft EM with the start chosen as in `confirm.py`; the cut arm then
+  takes the cut-norm E step. e uses P̂ = R W Rᵀ under the arm's W.
+- **Test of H2.** d = e(cut) − e(likelihood), paired t interval over the seeds. H2 is refuted if the interval lies below
+  zero on either family.
+- **Inconclusive rule.** If the likelihood arm's W is not below the constant graphon in cut distance (EM alignment), the
+  family is reported as inconclusive for learned W.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
