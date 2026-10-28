@@ -121,6 +121,31 @@ Reading: each graph's cut-norm E step fits that graph's sampling noise, and the 
 noise-fitted positions into a flatter W. The next round has less structure to place nodes by, so the error compounds,
 as expected from the true-W result.
 
+### Sischka–Kauermann E step as a baseline (fixed 2026-10-28, committed before the run)
+
+`confirm_gibbs.py`, true W, all four families. It runs on `confirm.py`'s graphs (same seeds and draws, and its arms
+reproduce exactly), so every comparison is paired.
+
+- **Scope.** The S–K E step and readout only. Their B-spline M step is out of scope because H1 is at the true W, where
+  there is no M step.
+- **Sampler.** Single-site Gibbs, random scan over the 256 cells. Each chain runs 1000 sweeps; the first 500 are
+  discarded and every 5th sweep after that is kept (100 samples). There is one chain per start (Fiedler, degree,
+  angular). One chain takes about 14.5 s at n = 300; the incremental conditional was checked against brute force.
+- **Readouts** from the same chains:
+  - *Predictive:* P̂ᵢⱼ = the mean of W(zᵢ, zⱼ) over the samples. This is the primary readout, because it survives a
+    chain drifting along a symmetry.
+  - *Marginals:* P̂ = R W Rᵀ, with R the visit frequencies.
+  - *S–K:* the rank of the posterior mean position, spread evenly.
+- **Starts.** Gibbs from Fiedler, and Gibbs with the start kept per graph by the chain's mean log-likelihood per
+  observed pair (no truth used).
+- **Matched compute.** Soft EM from Fiedler with 25,000 passes, about one chain's wall-clock at 0.58 ms per pass.
+- **Comparisons** (paired t intervals over 3 seeds; descriptive, H1 keeps its competitor list):
+  - Gibbs vs. mean field, both from Fiedler, at 40 passes and at matched compute. This asks whether the ring failure
+    comes from mean field or from multimodality.
+  - Selected Gibbs vs. soft EM.
+  - S–K readout vs. predictive on the same chains. This asks whether their readout loses information under symmetry.
+  - Soft EM vs. the S–K baseline, i.e. selected-start Gibbs with the S–K readout.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
