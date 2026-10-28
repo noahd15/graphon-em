@@ -593,6 +593,42 @@ differ only by their bias P − R W Rᵀ, so soft and point arms are comparable,
   seed (descriptive).
 - **Smoke test.** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
 
+**Results (2026-10-28).** Mean over 3 seeds; intervals are the truth minus the arm (95%). The second ascent (node
+check, 16 starts) is 0.001 to 0.003 below the first on every arm and family, with the same ordering, so the ascent has
+converged to within the differences that matter. The e values reproduce `confirm.py`.
+
+| Family | Truth: node / held-out | Truth − hard EM: node | Truth − soft EM: node | Truth − hard EM: held-out | Truth − soft EM: held-out | Held-out: arms below zero | Verdict: node / held-out |
+|---|---|---|---|---|---|---|---|
+| sbm5 | 0.195 / 0.562 | −0.002 [−0.004, +0.001] | +0.000 [−0.001, +0.001] | −0.004 [−0.009, +0.000] | −0.003 [−0.005, −0.001] | 7 of 8 | mixed / mixed |
+| ring | 0.196 / 0.574 | −0.021 [−0.035, −0.007] | +0.001 [+0.001, +0.002] | −0.019 [−0.023, −0.015] | −0.005 [−0.011, +0.002] | 5 of 8 | fails / mixed |
+| smooth_decay | 0.197 / 0.568 | −0.008 [−0.013, −0.003] | +0.007 [+0.003, +0.010] | −0.015 [−0.026, −0.005] | −0.005 [−0.008, −0.003] | 6 of 8 | fails / mixed |
+| powerlaw | 0.193 / 0.558 | +0.070 [+0.062, +0.079] | +0.057 [+0.050, +0.063] | −0.014 [−0.028, −0.000] | −0.020 [−0.024, −0.017] | 7 of 8 | fails / mixed |
+
+- **On the pairs the fit used, fitted positions absorb noise.** With every arm facing the same noise, the truth is
+  still above soft EM on ring and smooth_decay, and above the cut-norm E step (soft and argmax) on all four families.
+  On powerlaw it is above every fitted arm by +0.06 to +0.07: the fits match each node's realised degree, and a node's
+  degree noise is the direction the worst cut finds. So the node-level cut fails on ring, smooth_decay and powerlaw,
+  and is mixed on sbm5.
+- **On the hidden pairs, the truth is lowest, as expected, but only barely.** The truth's held-out cut is below every
+  arm's on every family: all 32 mean differences are negative, and 25 of the 32 intervals lie below zero. None lies
+  above. That confirms the expectation fixed in the protocol. But the noise floor is about 0.56 and the differences are
+  0.002 to 0.02 (about 150 hidden edges per graph), so it is far too noisy to be decisive. The held-out cut tracks e
+  well across arms: Spearman +0.53 to +0.98 per seed.
+- **Selection.** No rule is better on any family. The node pick is worse on sbm5 and ring (both kinds) and on
+  smooth_decay (hard EM). The held-out pick is worse for hard EM on sbm5, ring and smooth_decay and for soft EM on
+  ring; everything else ties.
+- **Consequence (as fixed).** The node cut on observed pairs ranks no family correctly, so no E step is built, and the
+  held-out node cut is not better at selection anywhere. At n = 300 the cut norm, even at the node level, cannot place
+  nodes.
+- **The three cut norm tests together.**
+  1. Over cells, the cut is confounded by how many cells an arm occupies.
+  2. Over nodes, on the pairs the fit used, fitted positions absorb noise and score below the truth.
+  3. Over nodes, on independent pairs, the truth scores lowest, as the cut norm's theory says it should. But with 10%
+     of pairs the signal is about 1% of the noise floor.
+
+  So the cut norm is the right criterion in expectation only on data the fit has not seen. A cross-fitted version
+  (fit on half the pairs, measure on the other half, and swap) would raise its signal. That is left as future work.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.

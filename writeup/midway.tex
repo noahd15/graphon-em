@@ -121,6 +121,13 @@ $+0.017$ and $+0.007$ on five-block, ring, smooth and power law. Every interval 
         EM's argmax on any family. It ranks point positions correctly on smooth only, and soft EM's $R$ still has a
         smaller interval cut than the truth on every family. The cut on the 10\% held-out pairs fails on five-block
         and is mixed elsewhere.
+  \item \emph{Over node sets.} Taking the maximum over sets of nodes, of $\mathrm{obs}\circ(A - RWR^\top)$, removes
+        the cell-occupancy effect: every arm then faces the same noise. On the pairs the fit used, fitted positions
+        still score below the truth (soft EM on ring and smooth; every fitted arm on power law, by $+0.06$, because
+        the fits match each node's realized degree). On the 10\% held-out pairs the truth scores lowest on every
+        family, against every arm (all 32 mean differences negative, 25 of 32 intervals below zero), as the theory
+        says it should. But the differences are 0.002 to 0.02 against a noise floor of 0.56, so with 150 held-out
+        edges per graph it cannot decide or select. A cross-fitted cut norm is future work.
   \item \emph{Nor as a selection rule.} Choosing among the three starts by smallest worst cut, instead of by
         objective (1), never lowers $e$. It ties for soft EM on every family, and for hard EM it is worse on ring
         ($+0.285$) and smooth ($+0.126$). The likelihood rule already matches the best single start.

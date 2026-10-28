@@ -1,0 +1,1102 @@
+{
+ "per_seed": [
+  {
+   "true positions": {
+    "e": 5.3329745444395865e-08,
+    "node": 0.19746542606565934,
+    "node held-out": 0.5589665314468408,
+    "node check": 0.19636052447388808
+   },
+   "hard EM": {
+    "e": 0.510684091755224,
+    "node": 0.20378502321017583,
+    "node held-out": 0.57753846286831,
+    "node check": 0.20299604459463896
+   },
+   "soft EM, argmax": {
+    "e": 0.4861961425731577,
+    "node": 0.18486572125996364,
+    "node held-out": 0.5685272764556981,
+    "node check": 0.18362443436734727
+   },
+   "cut-norm E step, argmax": {
+    "e": 0.5164494215158079,
+    "node": 0.18716099919753276,
+    "node held-out": 0.5671874394288571,
+    "node check": 0.18571168215258352
+   },
+   "degree rank": {
+    "e": 0.9574483769861113,
+    "node": 0.32166270325489155,
+    "node held-out": 0.5790638620673114,
+    "node check": 0.3216578519916053
+   },
+   "fiedler rank": {
+    "e": 0.5770460676479211,
+    "node": 0.23519512446814037,
+    "node held-out": 0.567960090722487,
+    "node check": 0.2347193853410455
+   },
+   "angular rank": {
+    "e": 0.6917932911815194,
+    "node": 0.2248303720353554,
+    "node held-out": 0.5795743686916998,
+    "node check": 0.22423981535930518
+   },
+   "soft EM": {
+    "e": 0.41369687459628635,
+    "node": 0.1896788975982965,
+    "node held-out": 0.5642669922538903,
+    "node check": 0.18819216462904784
+   },
+   "cut-norm E step": {
+    "e": 0.4323380660650699,
+    "node": 0.18701180964477024,
+    "node held-out": 0.5640477818679243,
+    "node check": 0.18578396723544094
+   },
+   "soft EM, likelihood pick": {
+    "e": 0.41369687459628635
+   },
+   "soft EM, node": {
+    "e": 0.41432622074155545
+   },
+   "soft EM, node held-out": {
+    "e": 0.4790434075910702
+   },
+   "hard EM, likelihood pick": {
+    "e": 0.510684091755224
+   },
+   "hard EM, node": {
+    "e": 0.5550742122958421
+   },
+   "hard EM, node held-out": {
+    "e": 0.6094669897648095
+   },
+   "soft EM from fiedler": {
+    "e": 0.41369687459628635,
+    "node": 0.1896788975982965,
+    "node held-out": 0.5642669922538903,
+    "node check": 0.18819216462904784
+   },
+   "soft EM from degree": {
+    "e": 0.47475606179598157,
+    "node": 0.2025601965927622,
+    "node held-out": 0.5760905172710973,
+    "node check": 0.20096774716507199
+   },
+   "soft EM from angular": {
+    "e": 0.6241662256865322,
+    "node": 0.21998099108772182,
+    "node held-out": 0.5804737712228801,
+    "node check": 0.21905778667359463
+   },
+   "hard EM from fiedler": {
+    "e": 0.510684091755224,
+    "node": 0.20378502321017583,
+    "node held-out": 0.57753846286831,
+    "node check": 0.20299604459463896
+   },
+   "hard EM from degree": {
+    "e": 0.8236387062481793,
+    "node": 0.2549453095824001,
+    "node held-out": 0.6359672595370479,
+    "node check": 0.25448002746491527
+   },
+   "hard EM from angular": {
+    "e": 0.6951542326433926,
+    "node": 0.22138576273842947,
+    "node held-out": 0.5856457365212336,
+    "node check": 0.2199092489356044
+   },
+   "picks": [
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "degree",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    }
+   ]
+  },
+  {
+   "true positions": {
+    "e": 5.3329745444395865e-08,
+    "node": 0.1980760800762819,
+    "node held-out": 0.5792839970159911,
+    "node check": 0.19707953789772464
+   },
+   "hard EM": {
+    "e": 0.5038199396227027,
+    "node": 0.2060287108187518,
+    "node held-out": 0.5965055957019647,
+    "node check": 0.20509991433930047
+   },
+   "soft EM, argmax": {
+    "e": 0.4730962480618589,
+    "node": 0.1872078892252951,
+    "node held-out": 0.5902739036039211,
+    "node check": 0.18638122952035993
+   },
+   "cut-norm E step, argmax": {
+    "e": 0.5033963117811371,
+    "node": 0.188707632466959,
+    "node held-out": 0.593619561738794,
+    "node check": 0.1877477384305284
+   },
+   "degree rank": {
+    "e": 0.955541631046998,
+    "node": 0.3217154907569031,
+    "node held-out": 0.607335159332492,
+    "node check": 0.321700074753495
+   },
+   "fiedler rank": {
+    "e": 0.5742625608187069,
+    "node": 0.2336012869974163,
+    "node held-out": 0.5916978021462045,
+    "node check": 0.23300730256717933
+   },
+   "angular rank": {
+    "e": 0.6763774584894572,
+    "node": 0.22881405032075253,
+    "node held-out": 0.6022528176732422,
+    "node check": 0.22806997567726675
+   },
+   "soft EM": {
+    "e": 0.40602634250135144,
+    "node": 0.1913637990198646,
+    "node held-out": 0.5855973165210512,
+    "node check": 0.19052055948706773
+   },
+   "cut-norm E step": {
+    "e": 0.42263026691897465,
+    "node": 0.18731927376658358,
+    "node held-out": 0.5890159678032665,
+    "node check": 0.18644220760907104
+   },
+   "soft EM, likelihood pick": {
+    "e": 0.40602634250135144
+   },
+   "soft EM, node": {
+    "e": 0.4087033335763368
+   },
+   "soft EM, node held-out": {
+    "e": 0.5288572618383918
+   },
+   "hard EM, likelihood pick": {
+    "e": 0.5038199396227027
+   },
+   "hard EM, node": {
+    "e": 0.5359263580377621
+   },
+   "hard EM, node held-out": {
+    "e": 0.6967068606689111
+   },
+   "soft EM from fiedler": {
+    "e": 0.40602634250135144,
+    "node": 0.1913637990198646,
+    "node held-out": 0.5855973165210512,
+    "node check": 0.19052055948706773
+   },
+   "soft EM from degree": {
+    "e": 0.5394567634339448,
+    "node": 0.20932495453383715,
+    "node held-out": 0.580420107986325,
+    "node check": 0.2079381447377217
+   },
+   "soft EM from angular": {
+    "e": 0.5994036591838237,
+    "node": 0.21581053499211528,
+    "node held-out": 0.588684988079246,
+    "node check": 0.21504029892671603
+   },
+   "hard EM from fiedler": {
+    "e": 0.5038199396227027,
+    "node": 0.2060287108187518,
+    "node held-out": 0.5965055957019647,
+    "node check": 0.20509991433930047
+   },
+   "hard EM from degree": {
+    "e": 0.7754714879245612,
+    "node": 0.2445033716680543,
+    "node held-out": 0.6163519697471255,
+    "node check": 0.24351564335227832
+   },
+   "hard EM from angular": {
+    "e": 0.6888707669869937,
+    "node": 0.21718411465891477,
+    "node held-out": 0.5967433831421274,
+    "node check": 0.21603716345719634
+   },
+   "picks": [
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "degree",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "degree",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    }
+   ]
+  },
+  {
+   "true positions": {
+    "e": 5.3329745444395865e-08,
+    "node": 0.1952405771611187,
+    "node held-out": 0.5649312639511638,
+    "node check": 0.1943144238504178
+   },
+   "hard EM": {
+    "e": 0.4934588194764383,
+    "node": 0.20545371851025468,
+    "node held-out": 0.5753391133476586,
+    "node check": 0.20485510882186614
+   },
+   "soft EM, argmax": {
+    "e": 0.4689882497926745,
+    "node": 0.18564398221502956,
+    "node held-out": 0.5667089486421055,
+    "node check": 0.1845202318225209
+   },
+   "cut-norm E step, argmax": {
+    "e": 0.4937379222827105,
+    "node": 0.1873952653347016,
+    "node held-out": 0.5678701998286975,
+    "node check": 0.18636147594646926
+   },
+   "degree rank": {
+    "e": 0.9559181236074666,
+    "node": 0.316743267063697,
+    "node held-out": 0.588437354521578,
+    "node check": 0.3167148496841093
+   },
+   "fiedler rank": {
+    "e": 0.5647182736379357,
+    "node": 0.23117872270925824,
+    "node held-out": 0.5739447550820916,
+    "node check": 0.2305446157725551
+   },
+   "angular rank": {
+    "e": 0.6793362387656141,
+    "node": 0.22378831852356956,
+    "node held-out": 0.5818254073172131,
+    "node check": 0.22274077697150219
+   },
+   "soft EM": {
+    "e": 0.3988621711144748,
+    "node": 0.1901674045887156,
+    "node held-out": 0.5692376500185682,
+    "node check": 0.1891430237166979
+   },
+   "cut-norm E step": {
+    "e": 0.4146914347076996,
+    "node": 0.1871405535413686,
+    "node held-out": 0.570837133943787,
+    "node check": 0.1864267065237189
+   },
+   "soft EM, likelihood pick": {
+    "e": 0.3988621711144748
+   },
+   "soft EM, node": {
+    "e": 0.40859897944955476
+   },
+   "soft EM, node held-out": {
+    "e": 0.4472131906432675
+   },
+   "hard EM, likelihood pick": {
+    "e": 0.4934588194764383
+   },
+   "hard EM, node": {
+    "e": 0.538460796493868
+   },
+   "hard EM, node held-out": {
+    "e": 0.6172601339540075
+   },
+   "soft EM from fiedler": {
+    "e": 0.3988621711144748,
+    "node": 0.1901674045887156,
+    "node held-out": 0.5692376500185682,
+    "node check": 0.1891430237166979
+   },
+   "soft EM from degree": {
+    "e": 0.4817532913268686,
+    "node": 0.20194818611879156,
+    "node held-out": 0.5773365302593678,
+    "node check": 0.2008796043831737
+   },
+   "soft EM from angular": {
+    "e": 0.6315459669493522,
+    "node": 0.21985866304625684,
+    "node held-out": 0.6050286287163741,
+    "node check": 0.21886025005070758
+   },
+   "hard EM from fiedler": {
+    "e": 0.4934588194764383,
+    "node": 0.20545371851025468,
+    "node held-out": 0.5753391133476586,
+    "node check": 0.20485510882186614
+   },
+   "hard EM from degree": {
+    "e": 0.7906688638212139,
+    "node": 0.24948619710919898,
+    "node held-out": 0.6313757436905459,
+    "node check": 0.24892083020217942
+   },
+   "hard EM from angular": {
+    "e": 0.6921560480223724,
+    "node": 0.21978024831094672,
+    "node held-out": 0.5960306241947327,
+    "node check": 0.21839050563481804
+   },
+   "picks": [
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "degree",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "angular",
+      "node held-out": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "node": "fiedler",
+      "node held-out": "degree"
+     }
+    }
+   ]
+  }
+ ],
+ "tests": {
+  "truth_vs_hard EM_node": {
+   "a": "true positions",
+   "b": "hard EM",
+   "measure": "node",
+   "mean": -0.008161789745374117,
+   "lo": -0.013018728277957636,
+   "hi": -0.0033048512127905995,
+   "per_seed": [
+    -0.006319597144516492,
+    -0.00795263074246988,
+    -0.010213141349135979
+   ]
+  },
+  "truth_vs_soft EM, argmax_node": {
+   "a": "true positions",
+   "b": "soft EM, argmax",
+   "measure": "node",
+   "mean": 0.011021496867590547,
+   "lo": 0.00727687513527147,
+   "hi": 0.014766118599909624,
+   "per_seed": [
+    0.012599704805695694,
+    0.010868190850986809,
+    0.009596594946089138
+   ]
+  },
+  "truth_vs_cut-norm E step, argmax_node": {
+   "a": "true positions",
+   "b": "cut-norm E step, argmax",
+   "measure": "node",
+   "mean": 0.009172728767955524,
+   "lo": 0.006089453410085078,
+   "hi": 0.012256004125825969,
+   "per_seed": [
+    0.010304426868126576,
+    0.0093684476093229,
+    0.007845311826417095
+   ]
+  },
+  "truth_vs_degree rank_node": {
+   "a": "true positions",
+   "b": "degree rank",
+   "measure": "node",
+   "mean": -0.12311312592414388,
+   "lo": -0.12664631028018494,
+   "hi": -0.1195799415681028,
+   "per_seed": [
+    -0.12419727718923221,
+    -0.12363941068062118,
+    -0.12150268990257829
+   ]
+  },
+  "truth_vs_fiedler rank_node": {
+   "a": "true positions",
+   "b": "fiedler rank",
+   "measure": "node",
+   "mean": -0.03639768362391832,
+   "lo": -0.039308820755831385,
+   "hi": -0.033486546492005255,
+   "per_seed": [
+    -0.03772969840248103,
+    -0.035525206921134395,
+    -0.03593814554813954
+   ]
+  },
+  "truth_vs_angular rank_node": {
+   "a": "true positions",
+   "b": "angular rank",
+   "measure": "node",
+   "mean": -0.028883552525539185,
+   "lo": -0.03313491312286054,
+   "hi": -0.024632191928217823,
+   "per_seed": [
+    -0.027364945969696075,
+    -0.030737970244470614,
+    -0.028547741362450862
+   ]
+  },
+  "truth_vs_soft EM_node": {
+   "a": "true positions",
+   "b": "soft EM",
+   "measure": "node",
+   "mean": 0.006523994032061081,
+   "lo": 0.003129563641318752,
+   "hi": 0.00991842442280341,
+   "per_seed": [
+    0.00778652846736283,
+    0.006712281056417302,
+    0.005073172572403112
+   ]
+  },
+  "truth_vs_cut-norm E step_node": {
+   "a": "true positions",
+   "b": "cut-norm E step",
+   "measure": "node",
+   "mean": 0.009770148783445842,
+   "lo": 0.006157483464869631,
+   "hi": 0.013382814102022054,
+   "per_seed": [
+    0.0104536164208891,
+    0.01075680630969833,
+    0.008100023619750096
+   ]
+  },
+  "truth_vs_hard EM_node held-out": {
+   "a": "true positions",
+   "b": "hard EM",
+   "measure": "node held-out",
+   "mean": -0.015400459834645885,
+   "lo": -0.02627135665161931,
+   "hi": -0.004529563017672459,
+   "per_seed": [
+    -0.01857193142146918,
+    -0.017221598685973616,
+    -0.010407849396494862
+   ]
+  },
+  "truth_vs_soft EM, argmax_node held-out": {
+   "a": "true positions",
+   "b": "soft EM, argmax",
+   "measure": "node held-out",
+   "mean": -0.007442778762576337,
+   "lo": -0.019758840386284875,
+   "hi": 0.004873282861132201,
+   "per_seed": [
+    -0.009560745008857285,
+    -0.010989906587929976,
+    -0.0017776846909417499
+   ]
+  },
+  "truth_vs_cut-norm E step, argmax_node held-out": {
+   "a": "true positions",
+   "b": "cut-norm E step, argmax",
+   "measure": "node held-out",
+   "mean": -0.008498469527450961,
+   "lo": -0.022666456127618,
+   "hi": 0.005669517072716079,
+   "per_seed": [
+    -0.008220907982016246,
+    -0.014335564722802951,
+    -0.0029389358775336882
+   ]
+  },
+  "truth_vs_degree rank_node held-out": {
+   "a": "true positions",
+   "b": "degree rank",
+   "measure": "node held-out",
+   "mean": -0.02388486116912858,
+   "lo": -0.033797616547954726,
+   "hi": -0.013972105790302431,
+   "per_seed": [
+    -0.020097330620470588,
+    -0.028051162316500955,
+    -0.023506090570414195
+   ]
+  },
+  "truth_vs_fiedler rank_node held-out": {
+   "a": "true positions",
+   "b": "fiedler rank",
+   "measure": "node held-out",
+   "mean": -0.01014028517892914,
+   "lo": -0.015031431245156074,
+   "hi": -0.005249139112702204,
+   "per_seed": [
+    -0.008993559275646157,
+    -0.012413805130213396,
+    -0.009013491130927864
+   ]
+  },
+  "truth_vs_angular rank_node held-out": {
+   "a": "true positions",
+   "b": "angular rank",
+   "measure": "node held-out",
+   "mean": -0.020156933756053135,
+   "lo": -0.027764202049427693,
+   "hi": -0.012549665462678578,
+   "per_seed": [
+    -0.02060783724485893,
+    -0.022968820657251143,
+    -0.01689414336604933
+   ]
+  },
+  "truth_vs_soft EM_node held-out": {
+   "a": "true positions",
+   "b": "soft EM",
+   "measure": "node held-out",
+   "mean": -0.005306722126504663,
+   "lo": -0.007799508039428801,
+   "hi": -0.002813936213580526,
+   "per_seed": [
+    -0.00530046080704949,
+    -0.006313319505060089,
+    -0.004306386067404411
+   ]
+  },
+  "truth_vs_cut-norm E step_node held-out": {
+   "a": "true positions",
+   "b": "cut-norm E step",
+   "measure": "node held-out",
+   "mean": -0.006906363733660677,
+   "lo": -0.013070850832763015,
+   "hi": -0.0007418766345583389,
+   "per_seed": [
+    -0.0050812504210834275,
+    -0.00973197078727539,
+    -0.005905869992623214
+   ]
+  },
+  "truth_vs_hard EM_node check": {
+   "a": "true positions",
+   "b": "hard EM",
+   "measure": "node check",
+   "mean": -0.00839886051125835,
+   "lo": -0.0133172121448434,
+   "hi": -0.0034805088776732997,
+   "per_seed": [
+    -0.006635520120750887,
+    -0.008020376441575827,
+    -0.010540684971448333
+   ]
+  },
+  "truth_vs_soft EM, argmax_node check": {
+   "a": "true positions",
+   "b": "soft EM, argmax",
+   "measure": "node check",
+   "mean": 0.01107619683726748,
+   "lo": 0.007332814085172032,
+   "hi": 0.014819579589362926,
+   "per_seed": [
+    0.01273609010654081,
+    0.010698308377364713,
+    0.009794192027896914
+   ]
+  },
+  "truth_vs_cut-norm E step, argmax_node check": {
+   "a": "true positions",
+   "b": "cut-norm E step, argmax",
+   "measure": "node check",
+   "mean": 0.009311196564149785,
+   "lo": 0.005962416729274302,
+   "hi": 0.012659976399025268,
+   "per_seed": [
+    0.010648842321304558,
+    0.009331799467196256,
+    0.007952947903948543
+   ]
+  },
+  "truth_vs_degree rank_node check": {
+   "a": "true positions",
+   "b": "degree rank",
+   "measure": "node check",
+   "mean": -0.12410609673572635,
+   "lo": -0.12787060751276547,
+   "hi": -0.12034158595868724,
+   "per_seed": [
+    -0.12529732751771722,
+    -0.12462053685577035,
+    -0.12240042583369148
+   ]
+  },
+  "truth_vs_fiedler rank_node check": {
+   "a": "true positions",
+   "b": "fiedler rank",
+   "measure": "node check",
+   "mean": -0.03683893915291647,
+   "lo": -0.040130292324996736,
+   "hi": -0.03354758598083621,
+   "per_seed": [
+    -0.038358860867157424,
+    -0.03592776466945469,
+    -0.036230191922137306
+   ]
+  },
+  "truth_vs_angular rank_node check": {
+   "a": "true positions",
+   "b": "angular rank",
+   "measure": "node check",
+   "mean": -0.029098693928681196,
+   "lo": -0.033224786373881855,
+   "hi": -0.024972601483480537,
+   "per_seed": [
+    -0.027879290885417102,
+    -0.030990437779542107,
+    -0.02842635312108438
+   ]
+  },
+  "truth_vs_soft EM_node check": {
+   "a": "true positions",
+   "b": "soft EM",
+   "measure": "node check",
+   "mean": 0.006632912796405692,
+   "lo": 0.002907085826418917,
+   "hi": 0.010358739766392466,
+   "per_seed": [
+    0.00816835984484024,
+    0.006558978410656918,
+    0.005171400133719917
+   ]
+  },
+  "truth_vs_cut-norm E step_node check": {
+   "a": "true positions",
+   "b": "cut-norm E step",
+   "measure": "node check",
+   "mean": 0.009700534951266548,
+   "lo": 0.005799842164595531,
+   "hi": 0.013601227737937566,
+   "per_seed": [
+    0.010576557238447137,
+    0.010637330288653601,
+    0.007887717326698906
+   ]
+  },
+  "select_soft_node": {
+   "a": "soft EM, node pick",
+   "b": "soft EM, likelihood pick",
+   "measure": "e",
+   "mean": 0.004347715185111474,
+   "lo": -0.007521669535689129,
+   "hi": 0.016217099905912077,
+   "per_seed": [
+    0.0006293461452691052,
+    0.0026769910749853687,
+    0.00973680833507995
+   ],
+   "verdict": "tie",
+   "agree": "24 of 30 graphs"
+  },
+  "select_hard_node": {
+   "a": "hard EM, node pick",
+   "b": "hard EM, likelihood pick",
+   "measure": "e",
+   "mean": 0.04049950532436908,
+   "lo": 0.02242725015785798,
+   "hi": 0.05857176049088018,
+   "per_seed": [
+    0.04439012054061808,
+    0.03210641841505946,
+    0.045001977017429695
+   ],
+   "verdict": "worse",
+   "agree": "24 of 30 graphs"
+  },
+  "select_soft_node held-out": {
+   "a": "soft EM, node held-out pick",
+   "b": "soft EM, likelihood pick",
+   "measure": "e",
+   "mean": 0.07884282395353896,
+   "lo": -0.018115787698689628,
+   "hi": 0.17580143560576755,
+   "per_seed": [
+    0.06534653299478388,
+    0.12283091933704032,
+    0.04835101952879267
+   ],
+   "verdict": "tie",
+   "agree": "9 of 30 graphs"
+  },
+  "select_hard_node held-out": {
+   "a": "hard EM, node held-out pick",
+   "b": "hard EM, likelihood pick",
+   "measure": "e",
+   "mean": 0.13849037784445437,
+   "lo": 0.017410177033997512,
+   "hi": 0.25957057865491123,
+   "per_seed": [
+    0.0987828980095855,
+    0.19288692104620841,
+    0.12380131447756915
+   ],
+   "verdict": "worse",
+   "agree": "13 of 30 graphs"
+  }
+ },
+ "verdict": {
+  "node": "objective fails",
+  "node held-out": "mixed"
+ },
+ "spearman_per_seed": {
+  "node": [
+   0.65,
+   0.7,
+   0.65
+  ],
+  "node held-out": [
+   0.8333333333333333,
+   0.9500000000000001,
+   0.7833333333333333
+  ]
+ },
+ "config": {
+  "dataset": "gph_smooth_decay_n300",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "K": 10,
+  "n": 300,
+  "M": 256,
+  "fresh_starts": 256
+ }
+}
