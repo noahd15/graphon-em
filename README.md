@@ -108,6 +108,19 @@ e is the mean over 3 seeds; the paired 95% intervals are on per-seed differences
 - **Inconclusive rule.** If the likelihood arm's W is not below the constant graphon in cut distance (EM alignment), the
   family is reported as inconclusive for learned W.
 
+**Results (2026-10-28).** H2 is not refuted with W learned, and the gap is wider than at the true W. The cut-norm loop
+pulls W almost back to the constant graphon. Both families are conclusive: the likelihood arm's W sits well below the
+constant graphon. The start rule picked angular on every sbm5 seed and Fiedler on every smooth_decay seed.
+
+| Family | e, likelihood | e, cut-norm | e, cut − likelihood | Cut distance of W to truth (likelihood, cut-norm; constant graphon) |
+|---|---|---|---|---|
+| sbm5 | 0.262 | 0.677 | +0.415 [+0.368, +0.463] | 0.052, 0.151; 0.160 |
+| smooth_decay | 0.415 | 0.530 | +0.114 [+0.110, +0.118] | 0.074, 0.158; 0.171 |
+
+Reading: each graph's cut-norm E step fits that graph's sampling noise, and the M step then averages those
+noise-fitted positions into a flatter W. The next round has less structure to place nodes by, so the error compounds,
+as expected from the true-W result.
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.
