@@ -346,7 +346,8 @@ observed pairs × density.
   monotone: on sbm5 it peaks at n = 300, and on ring it barely moves (0.037, 0.035, 0.027). Relative to soft EM's e,
   the ring excess *grows* (5%, 8%, 11%).
 - **The truth's worst cut stays larger than soft EM's.** From n = 100 to 1000 the truth's drops about 8× and soft EM's
-  4–8× (least on ring). At n = 1000 the true positions still have 2–9× soft EM's worst cut.
+  4–8× (least on ring). At n = 1000 the true positions still have 2–9× soft EM's worst cut. So the
+  objective's ranking of truth against soft EM has not flipped by n = 1000 at this density.
 
 **Results in K (2026-10-28).** W learned, n = 300, 10 test graphs per seed; e is the mean over 3 seeds at
 K = 1 / 5 / 10 / 20 training graphs. The cut distance of the likelihood arm's W to the truth uses the EM alignment.
@@ -368,8 +369,52 @@ Every e difference not shown with an interval has its interval above zero.
   rule picks angular or degree on every seed.
 - **H2 is not refuted at any K.** The cut-norm loop's excess shrinks with K on ring, smooth_decay and powerlaw
   (ring: +0.249 to +0.097), because with more graphs the M step averages out more of each graph's noise-fitted
-  positions. On sbm5 it stays at about +0.42, and the cut-norm loop's W stays at the constant graphon (0.150 at K = 20). So the
-  objective's ranking of truth against soft EM has not flipped by n = 1000 at this density.
+  positions. On sbm5 it stays at about +0.42, and the cut-norm loop's W stays at the constant graphon (0.150 at K = 20).
+
+### Does the cut norm rank point positions correctly? (fixed 2026-10-28, committed before the run)
+
+`confirm_pointcut.py`, true W, all four families, on `confirm.py`'s graphs (same seeds and draws, so its arms reproduce).
+The drift check found that the true positions have a larger worst cut than soft EM. One explanation is the soft R:
+spreading a node over cells averages its edge noise and lowers every cut, which no point assignment can do. The cut
+distance of graph limits only relabels nodes, so this test compares point positions only.
+
+- **Point arms.** Each node sits at one position, on its two bracketing cells (`onehot`):
+  - true positions;
+  - hard EM (start kept by objective (1));
+  - soft EM, argmax: soft EM's cell per node, made a point;
+  - the cut-norm E step, argmax;
+  - the degree, Fiedler and angular ranks.
+  - Soft EM itself is reported as the soft reference.
+- **Measures.** The worst cut relative to observed pairs × density, measured three ways as in the drift check:
+  optimizer (16 starts, seed 0), fresh (256 starts, seed 1) and coarse (exact over unions of 16 blocks).
+- **Test.** For each point arm, the true positions minus that arm, paired over 3 seeds with a t interval, under each
+  measure.
+  - **The cut norm ranks points correctly on a family** if, under both the fresh and the coarse measures, the truth's
+    interval lies below zero against every other point arm.
+  - **The objective itself fails** on a family if the truth's interval lies above zero against hard EM or soft EM,
+    argmax under either measure.
+  - Otherwise the family is mixed.
+- **Consequence fixed now.** If the cut norm ranks points correctly on sbm5 and ring, a cut-norm E step over point
+  assignments (node moves between cells) is worth building. If the objective fails, it is not, and the report says that
+  the per-graph cut norm cannot place nodes at n = 300 even without the soft relaxation.
+- **Also reported:** e of each arm, and the Spearman correlation between worst cut and e across the point arms on
+  each seed. This is descriptive.
+
+### Using the cut norm to choose, not to fit (fixed 2026-10-28, committed before the run)
+
+The same script and graphs. Fitting positions to the cut norm failed, but cut distance is the right yardstick for a
+fitted graphon. This test uses it only to *select* among the outputs of likelihood EM.
+
+- **Rule.** For each graph, from the three runs of soft EM (one per start: Fiedler, degree, angular), keep the run
+  with the smallest fresh worst cut. Do the same for hard EM. The truth is never used.
+- **Comparison.** `confirm.py`'s rule keeps the run with the highest objective (1).
+- **Test.** d = e(cut-selected) − e(likelihood-selected), paired over 3 seeds with a t interval, for soft and for hard EM.
+  - Cut selection is *better* if the interval lies below zero.
+  - It is *worse* if the interval lies above zero.
+  - Otherwise the two rules *tie*.
+- **Also reported:** how often the two rules pick the same start. The best start per seed (the lowest e, which uses
+  the truth) is reported as a ceiling, descriptive only.
+- **Smoke test (both tests).** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
 
 ## Results so far (2026-10-02)
 
