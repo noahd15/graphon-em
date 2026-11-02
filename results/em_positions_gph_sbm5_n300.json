@@ -1,87 +1,87 @@
 {
  "scores": {
   "degree rank, even": {
-   "pair_error": 1.0145595112227375,
-   "rank_corr": 0.11119209657885087,
-   "masked_bits": 7.123672020916659
+   "pair_error": 1.0250492652999295,
+   "rank_corr": 0.06029991999911111,
+   "masked_bits": 7.151235677723939
   },
   "Fiedler rank, even": {
-   "pair_error": 0.6481266288774137,
-   "rank_corr": 0.3674006933410371,
-   "masked_bits": 6.544571874330488
+   "pair_error": 0.6481263775385278,
+   "rank_corr": 0.3673954155046167,
+   "masked_bits": 6.54441540003881
   },
   "hard EM": {
-   "pair_error": 0.1574407360356201,
-   "rank_corr": 0.4127744321323066,
-   "masked_bits": 5.6434782556776
+   "pair_error": 0.1763835389448729,
+   "rank_corr": 0.40466179468814284,
+   "masked_bits": 5.680666327116481
   },
   "soft EM": {
-   "pair_error": 0.0934144563636808,
-   "rank_corr": 0.40925285078721,
-   "masked_bits": 5.519895394562331
+   "pair_error": 0.09389495413354433,
+   "rank_corr": 0.40896914665188966,
+   "masked_bits": 5.518678507633873
   },
   "cut-norm EM (from soft EM)": {
-   "pair_error": 0.18355547856674723,
-   "rank_corr": 0.3888919084718413,
-   "masked_bits": 5.684928999448108,
-   "cut_soft_before": 0.036653103617132074,
-   "cut_soft_after": 0.018338894428055186,
-   "cut_hard_before": 0.07385539168249444,
-   "cut_hard_after": 0.05304859507030633,
+   "pair_error": 0.18447990298950276,
+   "rank_corr": 0.38914006725021355,
+   "masked_bits": 5.6841000294114465,
+   "cut_soft_before": 0.036542905005558214,
+   "cut_soft_after": 0.018443570394519743,
+   "cut_hard_before": 0.07342609133362085,
+   "cut_hard_after": 0.05305982139663213,
    "cut_truth": 0.1841827397798101
   },
   "soft EM, learned W (round 4)": {
-   "pair_error": 0.10801391692802438,
-   "rank_corr": 0.40780011676700517,
-   "masked_bits": 5.552916639096414
+   "pair_error": 0.10801391736437661,
+   "rank_corr": 0.407790207733711,
+   "masked_bits": 5.5529202845126155
   },
   "W_recovery_W": {
    "degree_sorted": null,
-   "spectral": 0.012600935064256191,
+   "spectral": 0.012586941011250019,
    "cut": {
     "em": {
-     "coarse_lower": 0.04010708695988583,
-     "upper": 0.29660811501606127,
-     "ascent": 0.05093343108979585,
-     "ascent_median_over_graphs": 0.05748199947724817
+     "coarse_lower": 0.04006048693967038,
+     "upper": 0.2965144321357854,
+     "ascent": 0.05045030644220573,
+     "ascent_median_over_graphs": 0.05744315754938087
     },
     "identity": {
-     "coarse_lower": 0.04487403623758965,
-     "upper": 0.23401503038396987,
-     "ascent": 0.056978061904126305
+     "coarse_lower": 0.044840104876062076,
+     "upper": 0.23395571378654234,
+     "ascent": 0.05692889200703836
     },
     "degree": {
-     "coarse_lower": 0.15352256312073903,
-     "upper": 1.1777839253380114,
-     "ascent": 0.18113123040697168
+     "coarse_lower": 0.15350256474977186,
+     "upper": 1.1779971975679246,
+     "ascent": 0.18133452921878443
     }
    },
    "constant_cut": 0.1603688732725241
   },
   "soft EM, learned W and pi (round 4)": {
-   "pair_error": 0.08660182444250794,
-   "rank_corr": 0.4082980349066862,
-   "masked_bits": 5.5140998246867285
+   "pair_error": 0.08660182596974077,
+   "rank_corr": 0.40829827480608744,
+   "masked_bits": 5.514143607752546
   },
   "W_recovery_W_pi": {
    "degree_sorted": null,
-   "spectral": 0.021714938804507256,
+   "spectral": 0.02170087769627571,
    "cut": {
     "em": {
-     "coarse_lower": 0.060918179893005325,
-     "upper": 0.33004278303161133,
-     "ascent": 0.06343633892612624,
-     "ascent_median_over_graphs": 0.06721597653622807
+     "coarse_lower": 0.06089653512671305,
+     "upper": 0.3294393669290766,
+     "ascent": 0.06343135219948996,
+     "ascent_median_over_graphs": 0.06720587489702998
     },
     "identity": {
-     "coarse_lower": 0.05589586231982113,
-     "upper": 0.260903520659298,
-     "ascent": 0.06334492382541107
+     "coarse_lower": 0.055911949635259015,
+     "upper": 0.26088524447601996,
+     "ascent": 0.06334323416303489
     },
     "degree": {
-     "coarse_lower": 0.1632717596284912,
-     "upper": 1.1434726425732822,
-     "ascent": 0.18599046322050733
+     "coarse_lower": 0.1639582549690411,
+     "upper": 1.139085248360863,
+     "ascent": 0.18599548583711475
     }
    },
    "constant_cut": 0.1603688732725241

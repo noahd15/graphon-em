@@ -1,41 +1,41 @@
 gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
-seed 0: 10 graphs  [36 s]
-seed 1: 10 graphs  [72 s]
-seed 2: 10 graphs  [108 s]
+seed 0: 10 graphs  [38 s]
+seed 1: 10 graphs  [75 s]
+seed 2: 10 graphs  [113 s]
 gph_powerlaw_n300: true W powerlaw, 3 seeds x 10 graphs (confirm.py's); worst cut / (observed pairs x density)
   true positions           e 0.000   optimizer 0.1438   fresh 0.1441   coarse 0.0525
-  hard EM                  e 0.349   optimizer 0.0921   fresh 0.0941   coarse 0.0454
-  soft EM, argmax          e 0.357   optimizer 0.0984   fresh 0.1004   coarse 0.0554
-  cut-norm E step, argmax  e 0.337   optimizer 0.1006   fresh 0.1028   coarse 0.0709
-  degree rank              e 0.300   optimizer 0.1014   fresh 0.1028   coarse 0.0759
-  fiedler rank             e 1.004   optimizer 0.3990   fresh 0.3990   coarse 0.3325
-  angular rank             e 1.046   optimizer 0.4183   fresh 0.4183   coarse 0.3687
+  hard EM                  e 0.349   optimizer 0.0909   fresh 0.0938   coarse 0.0455
+  soft EM, argmax          e 0.357   optimizer 0.0983   fresh 0.1007   coarse 0.0554
+  cut-norm E step, argmax  e 0.337   optimizer 0.1005   fresh 0.1029   coarse 0.0710
+  degree rank              e 0.326   optimizer 0.1015   fresh 0.1027   coarse 0.0756
+  fiedler rank             e 1.004   optimizer 0.3989   fresh 0.3989   coarse 0.3322
+  angular rank             e 1.038   optimizer 0.4176   fresh 0.4177   coarse 0.3696
   soft EM                  e 0.312   optimizer 0.0157   fresh 0.0158   coarse 0.0144
   soft EM from fiedler     e 0.312   optimizer 0.0157   fresh 0.0158   coarse 0.0144
   soft EM from degree      e 0.312   optimizer 0.0157   fresh 0.0158   coarse 0.0144
   soft EM from angular     e 0.312   optimizer 0.0157   fresh 0.0158   coarse 0.0144
-  hard EM from fiedler     e 0.349   optimizer 0.0924   fresh 0.0942   coarse 0.0454
-  hard EM from degree      e 0.348   optimizer 0.0917   fresh 0.0941   coarse 0.0454
-  hard EM from angular     e 0.349   optimizer 0.0919   fresh 0.0944   coarse 0.0454
-  Spearman(fresh worst cut, e) over the point arms, per seed: +0.46 +0.32 +0.32
-  truth_vs_hard EM_optimizer               optimizer [true positions] - [hard EM] = +0.0517  95% [+0.0400, +0.0634]  
-  truth_vs_hard EM_fresh                   fresh     [true positions] - [hard EM] = +0.0500  95% [+0.0398, +0.0602]  
-  truth_vs_hard EM_coarse                  coarse    [true positions] - [hard EM] = +0.0072  95% [-0.0049, +0.0192]  
-  truth_vs_soft EM, argmax_optimizer       optimizer [true positions] - [soft EM, argmax] = +0.0454  95% [+0.0357, +0.0551]  
-  truth_vs_soft EM, argmax_fresh           fresh     [true positions] - [soft EM, argmax] = +0.0436  95% [+0.0329, +0.0544]  
-  truth_vs_soft EM, argmax_coarse          coarse    [true positions] - [soft EM, argmax] = -0.0029  95% [-0.0142, +0.0084]  
-  truth_vs_cut-norm E step, argmax_optimizer optimizer [true positions] - [cut-norm E step, argmax] = +0.0432  95% [+0.0325, +0.0539]  
-  truth_vs_cut-norm E step, argmax_fresh   fresh     [true positions] - [cut-norm E step, argmax] = +0.0412  95% [+0.0299, +0.0526]  
-  truth_vs_cut-norm E step, argmax_coarse  coarse    [true positions] - [cut-norm E step, argmax] = -0.0183  95% [-0.0290, -0.0076]  
-  truth_vs_degree rank_optimizer           optimizer [true positions] - [degree rank] = +0.0424  95% [+0.0357, +0.0490]  
-  truth_vs_degree rank_fresh               fresh     [true positions] - [degree rank] = +0.0413  95% [+0.0350, +0.0475]  
-  truth_vs_degree rank_coarse              coarse    [true positions] - [degree rank] = -0.0234  95% [-0.0406, -0.0061]  
-  truth_vs_fiedler rank_optimizer          optimizer [true positions] - [fiedler rank] = -0.2552  95% [-0.2804, -0.2300]  
-  truth_vs_fiedler rank_fresh              fresh     [true positions] - [fiedler rank] = -0.2549  95% [-0.2802, -0.2296]  
-  truth_vs_fiedler rank_coarse             coarse    [true positions] - [fiedler rank] = -0.2799  95% [-0.3092, -0.2506]  
-  truth_vs_angular rank_optimizer          optimizer [true positions] - [angular rank] = -0.2745  95% [-0.3004, -0.2486]  
-  truth_vs_angular rank_fresh              fresh     [true positions] - [angular rank] = -0.2743  95% [-0.3002, -0.2483]  
-  truth_vs_angular rank_coarse             coarse    [true positions] - [angular rank] = -0.3161  95% [-0.3443, -0.2879]  
-  select_soft                              e         [soft EM, cut pick] - [soft EM, likelihood pick] = -0.0000  95% [-0.0000, +0.0000]  {'verdict': 'tie', 'agree': '11 of 30 graphs', 'best_start_ceiling_e': 0.3120374120727945}
-  select_hard                              e         [hard EM, cut pick] - [hard EM, likelihood pick] = -0.0001  95% [-0.0013, +0.0012]  {'verdict': 'tie', 'agree': '9 of 30 graphs', 'best_start_ceiling_e': 0.34847639545444525}
+  hard EM from fiedler     e 0.349   optimizer 0.0915   fresh 0.0940   coarse 0.0454
+  hard EM from degree      e 0.349   optimizer 0.0914   fresh 0.0942   coarse 0.0455
+  hard EM from angular     e 0.349   optimizer 0.0914   fresh 0.0941   coarse 0.0454
+  Spearman(fresh worst cut, e) over the point arms, per seed: +0.39 +0.32 +0.32
+  truth_vs_hard EM_optimizer               optimizer [true positions] - [hard EM] = +0.0529  95% [+0.0430, +0.0628]  
+  truth_vs_hard EM_fresh                   fresh     [true positions] - [hard EM] = +0.0503  95% [+0.0396, +0.0610]  
+  truth_vs_hard EM_coarse                  coarse    [true positions] - [hard EM] = +0.0070  95% [-0.0050, +0.0190]  
+  truth_vs_soft EM, argmax_optimizer       optimizer [true positions] - [soft EM, argmax] = +0.0455  95% [+0.0351, +0.0559]  
+  truth_vs_soft EM, argmax_fresh           fresh     [true positions] - [soft EM, argmax] = +0.0434  95% [+0.0328, +0.0540]  
+  truth_vs_soft EM, argmax_coarse          coarse    [true positions] - [soft EM, argmax] = -0.0029  95% [-0.0142, +0.0085]  
+  truth_vs_cut-norm E step, argmax_optimizer optimizer [true positions] - [cut-norm E step, argmax] = +0.0433  95% [+0.0327, +0.0540]  
+  truth_vs_cut-norm E step, argmax_fresh   fresh     [true positions] - [cut-norm E step, argmax] = +0.0412  95% [+0.0299, +0.0525]  
+  truth_vs_cut-norm E step, argmax_coarse  coarse    [true positions] - [cut-norm E step, argmax] = -0.0184  95% [-0.0293, -0.0076]  
+  truth_vs_degree rank_optimizer           optimizer [true positions] - [degree rank] = +0.0422  95% [+0.0370, +0.0475]  
+  truth_vs_degree rank_fresh               fresh     [true positions] - [degree rank] = +0.0413  95% [+0.0351, +0.0476]  
+  truth_vs_degree rank_coarse              coarse    [true positions] - [degree rank] = -0.0231  95% [-0.0407, -0.0055]  
+  truth_vs_fiedler rank_optimizer          optimizer [true positions] - [fiedler rank] = -0.2551  95% [-0.2807, -0.2295]  
+  truth_vs_fiedler rank_fresh              fresh     [true positions] - [fiedler rank] = -0.2549  95% [-0.2805, -0.2293]  
+  truth_vs_fiedler rank_coarse             coarse    [true positions] - [fiedler rank] = -0.2797  95% [-0.3104, -0.2489]  
+  truth_vs_angular rank_optimizer          optimizer [true positions] - [angular rank] = -0.2739  95% [-0.2983, -0.2495]  
+  truth_vs_angular rank_fresh              fresh     [true positions] - [angular rank] = -0.2736  95% [-0.2980, -0.2492]  
+  truth_vs_angular rank_coarse             coarse    [true positions] - [angular rank] = -0.3171  95% [-0.3460, -0.2882]  
+  select_soft                              e         [soft EM, cut pick] - [soft EM, likelihood pick] = +0.0000  95% [-0.0000, +0.0000]  {'verdict': 'tie', 'agree': '9 of 30 graphs', 'best_start_ceiling_e': 0.3120374120071581}
+  select_hard                              e         [hard EM, cut pick] - [hard EM, likelihood pick] = -0.0003  95% [-0.0006, +0.0000]  {'verdict': 'tie', 'agree': '11 of 30 graphs', 'best_start_ceiling_e': 0.34849712641634945}
   point ranking: objective fails

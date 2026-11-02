@@ -33,6 +33,12 @@ supplying the alignment map.
   are the pairwise edge-probability error against the truth (invariant to the symmetries of W), rank correlation, and bits
   per hidden edge (10% of each test graph's pairs are hidden from the E step). Learned-W arms run EM rounds from the
   Fiedler positions with W in absolute edge-probability units (no per-graph density scale: that leaves a gauge freedom).
+- `e_prelim.py`: e (the proposal's score) for `em_positions.py`'s true-W arms on the same graphs, masks and seed, with
+  their pair error alongside; the numbers slide 10 and the proposal's preliminary results quote (`results/_e_prelim.log`;
+  `FIX=0` replays the pre-fix labels, `results/_e_prelim_prefix.log`).
+- `compare_prefix.py`: old against new for the node-order amendment (2026-11-01). Every interval, verdict and start
+  pick the confirmatory runs wrote, from `results/prefix_4d8069c/` against `results/`, and the paired new − old of e
+  and of every other recorded measure of the degree-touched arms (`results/_compare_prefix.log`).
 - `cutnorm.py`: cut norm of a grid function. Exact on a grid of at most 20 cells (max over 2^k sets S, the best T is a
   sign test); coarsening gives an exact lower bound and, with the L1 remainder, an upper bound; alternating ascent from
   random starts on the fine grid gives a lower bound that is tight in practice. `cut_distance` applies a given alignment
@@ -67,23 +73,27 @@ supplying the alignment map.
   Sanity check: the worst cut falls. The argmax of the cut-norm R is reported as `H2_argmax`.
 - Nothing is tuned after the run. Results go to `results/confirm_<dataset>.json`.
 
-### Confirmatory results (2026-10-28)
+### Confirmatory results (rerun 2026-11-01 under the node-order fix)
 
-e is the mean over 3 seeds; the paired 95% intervals are on per-seed differences (t, 2 dof).
+e is the mean over 3 seeds; the paired 95% intervals are on per-seed differences (t, 2 dof). Pre-fix values are in
+the old-against-new section after the amendment.
 
 | Family | Soft EM | Best competitor | H1: soft − best | Cut-norm E step | H2: cut − soft | Worst cut, soft → cut (truth) |
 |---|---|---|---|---|---|---|
-| sbm5 | 0.229 | hard EM 0.375 | **−0.146 [−0.206, −0.086]** | 0.391 | +0.163 [+0.160, +0.165] | 0.033 → 0.018 (0.143) |
-| ring | 0.435 | angular rank 0.550 | **−0.115 [−0.124, −0.106]** | 0.470 | +0.035 [+0.029, +0.041] | 0.046 → 0.012 (0.144) |
-| smooth_decay | 0.406 | hard EM 0.503 | (−0.097 [−0.101, −0.092]) | 0.423 | +0.017 [+0.013, +0.021] | 0.031 → 0.007 (0.145) |
-| powerlaw | 0.312 | degree rank 0.300 | (+0.012 [+0.006, +0.019]) | 0.319 | +0.007 [+0.002, +0.013] | 0.016 → 0.007 (0.144) |
+| sbm5 | 0.229 | hard EM 0.362 | **−0.133 [−0.171, −0.095]** | 0.388 | +0.159 [+0.150, +0.169] | 0.033 → 0.017 (0.143) |
+| ring | 0.435 | angular rank 0.550 | **−0.115 [−0.122, −0.108]** | 0.470 | +0.035 [+0.029, +0.042] | 0.046 → 0.012 (0.144) |
+| smooth_decay | 0.406 | hard EM 0.502 | (−0.096 [−0.104, −0.088]) | 0.423 | +0.017 [+0.013, +0.021] | 0.031 → 0.007 (0.145) |
+| powerlaw | 0.312 | degree rank 0.326 | (−0.014 [−0.027, −0.002]) | 0.319 | +0.007 [+0.002, +0.013] | 0.016 → 0.007 (0.144) |
 
 - **H1 holds** on sbm5 and ring. It holds only with the start chosen by the objective. With the literal Fiedler start it
-  fails on both families: on sbm5 soft − hard EM is −0.131 [−0.356, +0.094], and on ring soft − angular rank is
-  +0.135 [+0.072, +0.198]. The start rule picks angular on all 30 ring graphs and Fiedler on all 30 smooth_decay graphs,
-  and mixes starts on sbm5. On sbm5 the mix (0.229) beats every single start (≥ 0.302).
+  fails on both families: on sbm5 soft − hard EM is −0.138 [−0.319, +0.043], and on ring soft − angular rank is
+  +0.135 [+0.072, +0.197]. The start rule picks angular on all 30 ring graphs and Fiedler on all 30 smooth_decay graphs,
+  and mixes starts on sbm5. On sbm5 the mix (0.229) beats every single start (≥ 0.322).
 - **H2 is not refuted.** The cut-norm E step raises e on every family, and every interval lies above zero, while the
   worst cut falls on every family to well below its value at the true positions. The argmax variant is worse still.
+- **Powerlaw, descriptive (no H1 verdict).** Soft EM is now below the degree rank, −0.014 [−0.027, −0.002]; before
+  the fix it was above, +0.012 [+0.006, +0.019]. The degree rank's e rose from 0.300 to 0.326 (paired new − old
+  +0.027 [+0.021, +0.033]); soft EM's did not move (+0.000).
 - Caveat on powerlaw: under the old pair error (MAP cell, L1), the cut-norm step *improves* powerlaw (0.318 → 0.294, as
   in the 10-02 single-seed run), whereas under e it worsens it. The H2 verdict on powerlaw therefore depends on the metric.
 
@@ -108,26 +118,30 @@ e is the mean over 3 seeds; the paired 95% intervals are on per-seed differences
 - **Inconclusive rule.** If the likelihood arm's W is not below the constant graphon in cut distance (EM alignment), the
   family is reported as inconclusive for learned W.
 
-**Results (2026-10-28).** H2 is not refuted with W learned, and the gap is wider than at the true W. The cut-norm loop
-pulls W almost back to the constant graphon. Both families are conclusive: the likelihood arm's W sits well below the
-constant graphon. The start rule picked angular on every sbm5 seed and Fiedler on every smooth_decay seed.
+**Results (rerun 2026-11-01 under the node-order fix).** H2 is not refuted with W learned, and the gap is wider than at
+the true W. The cut-norm loop pulls W almost back to the constant graphon. Both families are conclusive: the likelihood
+arm's W sits well below the constant graphon. The start rule picked angular on every sbm5 seed and Fiedler on every
+smooth_decay seed, as before the fix.
 
 | Family | e, likelihood | e, cut-norm | e, cut − likelihood | Cut distance of W to truth (likelihood, cut-norm; constant graphon) |
 |---|---|---|---|---|
-| sbm5 | 0.262 | 0.677 | +0.415 [+0.368, +0.463] | 0.052, 0.151; 0.160 |
-| smooth_decay | 0.415 | 0.530 | +0.114 [+0.110, +0.118] | 0.074, 0.158; 0.171 |
-| ring (amendment) | 0.450 | 0.595 | +0.145 [+0.127, +0.163] | 0.043, 0.088; 0.152 |
-| powerlaw (amendment) | 0.314 | 0.412 | +0.097 [+0.095, +0.100] | 0.107, 0.163; 0.319 |
+| sbm5 | 0.282 | 0.662 | +0.380 [+0.306, +0.454] | 0.053, 0.151; 0.160 |
+| smooth_decay | 0.415 | 0.530 | +0.114 [+0.111, +0.118] | 0.074, 0.159; 0.171 |
+| ring (amendment) | 0.448 | 0.594 | +0.146 [+0.128, +0.163] | 0.041, 0.087; 0.152 |
+| powerlaw (amendment) | 0.314 | 0.412 | +0.098 [+0.095, +0.100] | 0.107, 0.164; 0.319 |
+
+On sbm5 the likelihood arm's e moved from 0.262 to 0.282 (paired new − old +0.020 [−0.030, +0.070]) with the same
+start on every seed.
 
 Reading: each graph's cut-norm E step fits that graph's sampling noise, and the M step then averages those
 noise-fitted positions into a flatter W. The next round has less structure to place nodes by, so the error compounds,
 as expected from the true-W result.
 
 **Amendment results (ring, powerlaw).** With the start rule, learned-W EM no longer fails on either family, which was
-the proposal's main expected failure. The likelihood arm reaches e 0.450 on ring and 0.314 on powerlaw, against 0.435
+the proposal's main expected failure. The likelihood arm reaches e 0.448 on ring and 0.314 on powerlaw, against 0.435
 and 0.312 for soft EM at the true W. The start rule picked angular on every ring seed and degree on every powerlaw seed.
 Both families are conclusive, and H2 is again not refuted. On powerlaw, the EM alignment overstates the cut distance:
-it is 0.107, while the identity alignment gives 0.018 for the likelihood arm.
+it is 0.107, while the identity alignment gives 0.017 for the likelihood arm.
 
 ### Sischka–Kauermann E step as a baseline (fixed 2026-10-28, committed before the run)
 
@@ -154,31 +168,33 @@ reproduce exactly), so every comparison is paired.
   - S–K readout vs. predictive on the same chains. This asks whether their readout loses information under symmetry.
   - Soft EM vs. the S–K baseline, i.e. selected-start Gibbs with the S–K readout.
 
-**Results (2026-10-28).** Values are e, the mean over 3 seeds, with paired 95% intervals. The `confirm.py` arms
-reproduced exactly.
+**Results (rerun 2026-11-01 under the node-order fix).** Values are e, the mean over 3 seeds, with paired 95%
+intervals. The `confirm.py` arms reproduced exactly.
 
 | Family | Soft EM, Fiedler start (40 / 25k passes) | Gibbs, Fiedler start | Soft EM, selected | Gibbs, selected | Gibbs with S–K readout | Soft EM − S–K baseline |
 |---|---|---|---|---|---|---|
-| sbm5 | 0.332 / 0.285 | 0.228 | 0.229 | 0.229 | 0.336 | −0.107 [−0.109, −0.106] |
-| ring | 0.685 / 0.574 | 0.436 | 0.435 | 0.422 | 0.703 | −0.268 [−0.291, −0.245] |
-| smooth_decay | 0.406 / 0.406 | 0.407 | 0.406 | 0.406 | 0.468 | −0.062 [−0.066, −0.057] |
-| powerlaw | 0.312 / 0.312 | 0.314 | 0.312 | 0.314 | 0.326 | −0.014 [−0.022, −0.006] |
+| sbm5 | 0.332 / 0.285 | 0.229 | 0.229 | 0.226 | 0.336 | −0.107 [−0.112, −0.101] |
+| ring | 0.685 / 0.574 | 0.450 | 0.435 | 0.422 | 0.709 | −0.275 [−0.291, −0.259] |
+| smooth_decay | 0.406 / 0.406 | 0.406 | 0.406 | 0.406 | 0.466 | −0.060 [−0.063, −0.057] |
+| powerlaw | 0.312 / 0.312 | 0.314 | 0.312 | 0.314 | 0.326 | −0.014 [−0.023, −0.005] |
 
 - **The ring failure is mean field's local optimum, not multimodality of the posterior.** Gibbs from the Fiedler start
-  reaches 0.436, against 0.685 for mean field from the same start (−0.249 [−0.331, −0.166]). With 25,000 passes, about
-  the same wall-clock, mean field is still stuck at 0.574 (−0.138 [−0.174, −0.102]). The sampler is insensitive to the
-  start: chains from all three starts reach the same likelihood, and the pick splits about evenly. On sbm5 the effect has
-  the same sign but the interval includes zero, because mean field from Fiedler varies a lot between seeds. On smooth_decay
-  and powerlaw the two methods agree.
+  reaches 0.450, against 0.685 for mean field from the same start (−0.234 [−0.294, −0.174]). With 25,000 passes, about
+  the same wall-clock, mean field is still stuck at 0.574 (−0.123 [−0.183, −0.064]). The sampler depends less on the
+  start than mean field does, though not fully: on ring the chains from degree and angular reach 0.421 and 0.422, the
+  Fiedler chain 0.450. The likelihood pick spreads over all three starts (ring 8 / 10 / 12 of 30 angular / Fiedler
+  / degree; sbm5 16 / 5 / 9). On sbm5 the effect has the same sign but the interval includes zero, because mean field
+  from Fiedler varies a lot between seeds. On smooth_decay and powerlaw the two methods agree.
 - **Mean field plus start selection matches Gibbs** to within ±0.015 on every family, at roughly 1/600 of the compute
-  (3 × 40 passes against 3 chains of 14.5 s). Ring is the one family where Gibbs is ahead by a small margin:
-  −0.013 [−0.020, −0.005].
-- **The S–K readout, not the sampler, is what loses.** Ranking posterior means and spreading them evenly costs +0.281
-  on ring, +0.107 on sbm5, +0.061 on smooth_decay, and +0.012 on powerlaw, all with intervals above zero. On
+  (3 × 40 passes against 3 chains of 14.5 s). Ring is the one family where Gibbs is ahead with an interval below zero:
+  −0.013 [−0.019, −0.006]. On powerlaw selected Gibbs minus soft EM is +0.002 [−0.000, +0.004]; before the fix its
+  interval lay above zero (+0.001 [+0.000, +0.003]).
+- **The S–K readout, not the sampler, is what loses.** Ranking posterior means and spreading them evenly costs +0.287
+  on ring, +0.110 on sbm5, +0.061 on smooth_decay, and +0.012 on powerlaw, all with intervals above zero. On
   symmetric graphons a posterior mean averages across equivalent positions. Soft EM beats the S–K baseline on all four
   families.
-- The predictive and marginal readouts agree to within 0.003, so the samples carry no useful dependence beyond the
-  marginals at this n.
+- The predictive and marginal readouts agree to within 0.005 (largest on ring from Fiedler, 0.450 / 0.455), so the
+  samples carry no useful dependence beyond the marginals at this n.
 
 ### Amendments (2026-10-28, committed before these runs)
 
@@ -192,26 +208,29 @@ reproduced exactly.
   "near the Bayes-optimal e" (squared loss on P, under the model). The data's even spacing departs from the model's
   iid prior, so that claim is with respect to the model.
 
-**Convergence check results (2026-10-28, ring, seed 0, 10 graphs, 5000 sweeps).** The chains do **not** count as
-converged under the rule above, so the claim about Bayes-optimal e is not made.
+**Convergence check results (rerun 2026-11-01 under the node-order fix; ring, seed 0, 10 graphs, 5000 sweeps).** The
+chains do **not** count as converged under the rule above, so the claim about Bayes-optimal e is not made.
 
 | Chain (predictive e) | 1000 sweeps | 5000 sweeps |
 |---|---|---|
-| From degree | – | 0.423 |
-| From angular | – | 0.423 |
-| From Fiedler | 0.443 | 0.443 |
-| Selected by log-likelihood | 0.423 | 0.423 |
+| From degree | 0.421 | 0.423 |
+| From angular | 0.423 | 0.423 |
+| From Fiedler | 0.463 | 0.443 |
+| Selected by log-likelihood | 0.423 | 0.422 |
+
+(The 1000-sweep column is seed 0 of the main Gibbs run. The rerun records every start's chain there; the pre-fix run
+recorded only the Fiedler and selected chains, 0.443 and 0.423.)
 
 - **The agreement test fails.** The degree and angular chains agree, and the selected chain matches its 1000-sweep
-  value. But the Fiedler chain stays 0.020 behind, the same as at 1000 sweeps, so the spread across the three chains
+  value. But the Fiedler chain is 0.020 behind at 5000 sweeps (0.040 at 1000), so the spread across the three chains
   exceeds 0.01. On some graphs the Fiedler chain sits in a separate mode it does not leave in 5000 sweeps. Ring's
   posterior is therefore not fully explored by single-site Gibbs either.
 - **The earlier reading needs one qualification.** The ring failure of mean field from Fiedler (0.701) is still mostly
   a mean-field local optimum: Gibbs from the same start reaches 0.443, and mean field with 25,000 passes reaches 0.573.
   But a small residual (0.020) is multimodality that the sampler shares.
-- **Soft EM with start selection is within 0.016 of the best chain found** (0.439 against 0.423).
+- **Soft EM with start selection is within 0.016 of the best chain found** (0.438 against 0.422).
 - **The longer chains drift along the ring's rotation symmetry**, so the marginal readout degrades while the predictive
-  readout does not: marginals 0.444 against predictive 0.423 (at 1000 sweeps they agreed to 0.003). This is why the
+  readout does not: marginals 0.434 against predictive 0.422 (at 1000 sweeps they agreed to 0.002). This is why the
   predictive readout was fixed as primary.
 
 ### Facebook: leave-one-ego-net-out AUC (fixed 2026-10-28, committed before the run)
@@ -279,14 +298,15 @@ drifting to where the bound is loose".
 - **Also reported:** the true positions against soft EM under each measure.
 - **Smoke test.** One smoke test (ring, seed 100, 1 graph) checked only that the script runs.
 
-**Results (2026-10-28).** All values are worst cuts relative to observed pairs × density, as the mean over 3 seeds.
-"Drop" is the cut-norm step minus soft EM, with a 95% interval. The e values reproduce `confirm.py`.
+**Results (rerun 2026-11-01 under the node-order fix).** All values are worst cuts relative to observed pairs ×
+density, as the mean over 3 seeds. "Drop" is the cut-norm step minus soft EM, with a 95% interval. The e values
+reproduce `confirm.py`.
 
 | Family | Soft EM: optimizer / fresh / coarse | Cut-norm step: optimizer / fresh / coarse | Drop, coarse | True positions: fresh / coarse |
 |---|---|---|---|---|
-| sbm5 | 0.033 / 0.033 / 0.032 | 0.018 / 0.020 / 0.018 | −0.014 [−0.018, −0.010] | 0.143 / 0.051 |
-| ring | 0.046 / 0.046 / 0.037 | 0.012 / 0.012 / 0.008 | −0.030 [−0.037, −0.022] | 0.145 / 0.053 |
-| smooth_decay | 0.031 / 0.031 / 0.030 | 0.007 / 0.007 / 0.004 | −0.026 [−0.028, −0.025] | 0.145 / 0.051 |
+| sbm5 | 0.033 / 0.033 / 0.032 | 0.017 / 0.020 / 0.018 | −0.014 [−0.018, −0.010] | 0.143 / 0.051 |
+| ring | 0.046 / 0.046 / 0.038 | 0.012 / 0.013 / 0.008 | −0.030 [−0.039, −0.021] | 0.145 / 0.053 |
+| smooth_decay | 0.031 / 0.031 / 0.030 | 0.007 / 0.007 / 0.004 | −0.026 [−0.028, −0.024] | 0.145 / 0.051 |
 | powerlaw | 0.016 / 0.016 / 0.014 | 0.007 / 0.007 / 0.004 | −0.010 [−0.012, −0.008] | 0.144 / 0.053 |
 
 - **No drift.** The drop is real under all three measures on every family. The fresh ascent, with 16× the starts and
@@ -294,8 +314,8 @@ drifting to where the bound is loose".
   value falls by about as much. So the cut-norm E step really does minimise the cut norm, and H2's verdict rests on
   the objective, not on a weak optimizer.
 - **The objective ranks positions the wrong way.** Even by exact enumeration at 16 blocks, the true positions have a
-  *larger* worst cut than soft EM on every family: +0.016 to +0.038, all intervals above zero. That is about 3× soft
-  EM's on ring and powerlaw. On the fine grid the gap is +0.10 to +0.13. At n = 300, the empirical cut norm against
+  *larger* worst cut than soft EM on every family: +0.015 to +0.038, all intervals above zero. On powerlaw the gap is
+  about 3× soft EM's own coarse worst cut. On the fine grid the gap is +0.10 to +0.13. At n = 300, the empirical cut norm against
   the true W is minimised away from the truth, so minimising it further moves positions away from the truth.
 - **Caveat on the comparison.** The true positions are points (each node on two cells), while soft EM's R is spread
   out. Spreading a node over cells averages its edge noise across them, which lowers every cut. This plausibly
@@ -324,52 +344,64 @@ is varied only with W learned. Every family is run, because compute is cheap: ab
 - **Smoke tests.** These were run at seed 100 and checked only that the scripts run. Default outputs reproduce byte for
   byte.
 
-**Results in n (2026-10-28).** e at the true W, mean over 3 seeds × 10 graphs, at n = 100 / 300 / 1000. The cut-norm
-excess is the cut-norm step minus soft EM, with a 95% interval. The worst cut is the optimizer's measure, relative to
-observed pairs × density.
+**Results in n (rerun 2026-11-01 under the node-order fix).** e at the true W, mean over 3 seeds × 10 graphs, at
+n = 100 / 300 / 1000. The cut-norm excess is the cut-norm step minus soft EM, with a 95% interval. The worst cut is
+the optimizer's measure, relative to observed pairs × density.
 
 | Family | Soft EM | Best competitor | Cut-norm excess, n = 100 | n = 300 | n = 1000 | Worst cut, soft EM / truth |
 |---|---|---|---|---|---|---|
-| sbm5 | 0.822 / 0.229 / 0.081 | hard EM 0.996 / 0.375 / 0.084 | +0.102 [+0.047, +0.156] | +0.163 [+0.160, +0.165] | +0.027 [+0.023, +0.031] | 0.092 / 0.354, 0.033 / 0.143, 0.011 / 0.044 |
-| ring | 0.753 / 0.435 / 0.235 | hard EM 0.923, angular 0.550, hard EM 0.320 | +0.037 [+0.017, +0.057] | +0.035 [+0.029, +0.041] | +0.027 [+0.021, +0.033] | 0.101 / 0.345, 0.046 / 0.144, 0.025 / 0.044 |
-| smooth_decay | 0.676 / 0.406 / 0.233 | hard EM 0.851 / 0.503 / 0.266 | +0.031 [+0.029, +0.034] | +0.017 [+0.013, +0.021] | +0.009 [+0.009, +0.010] | 0.079 / 0.348, 0.031 / 0.145, 0.013 / 0.046 |
-| powerlaw | 0.483 / 0.312 / 0.184 | degree 0.461 / 0.300 / 0.179 | +0.007 [−0.004, +0.019] | +0.007 [+0.002, +0.013] | +0.004 [+0.004, +0.004] | 0.042 / 0.336, 0.016 / 0.144, 0.005 / 0.045 |
+| sbm5 | 0.827 / 0.229 / 0.081 | hard EM 0.991 / 0.362 / 0.084 | +0.102 [+0.026, +0.178] | +0.159 [+0.150, +0.169] | +0.027 [+0.023, +0.032] | 0.092 / 0.354, 0.033 / 0.143, 0.011 / 0.044 |
+| ring | 0.758 / 0.435 / 0.235 | hard EM 0.925, angular 0.550, hard EM 0.318 | +0.036 [+0.019, +0.053] | +0.035 [+0.029, +0.042] | +0.026 [+0.022, +0.030] | 0.101 / 0.345, 0.046 / 0.144, 0.025 / 0.044 |
+| smooth_decay | 0.672 / 0.406 / 0.233 | Fiedler rank 0.856, hard EM 0.502, hard EM 0.266 | +0.032 [+0.025, +0.039] | +0.017 [+0.013, +0.021] | +0.009 [+0.009, +0.010] | 0.078 / 0.348, 0.031 / 0.145, 0.013 / 0.046 |
+| powerlaw | 0.483 / 0.312 / 0.184 | degree 0.531 / 0.326 / 0.188 | +0.007 [−0.004, +0.019] | +0.007 [+0.002, +0.013] | +0.004 [+0.004, +0.004] | 0.042 / 0.336, 0.016 / 0.144, 0.005 / 0.045 |
 
 - **Soft EM's e falls with n on every family, as expected.** From n = 100 to 1000 it falls about 3× on ring, smooth
   and powerlaw (about √10) and 10× on sbm5, where the blocks become separable.
 - **H1 holds at every n on sbm5 and ring**, by the same rule. Its margin shrinks on sbm5, where hard EM catches up as the
-  posteriors concentrate (−0.003 at n = 1000). From the Fiedler start alone, H1 fails on ring at n = 1000 (+0.127)
-  as at 300, but not at n = 100, where every method is poor.
-- **Degree still beats soft EM on powerlaw** at every n, by 0.022, 0.012 and 0.005.
+  posteriors concentrate (−0.003 [−0.005, −0.001] at n = 1000). From the Fiedler start alone, H1 fails on ring at
+  n = 1000 (+0.127) as at 300, but not at n = 100, where every method is poor. On sbm5 at n = 1000 the Fiedler-start
+  comparison is now below zero, −0.0025 [−0.0031, −0.0019], where before the fix it spanned zero
+  (+0.028 [−0.104, +0.161]). Its competitor, hard EM from Fiedler, moved on one seed (0.102 → 0.194; paired new − old
+  +0.031 [−0.101, +0.163]); soft EM from Fiedler did not move.
+- **Powerlaw, descriptive (no H1 verdict).** Soft EM is now below the degree rank at every n: −0.048 [−0.058, −0.037],
+  −0.014 [−0.027, −0.002] and −0.004 [−0.006, −0.002]. Before the fix degree was ahead at every n, by 0.022, 0.012 and
+  0.005. The degree rank's paired new − old e is +0.070 [+0.068, +0.072], +0.027 [+0.021, +0.033] and
+  +0.009 [+0.009, +0.009]; soft EM's is +0.000 at every n.
 - **The cut-norm excess shrinks only partly, against the expectation.** From n = 300 to 1000 it shrinks on every
   family, but it stays above zero everywhere except powerlaw at n = 100. H2 is not refuted at any n. It is not
-  monotone: on sbm5 it peaks at n = 300, and on ring it barely moves (0.037, 0.035, 0.027). Relative to soft EM's e,
+  monotone: on sbm5 it peaks at n = 300, and on ring it barely moves (0.036, 0.035, 0.026). Relative to soft EM's e,
   the ring excess *grows* (5%, 8%, 11%).
 - **The truth's worst cut stays larger than soft EM's.** From n = 100 to 1000 the truth's drops about 8× and soft EM's
   4–8× (least on ring). At n = 1000 the true positions still have 2–9× soft EM's worst cut. So the
   objective's ranking of truth against soft EM has not flipped by n = 1000 at this density.
 
-**Results in K (2026-10-28).** W learned, n = 300, 10 test graphs per seed; e is the mean over 3 seeds at
-K = 1 / 5 / 10 / 20 training graphs. The cut distance of the likelihood arm's W to the truth uses the EM alignment.
+**Results in K (rerun 2026-11-01 under the node-order fix).** W learned, n = 300, 10 test graphs per seed; e is the
+mean over 3 seeds at K = 1 / 5 / 10 / 20 training graphs. The cut distance of the likelihood arm's W to the truth uses
+the EM alignment.
 
 | Family | e, likelihood | e, cut − likelihood | Cut distance of W (likelihood; constant graphon) | True-W soft EM |
 |---|---|---|---|---|
-| sbm5 | 0.662 / 0.279 / 0.262 / 0.241 | +0.119 [−0.142, +0.380] / +0.427 / +0.415 / +0.418 | 0.159 / 0.065 / 0.052 / 0.038; 0.160 | 0.229 |
-| ring | 0.530 / 0.454 / 0.450 / 0.448 | +0.249 / +0.197 / +0.145 / +0.097 | 0.082 / 0.050 / 0.043 / 0.040; 0.152 | 0.435 |
-| smooth_decay | 0.524 / 0.420 / 0.415 / 0.412 | +0.166 / +0.149 / +0.114 / +0.089 | 0.157 / 0.075 / 0.074 / 0.071; 0.171 | 0.406 |
-| powerlaw | 0.331 / 0.317 / 0.314 / 0.314 | +0.364 / +0.134 / +0.097 / +0.069 | 0.218 / 0.128 / 0.107 / 0.115; 0.319 | 0.312 |
+| sbm5 | 0.663 / 0.355 / 0.282 / 0.253 | +0.118 [−0.142, +0.377] / +0.340 [+0.049, +0.631] / +0.380 / +0.405 | 0.159 / 0.083 / 0.053 / 0.040; 0.160 | 0.229 |
+| ring | 0.529 / 0.452 / 0.448 / 0.446 | +0.250 / +0.196 / +0.146 / +0.100 | 0.081 / 0.046 / 0.041 / 0.040; 0.152 | 0.435 |
+| smooth_decay | 0.521 / 0.420 / 0.415 / 0.412 | +0.170 / +0.147 / +0.114 / +0.088 | 0.158 / 0.075 / 0.074 / 0.071; 0.171 | 0.406 |
+| powerlaw | 0.331 / 0.317 / 0.314 / 0.314 | +0.364 / +0.135 / +0.098 / +0.068 | 0.218 / 0.128 / 0.107 / 0.115; 0.319 | 0.312 |
 
 Every e difference not shown with an interval has its interval above zero.
 
-- **The likelihood arm improves with K and saturates by K = 5.** At K = 20 it is within 0.012 of soft EM at the true W
-  on every family.
+- **The likelihood arm improves with K.** On ring, smooth_decay and powerlaw it saturates by K = 5 and is within
+  0.011 of soft EM at the true W at K = 20. On sbm5 it does not saturate by K = 5 (0.355, then 0.282 and 0.253) and is
+  0.024 above the true-W soft EM at K = 20. Before the fix sbm5 read 0.279 / 0.262 / 0.241 at K = 5 / 10 / 20, with
+  the same start picks; the paired new − old of the likelihood arm's e is +0.076 [−0.198, +0.350],
+  +0.020 [−0.030, +0.070] and +0.012 [−0.042, +0.066].
 - **K = 1 fails on sbm5, as expected.** The learned W is at the constant graphon (0.159 against 0.160; one of three
   seeds lies above it), so the family is inconclusive there, and H2's interval includes zero. On smooth_decay, K = 1
-  is borderline: 0.157 against 0.171, with one seed above. Ring and powerlaw already work at K = 1, where the start
-  rule picks angular or degree on every seed.
+  is borderline: 0.158 against 0.171, with one seed above. Ring and powerlaw already work at K = 1, where the start
+  rule picks angular or degree on every seed. On smooth_decay at K = 1 the start pick changed on one seed: pre-fix
+  angular, Fiedler, Fiedler; post-fix Fiedler on all three.
 - **H2 is not refuted at any K.** The cut-norm loop's excess shrinks with K on ring, smooth_decay and powerlaw
-  (ring: +0.249 to +0.097), because with more graphs the M step averages out more of each graph's noise-fitted
-  positions. On sbm5 it stays at about +0.42, and the cut-norm loop's W stays at the constant graphon (0.150 at K = 20).
+  (ring: +0.250 to +0.100), because with more graphs the M step averages out more of each graph's noise-fitted
+  positions. On sbm5 it is +0.34 to +0.41 from K = 5 on, and the cut-norm loop's W stays at the constant graphon
+  (0.146 at K = 20).
 
 ### Does the cut norm rank point positions correctly? (fixed 2026-10-28, committed before the run)
 
@@ -400,31 +432,36 @@ distance of graph limits only relabels nodes, so this test compares point positi
 - **Also reported:** e of each arm, and the Spearman correlation between worst cut and e across the point arms on
   each seed. This is descriptive.
 
-**Results (2026-10-28).** All cuts are worst cuts relative to observed pairs × density, as the mean over 3 seeds. Each
-interval is the true positions minus the arm (95%). The e values of the shared arms reproduce `confirm.py`.
+**Results (rerun 2026-11-01 under the node-order fix).** All cuts are worst cuts relative to observed pairs × density,
+as the mean over 3 seeds. Each interval is the true positions minus the arm (95%). The e values of the shared arms
+reproduce `confirm.py`. The four verdicts are the same as before the fix.
 
 | Family | True positions: fresh / coarse | Hard EM: fresh / coarse | Soft EM, argmax: fresh / coarse | Truth − hard EM, fresh | Truth − soft EM argmax, fresh | Verdict |
 |---|---|---|---|---|---|---|
-| sbm5 | 0.143 / 0.051 | 0.040 / 0.040 | 0.075 / 0.056 | +0.103 [+0.096, +0.111] | +0.069 [+0.050, +0.088] | objective fails |
-| ring | 0.145 / 0.053 | 0.141 / 0.090 | 0.146 / 0.055 | +0.004 [−0.005, +0.012] | −0.002 [−0.004, +0.001] | mixed |
-| smooth_decay | 0.145 / 0.051 | 0.155 / 0.087 | 0.145 / 0.066 | −0.010 [−0.016, −0.005] | +0.000 [−0.003, +0.003] | mixed |
-| powerlaw | 0.144 / 0.053 | 0.094 / 0.045 | 0.100 / 0.055 | +0.050 [+0.040, +0.060] | +0.044 [+0.033, +0.054] | objective fails |
+| sbm5 | 0.143 / 0.051 | 0.038 / 0.038 | 0.076 / 0.055 | +0.106 [+0.089, +0.123] | +0.068 [+0.048, +0.087] | objective fails |
+| ring | 0.145 / 0.053 | 0.141 / 0.090 | 0.148 / 0.057 | +0.004 [−0.003, +0.010] | −0.004 [−0.008, +0.001] | mixed |
+| smooth_decay | 0.145 / 0.051 | 0.155 / 0.087 | 0.145 / 0.066 | −0.010 [−0.023, +0.003] | +0.000 [−0.003, +0.003] | mixed |
+| powerlaw | 0.144 / 0.053 | 0.094 / 0.046 | 0.101 / 0.055 | +0.050 [+0.040, +0.061] | +0.043 [+0.033, +0.054] | objective fails |
 
 - **The soft relaxation is not the whole story.** Among point positions only, the truth's worst cut is still above hard
-  EM's on sbm5 (under both measures; coarse +0.011 [+0.009, +0.013]) and on powerlaw (fresh), and above soft EM,
+  EM's on sbm5 (under both measures; coarse +0.014 [+0.006, +0.021]) and on powerlaw (fresh), and above soft EM,
   argmax under the fresh measure on both. It is also above the cut-norm E step's argmax on ring under both measures
-  (+0.030 fresh, +0.020 coarse) and on smooth_decay (fresh), and above the degree rank on powerlaw (fresh). On ring and
-  smooth_decay the truth ties the likelihood arms rather than beating them. No family meets "ranks points correctly".
+  (+0.030 fresh, +0.021 coarse), on smooth_decay (fresh, +0.012 [+0.004, +0.021]) and on sbm5 (coarse,
+  +0.009 [+0.002, +0.015]; before the fix this interval spanned zero), and above the degree rank on powerlaw (fresh).
+  On ring and smooth_decay the truth ties the likelihood arms rather than beating them. On smooth_decay the truth
+  minus hard EM now spans zero under the fresh measure, −0.010 [−0.023, +0.003], and the optimizer's,
+  −0.007 [−0.020, +0.006]; before the fix both lay below (−0.010 [−0.016, −0.005] and −0.008 [−0.015, −0.001]).
+  No family meets "ranks points correctly".
 - **The truth sits at a noise floor.** Its fresh worst cut is 0.143 to 0.145 on every family, and its coarse one 0.051
   to 0.053: the same number whatever W is, which is what the sampling noise of A around the true P gives. Fitted
-  positions can go below that floor (hard EM reaches 0.040 on sbm5) because they are chosen on the same edges and
+  positions can go below that floor (hard EM reaches 0.038 on sbm5) because they are chosen on the same edges and
   absorb part of the noise. Point assignments overfit the cut, not only soft ones. *Correction (the interval test below):* the larger cause is
   that the cut is taken over cells, and fitted arms put their nodes in far fewer cells (hard EM on sbm5 uses 5), so
   their worst cut ranges over far fewer sets.
 - **The cut norm does separate bad orderings from good ones.** The truth is far below the degree, Fiedler and angular
   ranks wherever they are poor (−0.13 to −0.27 fresh), and the Spearman correlation between worst cut and e across the
-  point arms is positive on every seed (sbm5 +0.68, ring +0.36 to +0.39, smooth_decay +0.71 to +0.82, powerlaw +0.32 to
-  +0.46). It fails only among positions already close to the truth, where the differences fall below the noise floor.
+  point arms is positive on every seed (sbm5 +0.64 to +0.68, ring +0.36 to +0.43, smooth_decay +0.71 to +0.86,
+  powerlaw +0.32 to +0.39). It fails only among positions already close to the truth, where the differences fall below the noise floor.
 - **Consequence (as fixed).** The cut norm does not rank points correctly on sbm5 or ring, so a cut-norm E step over
   point assignments is not built. At n = 300 the per-graph cut norm cannot place nodes, even without the soft
   relaxation.
@@ -445,25 +482,26 @@ fitted graphon. This test uses it only to *select* among the outputs of likeliho
   the truth) is reported as a ceiling, descriptive only.
 - **Smoke test (both tests).** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
 
-**Results (2026-10-28).** d = e(cut-selected) − e(likelihood-selected), mean over 3 seeds with a 95% interval;
-"agree" counts graphs where both rules keep the same start, out of 30. The ceiling is the lowest e of any single
-start on each seed (it uses the truth); per-graph selection can beat it, as soft EM does on sbm5.
+**Results (rerun 2026-11-01 under the node-order fix).** d = e(cut-selected) − e(likelihood-selected), mean over 3
+seeds with a 95% interval; "agree" counts graphs where both rules keep the same start, out of 30. The ceiling is the
+lowest e of any single start on each seed (it uses the truth); per-graph selection can beat it, as soft EM does on
+sbm5. The verdicts are the same as before the fix.
 
 | Family | Soft EM: d | Agree | Soft EM e (likelihood) / ceiling | Hard EM: d | Agree | Hard EM e (likelihood) / ceiling |
 |---|---|---|---|---|---|---|
-| sbm5 | +0.025 [−0.078, +0.128], tie | 17 | 0.229 / 0.274 | +0.004 [−0.019, +0.027], tie | 27 | 0.375 / 0.463 |
-| ring | +0.020 [−0.053, +0.092], tie | 26 | 0.435 / 0.435 | +0.285 [+0.227, +0.344], **worse** | 6 | 0.568 / 0.568 |
-| smooth_decay | +0.005 [−0.008, +0.017], tie | 24 | 0.406 / 0.406 | +0.126 [+0.103, +0.148], **worse** | 11 | 0.503 / 0.503 |
-| powerlaw | −0.000 [−0.000, +0.000], tie | 11 | 0.312 / 0.312 | −0.000 [−0.001, +0.001], tie | 9 | 0.349 / 0.348 |
+| sbm5 | +0.002 [−0.002, +0.006], tie | 16 | 0.229 / 0.283 | +0.029 [−0.078, +0.137], tie | 26 | 0.362 / 0.470 |
+| ring | +0.022 [−0.066, +0.110], tie | 23 | 0.435 / 0.435 | +0.332 [+0.208, +0.455], **worse** | 2 | 0.567 / 0.567 |
+| smooth_decay | +0.002 [−0.000, +0.004], tie | 27 | 0.406 / 0.406 | +0.108 [+0.069, +0.147], **worse** | 13 | 0.502 / 0.502 |
+| powerlaw | +0.000 [−0.000, +0.000], tie | 9 | 0.312 / 0.312 | −0.000 [−0.001, +0.000], tie | 11 | 0.349 / 0.348 |
 
 - **Cut-norm selection never helps.** It ties the likelihood rule for soft EM on all four families, and is worse for
-  hard EM on ring (+0.285) and smooth_decay (+0.126). On powerlaw every start reaches the same answer, so neither rule
+  hard EM on ring (+0.332) and smooth_decay (+0.108). On powerlaw every start reaches the same answer, so neither rule
   can matter (the low agreement there is choice among identical runs).
 - **The likelihood rule is already at the ceiling.** For soft EM it matches the best single start on ring,
   smooth_decay and powerlaw, and beats it on sbm5 by choosing per graph. There is little room for any selection rule.
-- **Why hard EM goes wrong.** On ring and smooth_decay, hard EM's worst cut is at or above the noise floor from every
-  start (0.135 to 0.19 fresh, against the truth's 0.145), so the cut picks among starts largely by noise. It often keeps
-  a start whose e is 0.19 to 0.35 worse; the likelihood separates them.
+- **Why hard EM goes wrong.** On ring and smooth_decay, hard EM's worst cut is near or above the noise floor from every
+  start (0.127 to 0.20 fresh, against the truth's 0.145), so the cut picks among starts largely by noise. It often keeps
+  a start whose e is 0.18 to 0.37 worse; the likelihood separates them.
 - **For the report.** The cut norm is a usable yardstick for gross failures (it ranks the rank orderings correctly),
   but at n = 300 it is too noisy to choose among reasonable fits, let alone to fit them.
 
@@ -508,34 +546,69 @@ remove one or both parts of that.
   each seed (descriptive).
 - **Smoke test.** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
 
-**Results (2026-10-28).** Mean over 3 seeds; intervals are the truth minus the arm (95%). Interval cut relative to
-observed pairs × density; held-out cut relative to hidden pairs × density.
+**Results (rerun 2026-11-01 under the node-order fix).** Mean over 3 seeds; intervals are the truth minus the arm
+(95%). Interval cut relative to observed pairs × density; held-out cut relative to hidden pairs × density.
 
 | Family | Truth: interval / held-out | Truth − hard EM: interval | Truth − soft EM argmax: interval | Truth − hard EM: held-out | Truth − soft EM argmax: held-out | Verdict: interval / held-out |
 |---|---|---|---|---|---|---|
-| sbm5 | 0.039 / 0.107 | +0.003 [−0.000, +0.006] | −0.002 [−0.004, +0.001] | +0.013 [+0.006, +0.020] | +0.012 [+0.010, +0.015] | mixed / fails |
-| ring | 0.040 / 0.128 | −0.046 [−0.071, −0.021] | −0.003 [−0.009, +0.003] | −0.012 [−0.050, +0.027] | +0.004 [−0.020, +0.029] | mixed / mixed |
-| smooth_decay | 0.039 / 0.122 | −0.034 [−0.049, −0.019] | −0.014 [−0.025, −0.002] | −0.006 [−0.022, +0.010] | −0.011 [−0.023, +0.002] | **correct** / mixed |
+| sbm5 | 0.039 / 0.107 | +0.006 [+0.003, +0.009] | −0.001 [−0.003, +0.001] | +0.013 [−0.009, +0.034] | +0.013 [+0.009, +0.017] | **fails** / fails |
+| ring | 0.040 / 0.128 | −0.046 [−0.067, −0.024] | −0.003 [−0.010, +0.005] | −0.006 [−0.036, +0.023] | +0.004 [−0.007, +0.014] | mixed / mixed |
+| smooth_decay | 0.039 / 0.122 | −0.034 [−0.051, −0.018] | −0.014 [−0.025, −0.002] | −0.008 [−0.024, +0.007] | −0.011 [−0.023, +0.002] | **mixed** / mixed |
 | powerlaw | 0.040 / 0.113 | +0.003 [−0.006, +0.013] | −0.015 [−0.025, −0.005] | −0.028 [−0.045, −0.011] | −0.039 [−0.057, −0.020] | mixed / mixed |
 
-- **Intervals lower the floor and fix most of the ranking, but not all of it.** The truth's worst cut falls from 0.144
-  (any subset) to 0.039 to 0.040 (intervals), and the truth is no longer above hard EM or soft EM, argmax on any
-  family. It ranks points correctly on smooth_decay. Elsewhere it only ties hard EM (sbm5, powerlaw) or soft EM,
-  argmax (sbm5, ring), and it stays above the cut-norm E step's argmax on sbm5 (+0.010) and ring (+0.015).
-- **Soft R still beats the truth.** Under the interval cut the truth is above soft EM (+0.008 to +0.027) and the
+- **Two verdicts changed under the fix (bold above).**
+  - *sbm5, interval cut: mixed → objective fails.* Truth − hard EM went from +0.0029 [−0.0004, +0.0062] to
+    +0.0058 [+0.0031, +0.0086]. The truth's interval cut is unchanged (0.0389). Hard EM's interval cut, new − old,
+    is −0.0029 [−0.0086, +0.0027] (per seed −0.0019, −0.0014, −0.0056).
+  - *smooth_decay, interval cut: ranks points correctly → mixed.* Truth − cut-norm E step, argmax went from
+    −0.0065 [−0.0091, −0.0038] to −0.0062 [−0.0133, +0.0009]. That arm's interval cut, new − old, is
+    −0.0003 [−0.0047, +0.0041] (per seed +0.0010, −0.0023, +0.0004).
+  - The pre-fix claim (commit 3df1003) that intervals rank points correctly on smooth_decay only no longer holds.
+    Post-fix the interval cut ranks points correctly on no family.
+  - *Limitation.* Both changed verdicts were boundary cases at 3 seeds: in each, one endpoint is within 0.001 of zero
+    (sbm5 before the fix, −0.0004; smooth_decay after, +0.0009). So this decision rule is sensitive at this seed
+    count. The rule is left as preregistered.
+- **Intervals lower the floor but do not fix the ranking.** The truth's worst cut falls from 0.144 (any subset) to
+  0.039 to 0.040 (intervals). The truth is still above hard EM on sbm5, and above the cut-norm E step's argmax on
+  sbm5 (+0.011 [+0.007, +0.014]) and ring (+0.015 [+0.005, +0.025]). Elsewhere it ties hard EM (powerlaw), ties soft
+  EM, argmax (sbm5, ring), or ties the cut-norm E step's argmax (smooth_decay). Other changed sub-intervals: on ring,
+  truth − angular rank went from below zero to −0.0015 [−0.0080, +0.0049].
+- **Soft R still beats the truth.** Under the interval cut the truth is above soft EM (+0.009 to +0.027) and the
   cut-norm E step (+0.021 to +0.036) on every family, all intervals above zero.
-- **Held-out pairs alone do not fix it.** On sbm5 the truth is above hard EM and soft EM, argmax even on the pairs no
-  fit has seen. Elsewhere the held-out measure is mixed (about 150 hidden edges per graph, so intervals are wide). It
-  does track e best across point arms: Spearman +0.57 to +1.00 per seed, against +0.57 to +0.96 for the interval cut.
-- **Selection.** No rule is better on any family. The interval pick and the held-out pick tie the likelihood pick
-  everywhere except hard EM on ring, where both are worse (+0.289 and +0.138).
-- **Consequence (as fixed).** The interval cut ranks points correctly on smooth_decay only, so an interval-cut E step
-  over point assignments is built and H2 rerun on smooth_decay only, as exploratory. The held-out measure is not
-  better at selection on any family, so it is not recommended.
+- **Held-out pairs alone do not fix it.** On sbm5 the truth is above soft EM, argmax even on the pairs no fit has
+  seen (truth − hard EM now spans zero: +0.013 [−0.009, +0.034], was above). The truth is also above soft EM (soft R)
+  on the hidden pairs on all four families (+0.010 to +0.024), and above the cut-norm E step on ring
+  (+0.023 [+0.005, +0.042]). Before the fix both ring intervals spanned zero; neither arm enters the verdict.
+  Elsewhere the held-out measure is mixed (about 150 hidden edges per graph, so intervals are wide). It tracks e
+  across point arms: Spearman +0.54 to +1.00 per seed, against +0.57 to +0.96 for the interval cut.
+- **Selection.** d = e(cut pick) − e(likelihood pick), 95% interval; agreement over 30 graphs.
+
+  | Family | soft EM: interval | hard EM: interval | soft EM: held-out | hard EM: held-out |
+  |---|---|---|---|---|
+  | sbm5 | tie | tie | tie | tie |
+  | ring | tie | worse +0.286 [+0.163, +0.408], agree 2 | tie | worse +0.132 [+0.021, +0.244] |
+  | smooth_decay | tie | tie | tie | **worse** +0.021 [+0.015, +0.027], agree 27 |
+  | powerlaw | tie | tie | **better** −4.6×10⁻⁹ [−7.2×10⁻⁹, −2.0×10⁻⁹], agree 10 | tie |
+
+  Two selection results changed (bold). Smooth_decay, hard EM, held-out: tie +0.015 [−0.018, +0.047] → worse.
+  Powerlaw, soft EM, held-out: tie +8.7×10⁻¹⁰ [−2.1×10⁻⁹, +3.9×10⁻⁹] → better (per seed −5.8×10⁻⁹, −4.0×10⁻⁹,
+  −4.0×10⁻⁹).
+- **Consequences (as fixed).**
+  - The interval cut fails or is mixed on every family. So the report concludes that at n = 300 the per-graph cut
+    norm cannot place nodes, whether as a loss, an interval-restricted loss or a selection rule.
+  - The held-out measure is better at selection for soft EM on powerlaw. So the report recommends it as a
+    selection rule for soft EM on powerlaw.
+  - Both consequences apply as preregistered. The recommendation is triggered but has no practical effect: the
+    held-out pick's advantage is d = −4.6×10⁻⁹ in e, against e ≈ 0.31 for soft EM on powerlaw. There every start
+    converges to the same solution (the three starts' e agree to within 1.0×10⁻⁸ on every seed), so the picks differ
+    only at numerical precision. The cut norm's failure as a placement objective stands.
+  - The pre-fix consequence (an interval-cut E step and an H2 rerun on smooth_decay) was dropped by the amendment
+    below, before this rerun. Post-fix its condition is not met either.
 - **What the descriptive measure shows: the cut is over cells, not nodes.** On the hidden pairs, which no fit has
-  seen, the any-subset worst cut is 0.42 to 0.43 for the truth and 0.11 to 0.39 for hard EM (0.11 on sbm5). Absorbing
-  noise cannot explain that. A post-hoc check on one graph per family (seed 0, graph 0;
-  descriptive) counts the cells each arm occupies:
+  seen, the any-subset worst cut is 0.42 to 0.43 for the truth and 0.11 to 0.38 for hard EM (0.11 on sbm5). Absorbing
+  noise cannot explain that. (On smooth_decay, truth − angular rank on this measure went from below zero to
+  −0.016 [−0.039, +0.007].) A post-hoc check on one graph per family (seed 0, graph 0; descriptive; pre-fix, not
+  rerun) counts the cells each arm occupies:
 
   | Family | True positions | Hard EM | Cut-norm E step, argmax | Fiedler rank |
   |---|---|---|---|---|
@@ -588,38 +661,56 @@ differ only by their bias P − R W Rᵀ, so soft and point arms are comparable,
 - **Amendment to the interval protocol above.** Its consequence (an interval-cut E step and an H2 rerun on
   smooth_decay) is dropped, not deferred. After that run, the interval cut was found to share the cell-occupancy
   confound: an arm with few occupied cells has fewer distinct intervals of nodes. Its pass on smooth_decay cannot be
-  told apart from that effect. This test replaces it.
+  told apart from that effect. This test replaces it. (Note, 2026-11-01: under the node-order fix the interval cut no
+  longer passes on smooth_decay; see the interval results. The amendment stands as written.)
 - **Also reported:** e of each arm, and the Spearman correlation between each measure and e across all arms on each
   seed (descriptive).
 - **Smoke test.** sbm5, seed 100, 1 graph; checks only that the script runs. The smoke JSON is deleted.
 
-**Results (2026-10-28).** Mean over 3 seeds; intervals are the truth minus the arm (95%). The second ascent (node
-check, 16 starts) is 0.001 to 0.003 below the first on every arm and family, with the same ordering, so the ascent has
-converged to within the differences that matter. The e values reproduce `confirm.py`.
+**Results (rerun 2026-11-01 under the node-order fix).** Mean over 3 seeds; intervals are the truth minus the arm
+(95%). The second ascent (node check, 16 starts) is 0.000 to 0.007 below the first on every arm and family (up to
+0.002 on sbm5, 0.007 on ring). On sbm5 that gap is larger than the truth's differences from hard EM and soft EM, so
+those two comparisons are within the ascent's precision. The e values reproduce `confirm.py`. The four verdicts are
+the same as before the fix.
 
 | Family | Truth: node / held-out | Truth − hard EM: node | Truth − soft EM: node | Truth − hard EM: held-out | Truth − soft EM: held-out | Held-out: arms below zero | Verdict: node / held-out |
 |---|---|---|---|---|---|---|---|
-| sbm5 | 0.195 / 0.562 | −0.002 [−0.004, +0.001] | +0.000 [−0.001, +0.001] | −0.004 [−0.009, +0.000] | −0.003 [−0.005, −0.001] | 7 of 8 | mixed / mixed |
-| ring | 0.196 / 0.574 | −0.021 [−0.035, −0.007] | +0.001 [+0.001, +0.002] | −0.019 [−0.023, −0.015] | −0.005 [−0.011, +0.002] | 5 of 8 | fails / mixed |
-| smooth_decay | 0.197 / 0.568 | −0.008 [−0.013, −0.003] | +0.007 [+0.003, +0.010] | −0.015 [−0.026, −0.005] | −0.005 [−0.008, −0.003] | 6 of 8 | fails / mixed |
-| powerlaw | 0.193 / 0.558 | +0.070 [+0.062, +0.079] | +0.057 [+0.050, +0.063] | −0.014 [−0.028, −0.000] | −0.020 [−0.024, −0.017] | 7 of 8 | fails / mixed |
+| sbm5 | 0.195 / 0.563 | −0.000 [−0.000, +0.000] | +0.000 [−0.001, +0.001] | −0.002 [−0.002, −0.001] | −0.003 [−0.004, −0.001] | 7 of 8 | mixed / mixed |
+| ring | 0.196 / 0.575 | −0.021 [−0.035, −0.007] | +0.001 [+0.001, +0.001] | −0.018 [−0.027, −0.009] | −0.004 [−0.013, +0.004] | 4 of 8 | fails / mixed |
+| smooth_decay | 0.197 / 0.568 | −0.008 [−0.015, −0.001] | +0.007 [+0.003, +0.010] | −0.016 [−0.019, −0.012] | −0.005 [−0.006, −0.004] | 6 of 8 | fails / mixed |
+| powerlaw | 0.193 / 0.558 | +0.070 [+0.062, +0.079] | +0.057 [+0.050, +0.063] | −0.014 [−0.029, −0.000] | −0.021 [−0.025, −0.017] | 7 of 8 | fails / mixed |
 
 - **On the pairs the fit used, fitted positions absorb noise.** With every arm facing the same noise, the truth is
-  still above soft EM on ring and smooth_decay, and above the cut-norm E step (soft and argmax) on all four families.
-  On powerlaw it is above every fitted arm by +0.06 to +0.07: the fits match each node's realised degree, and a node's
-  degree noise is the direction the worst cut finds. So the node-level cut fails on ring, smooth_decay and powerlaw,
-  and is mixed on sbm5.
+  still above soft EM on ring and smooth_decay, and above the cut-norm E step (soft and argmax) on all four families
+  (+0.002 on sbm5 to +0.06 on powerlaw). On powerlaw it is above every fitted arm by +0.06 to +0.07: the fits match
+  each node's realised degree, and a node's degree noise is the direction the worst cut finds. So the node-level cut
+  fails on ring, smooth_decay and powerlaw, and is mixed on sbm5.
 - **On the hidden pairs, the truth is lowest, as expected, but only barely.** The truth's held-out cut is below every
-  arm's on every family: all 32 mean differences are negative, and 25 of the 32 intervals lie below zero. None lies
-  above. That confirms the expectation fixed in the protocol. But the noise floor is about 0.56 and the differences are
-  0.002 to 0.02 (about 150 hidden edges per graph), so it is far too noisy to be decisive. The held-out cut tracks e
-  well across arms: Spearman +0.53 to +0.98 per seed.
-- **Selection.** No rule is better on any family. The node pick is worse on sbm5 and ring (both kinds) and on
-  smooth_decay (hard EM). The held-out pick is worse for hard EM on sbm5, ring and smooth_decay and for soft EM on
-  ring; everything else ties.
-- **Consequence (as fixed).** The node cut on observed pairs ranks no family correctly, so no E step is built, and the
-  held-out node cut is not better at selection anywhere. At n = 300 the cut norm, even at the node level, cannot place
-  nodes.
+  arm's on every family: all 32 mean differences are negative, and 24 of the 32 intervals lie below zero (25 before
+  the fix). None lies above. That confirms the expectation fixed in the protocol. But the noise floor is about 0.56
+  and the differences for the fitted arms are 0.0015 to 0.023 (about 150 hidden edges per graph), so it is far too
+  noisy to be decisive. The held-out cut tracks e well across arms: Spearman +0.42 to +0.98 per seed, against +0.08
+  to +0.70 for the node cut (+0.08 to +0.17 on powerlaw).
+- **Changed sub-intervals** (none enters a verdict that changed). sbm5: truth − hard EM, held-out, spans → below;
+  truth − soft EM, argmax, held-out, below → spans; truth − hard EM, node check, below → spans. ring: truth −
+  cut-norm E step, held-out, below → spans; truth − cut-norm E step, argmax, node check, above → spans.
+- **Selection.** d = e(cut pick) − e(likelihood pick), 95% interval; agreement over 30 graphs. Bold: changed by the
+  fix.
+
+  | Family | soft EM: node | hard EM: node | soft EM: held-out | hard EM: held-out |
+  |---|---|---|---|---|
+  | sbm5 | worse +0.116 [+0.069, +0.163] | worse +0.264 [+0.083, +0.445] | **worse** +0.118 [+0.024, +0.211] (was tie) | **tie** +0.082 [−0.078, +0.243] (was worse) |
+  | ring | worse +0.148 [+0.067, +0.229] | worse +0.348 [+0.222, +0.475], agree 0 | **tie** +0.119 [−0.005, +0.244] (was worse) | worse +0.181 [+0.142, +0.219] |
+  | smooth_decay | tie | **tie** +0.019 [−0.028, +0.066] (was worse) | **worse** +0.104 [+0.044, +0.163] (was tie) | **tie** +0.132 [−0.001, +0.264] (was worse) |
+  | powerlaw | **better** −3.7×10⁻⁹ [−6.7×10⁻⁹, −6.7×10⁻¹⁰], agree 9 (was tie) | tie | tie | tie |
+
+  The held-out node pick is better nowhere. The observed-pair node pick is better for soft EM on powerlaw, by
+  −3.7×10⁻⁹ in e (per seed −4.9×10⁻⁹, −3.6×10⁻⁹, −2.5×10⁻⁹); the protocol fixed no consequence for that measure.
+  As in the interval run, soft EM's three starts on powerlaw reach the same e to within 1.0×10⁻⁸, so the picks differ
+  only at numerical precision.
+- **Consequence (as fixed), unchanged.** The node cut on observed pairs ranks no family correctly, so no E step is
+  built, and the held-out node cut is not better at selection anywhere. At n = 300 the cut norm, even at the node
+  level, cannot place nodes.
 - **The three cut norm tests together.**
   1. Over cells, the cut is confounded by how many cells an arm occupies.
   2. Over nodes, on the pairs the fit used, fitted positions absorb noise and score below the truth.
@@ -628,6 +719,131 @@ converged to within the differences that matter. The e values reproduce `confirm
 
   So the cut norm is the right criterion in expectation only on data the fit has not seen. A cross-fitted version
   (fit on half the pairs, measure on the other half, and swap) would raise its signal. That is left as future work.
+
+### Amendment: node order leaked the truth (2026-11-01, before the confirmatory reruns)
+
+- **Status of the numbers.** The post-fix runs are the confirmatory result. Pre-fix numbers are shown only for
+  comparison and support no claim.
+  - The decision rules (paired intervals, seeds, comparisons) are unchanged, and no analysis is added or dropped after
+    seeing the new numbers.
+  - If a verdict flips, report both, with the paired old-vs-new difference for the arm the leak touched.
+  - Scope is as preregistered: H1 is decided on sbm5 and ring only. Power law appears in the H1 table descriptively
+    (in parentheses) and carries no H1 verdict, before or after the fix. H2 is decided on all four families.
+
+- **What leaked.** Both synthetic samplers put node i at t_i = (i + 0.5) / n: the graphdiff splits, and
+  `confirm.py`'s `sample_graph`, which every `confirm_*.py` script on the synthetic families uses. Methods saw those
+  labels. graphdiff's `degree_rank` (`graphdiff/positions.py:14-16`) breaks degree ties by label
+  (`np.lexsort((np.arange(n), -degree))`). Degrees take few distinct values at average degree 10, so tied nodes came
+  out in true order.
+  - On one graph per family (n = 300, seed 0), degree rank's |ρ| with the truth was 0.250 / 0.230 / 0.125 / 0.802
+    (sbm5 / ring / smooth_decay / powerlaw), against 0.148 / 0.151 / 0.035 / 0.760 with the labels shuffled.
+  - `fiedler_rank` also breaks ties by label, but its eigenvector values are distinct. Its |ρ| is unchanged under
+    shuffling to three decimals. The angular rank has no tie-break.
+- **Arms affected.**
+  - The degree-rank arm everywhere: `em_positions.py`, `em_explore.py`, and `confirm.py`, where it is one of H1's
+    competitors.
+  - Every arm whose start can be the degree rank, when that start was kept:
+    - soft and hard EM in `confirm.py`. At n = 300, degree was kept on 4 / 2 / 0 / 0 of 30 graphs (soft) and
+      10 / 1 / 0 / 0 (hard) on powerlaw / sbm5 / ring / smooth_decay. At n = 1000 it was kept on 16 of 30 graphs
+      (soft, sbm5) and 13 of 30 (hard, powerlaw).
+    - the Gibbs chains (`confirm_gibbs.py`), where degree was kept on 9 to 11 of 30 graphs per family.
+    - learned-W EM (`confirm_learned.py`), which kept the degree start on every powerlaw seed at every K_TRAIN.
+    - the arms of `confirm_cutcheck.py`, `confirm_pointcut.py`, `confirm_intervalcut.py` and `confirm_nodecut.py`
+      that are warm-started from these.
+  - `em_explore.py`'s "from degree" arms, and its learned-W start pick.
+  - `em_positions.py`'s EM arms start from Fiedler and are not affected.
+  - Facebook (`confirm_facebook.py`) has no truth to leak and is not affected. Its degree ties are broken by sorted
+    SNAP ID, which is arbitrary but carries no position information that the AUC scores. A random tie-break would
+    match the synthetic families; it is left as a known limitation and the Facebook protocol is not changed.
+- **The fix, at the sampler boundary (graphdiff unchanged).**
+  - `em_positions.py`'s `relabel` renames node v to π(v), with π a random permutation. It stores the truth by new
+    label in `g.graph["t"]` and π in `g.graph["perm"]`.
+  - Every graph gets its own π. For the split graphs, one generator, `default_rng(0)`, draws a fresh π for each graph
+    in turn (train graphs, then test graphs, in split order). For `confirm.py`'s draws, each graph's π comes from a
+    fresh child of that draw's seed sequence, so the sampler's random stream, and every graph, is the same as before
+    the fix.
+  - `prepare` passes the truth as `t["tru"]`, and every score reads it from there, with P computed per graph.
+  - The hold-out mask is drawn on the draw's labels and carried through π, so it hides the same pairs as before.
+  - Old and new runs therefore see the same graphs and masks and are paired. The only differences are the node order
+    a method sees and label-dependent numerics: degree ties, eigsh's fixed start vector, and hard EM's random visiting
+    order.
+- **Checks (`test_relabel.py`, all four families).**
+  - Draws and masks equal the old ones once π is undone.
+  - The true positions score e = 0 and pair error 0.
+  - Positions read off the labels, (i + 0.5) / n, score inside the 1–99% range of random permutations. Before the fix
+    the same readout scores e = 0, so the test can fail.
+  - Rerunning the |ρ| check on the fixed sampler gives 0.152 / 0.160 / 0.032 / 0.757 with label tie-breaks against
+    0.149 / 0.152 / 0.036 / 0.761 shuffled.
+- **Consequence fixed now.**
+  - Every confirmatory run on the synthetic families above is redone under the fix, with the same protocols, seeds
+    and file names: `confirm.py` (n = 100, 300, 1000), `confirm_gibbs.py` (including the long ring chains),
+    `confirm_learned.py` (every K_TRAIN), `confirm_cutcheck.py`, `confirm_pointcut.py`, `confirm_intervalcut.py`,
+    `confirm_nodecut.py`.
+  - Also rerun: `em_explore.py`'s learned-W run on powerlaw (`LEARN=1`, 3 seeds), for its start pick. Before the
+    fix the round-0 likelihood picked degree and the final likelihood picked angular. If the round-0 pick is the
+    same after the fix, that is noted. If it changes, the round-0 rule stays as preregistered (above, "Start") for the
+    confirmatory runs and the disagreement is reported as a limitation. The other `em_explore.py` runs are
+    exploratory, stay pre-fix, and support no claim.
+  - The pre-fix results are frozen in `results/prefix_4d8069c/` (every file under `results/` at commit 4d8069c,
+    plus `e_prelim_prefix.*`), and stay in git history. The reruns write to the original file names.
+  - The results sections above are replaced by the new numbers. Old against new is reported side by side, from
+    `results/prefix_4d8069c/`, for every H1 interval and every H2 interval, on every family each is decided on.
+  - A verdict that changes is reported as changed, not re-explained.
+  - Already rerun under the fix: `em_positions.py` on all four families (`results/_em_positions_*.log`), and e for its
+    true-W arms before and after (`e_prelim.py`, `results/_e_prelim{,_prefix}.log`), which the proposal now quotes.
+    Only degree rank moves beyond seed noise (powerlaw e 0.292 → 0.320). The pair-error table below is kept as the
+    dated pre-fix record.
+
+### Old against new (amendment 2026-11-01)
+
+`compare_prefix.py` reads `results/prefix_4d8069c/` (pre-fix) and `results/` (post-fix) and writes
+`results/compare_prefix.json` and `results/_compare_prefix.log`. Same graphs, masks and seeds, so old and new are
+paired. Mean [95% interval] over 3 seeds. H1 is decided on sbm5 and ring; smooth_decay and powerlaw are descriptive
+(in parentheses). H2 is decided on all four.
+
+| Family | n | H1 old | H1 new | H2 old | H2 new |
+|---|---|---|---|---|---|
+| sbm5 | 100 | −0.174 [−0.200, −0.148] | −0.164 [−0.173, −0.154] | +0.102 [+0.047, +0.156] | +0.102 [+0.026, +0.178] |
+| sbm5 | 300 | −0.146 [−0.206, −0.086] | −0.133 [−0.171, −0.095] | +0.163 [+0.160, +0.165] | +0.159 [+0.150, +0.169] |
+| sbm5 | 1000 | −0.0026 [−0.0027, −0.0025] | −0.0031 [−0.0050, −0.0011] | +0.027 [+0.023, +0.031] | +0.027 [+0.023, +0.032] |
+| ring | 100 | −0.170 [−0.214, −0.126] | −0.167 [−0.187, −0.148] | +0.037 [+0.017, +0.057] | +0.036 [+0.019, +0.053] |
+| ring | 300 | −0.115 [−0.124, −0.106] | −0.115 [−0.122, −0.108] | +0.035 [+0.029, +0.041] | +0.035 [+0.028, +0.042] |
+| ring | 1000 | −0.085 [−0.090, −0.080] | −0.084 [−0.086, −0.081] | +0.027 [+0.021, +0.033] | +0.026 [+0.022, +0.030] |
+| smooth_decay | 100 | (−0.175 [−0.231, −0.120]) | (−0.184 [−0.256, −0.112]) | +0.031 [+0.029, +0.034] | +0.032 [+0.025, +0.039] |
+| smooth_decay | 300 | (−0.096 [−0.101, −0.092]) | (−0.096 [−0.104, −0.088]) | +0.017 [+0.013, +0.021] | +0.017 [+0.013, +0.021] |
+| smooth_decay | 1000 | (−0.033 [−0.034, −0.031]) | (−0.033 [−0.033, −0.032]) | +0.009 [+0.008, +0.010] | +0.009 [+0.009, +0.010] |
+| powerlaw | 100 | (+0.022 [+0.011, +0.034]) | (−0.048 [−0.058, −0.037]) | +0.007 [−0.004, +0.018] | +0.007 [−0.004, +0.019] |
+| powerlaw | 300 | (+0.012 [+0.006, +0.019]) | (−0.014 [−0.027, −0.002]) | +0.007 [+0.001, +0.013] | +0.007 [+0.002, +0.013] |
+| powerlaw | 1000 | (+0.005 [+0.003, +0.007]) | (−0.004 [−0.006, −0.002]) | +0.004 [+0.004, +0.004] | +0.004 [+0.004, +0.004] |
+
+H2 with learned W (`confirm_learned.py`), old → new:
+
+| Family | K = 1 | K = 5 | K = 10 | K = 20 |
+|---|---|---|---|---|
+| sbm5 | +0.119 [−0.142, +0.380] → +0.118 [−0.142, +0.377] | +0.427 [+0.339, +0.514] → +0.340 [+0.049, +0.631] | +0.415 [+0.368, +0.463] → +0.380 [+0.306, +0.454] | +0.418 [+0.401, +0.434] → +0.405 [+0.354, +0.456] |
+| ring | +0.249 [+0.178, +0.320] → +0.250 [+0.180, +0.319] | +0.197 [+0.186, +0.208] → +0.196 [+0.171, +0.222] | +0.145 [+0.127, +0.163] → +0.146 [+0.128, +0.163] | +0.097 [+0.084, +0.110] → +0.100 [+0.092, +0.109] |
+| smooth_decay | +0.166 [+0.124, +0.209] → +0.170 [+0.119, +0.220] | +0.149 [+0.132, +0.167] → +0.147 [+0.137, +0.157] | +0.114 [+0.110, +0.118] → +0.114 [+0.111, +0.118] | +0.089 [+0.080, +0.097] → +0.088 [+0.081, +0.095] |
+| powerlaw | +0.364 [+0.360, +0.368] → +0.364 [+0.355, +0.374] | +0.134 [+0.125, +0.144] → +0.135 [+0.117, +0.153] | +0.097 [+0.094, +0.100] → +0.098 [+0.095, +0.100] | +0.069 [+0.068, +0.071] → +0.068 [+0.061, +0.076] |
+
+- **Decided verdicts.** H1 holds on sbm5 and ring at every n, before and after. H2 is not refuted on any family, n
+  or K, before or after. No H1 or H2 interval changes side of zero on a family it is decided on.
+- **Descriptive powerlaw H1.** At every n it went from above zero to below zero (soft EM was behind degree rank; now it
+  is ahead). These are 6 of the 34 lines `compare_prefix.py` flags (H1 and the identical Fiedler-start comparison, at
+  n = 100, 300 and 1000).
+- **Verdicts of the cut-norm scripts.** Two changed, both in `confirm_intervalcut.py` (sbm5 interval: mixed →
+  objective fails; smooth_decay interval: ranks points correctly → mixed); see the interval results above. The
+  point-cut and node-cut verdicts are unchanged.
+- **The other 26 flags.** Sub-tests whose interval changed side of zero, none of them a decided H1/H2 verdict:
+  1 Fiedler-start comparison (sbm5, n = 1000), 1 descriptive Gibbs comparison (powerlaw, selected Gibbs − soft EM),
+  15 truth − arm cut sub-intervals (3 point cut, 7 interval cut, 5 node cut, 2 of those 5 on the descriptive node
+  check), and 9 selection tests (2 interval cut, 7 node cut). Each is reported in its section above; all 34 are
+  listed in `results/_compare_prefix.log`, with the paired new − old of every touched arm's measures.
+- **Start picks.** Learned-W EM picked the same start on every seed, family and K_TRAIN except one: smooth_decay at
+  K_TRAIN = 1, where the first seed's pick moved from angular to Fiedler (old angular, Fiedler, Fiedler; new Fiedler
+  ×3). The per-graph counts of which start was kept changed in 8 of the 12 `confirm.py` runs (ring and smooth_decay at
+  n = 300 and 1000 are unchanged) and in all five `confirm_gibbs.py` runs, by up to 7 of 30 graphs per start (hard EM
+  on sbm5 at n = 1000; Gibbs on sbm5). The counts are in the log. `em_explore.py`'s learned-W run on powerlaw picks the same starts
+  as before: degree at round 0, angular at the final likelihood.
 
 ## Results so far (2026-10-02)
 

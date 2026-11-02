@@ -1,87 +1,87 @@
 {
  "scores": {
   "degree rank, even": {
-   "pair_error": 0.2536091208784073,
-   "rank_corr": 0.8180294503272256,
-   "masked_bits": 5.856602604256744
+   "pair_error": 0.28127256507499365,
+   "rank_corr": 0.7752742808253424,
+   "masked_bits": 5.873995142588998
   },
   "Fiedler rank, even": {
-   "pair_error": 0.8559756914387574,
-   "rank_corr": 0.07889448771653018,
-   "masked_bits": 6.7457302571822
+   "pair_error": 0.8559766700379494,
+   "rank_corr": 0.07884176490849897,
+   "masked_bits": 6.745763359587779
   },
   "hard EM": {
-   "pair_error": 0.30339222917707825,
-   "rank_corr": 0.7742412336539758,
-   "masked_bits": 5.88822274687696
+   "pair_error": 0.30346402039787745,
+   "rank_corr": 0.7742015174945424,
+   "masked_bits": 5.888171312350381
   },
   "soft EM": {
-   "pair_error": 0.30953272144725286,
-   "rank_corr": 0.7742515133461766,
-   "masked_bits": 5.89064771177199
+   "pair_error": 0.309514942981504,
+   "rank_corr": 0.7742569216681661,
+   "masked_bits": 5.890656867623681
   },
   "cut-norm EM (from soft EM)": {
-   "pair_error": 0.28756546633357205,
-   "rank_corr": 0.7708081930294657,
-   "masked_bits": 5.874156485460951,
-   "cut_soft_before": 0.01317703643378532,
-   "cut_soft_after": 0.006840758276228163,
-   "cut_hard_before": 0.09853134847724061,
-   "cut_hard_after": 0.09763273679551708,
+   "pair_error": 0.2875042603520762,
+   "rank_corr": 0.7703611587944488,
+   "masked_bits": 5.874077298771985,
+   "cut_soft_before": 0.013177156435890855,
+   "cut_soft_after": 0.007020297166188449,
+   "cut_hard_before": 0.09826435745454123,
+   "cut_hard_after": 0.09771323487551699,
    "cut_truth": 0.1751886360180222
   },
   "soft EM, learned W (round 4)": {
-   "pair_error": 0.5989580538534766,
-   "rank_corr": 0.6971846385669924,
-   "masked_bits": 5.97421858769545
+   "pair_error": 0.5982676329694059,
+   "rank_corr": 0.6973192333841105,
+   "masked_bits": 5.97391840821167
   },
   "W_recovery_W": {
-   "degree_sorted": 0.21593999862670898,
-   "spectral": 0.04324338957667351,
+   "degree_sorted": 0.21563071012496948,
+   "spectral": 0.04323819279670715,
    "cut": {
     "em": {
-     "coarse_lower": 0.23018898616003378,
-     "upper": 0.5326799988208144,
-     "ascent": 0.2529216085667751,
-     "ascent_median_over_graphs": 0.2632499289900643
+     "coarse_lower": 0.23020686087952438,
+     "upper": 0.5327012999433406,
+     "ascent": 0.25296602914122257,
+     "ascent_median_over_graphs": 0.2632755758976847
     },
     "identity": {
-     "coarse_lower": 0.27205068109227454,
-     "upper": 0.33604096738643274,
-     "ascent": 0.27365197497547744
+     "coarse_lower": 0.2720709072720511,
+     "upper": 0.3359710852296225,
+     "ascent": 0.2736822197159943
     },
     "degree": {
-     "coarse_lower": 0.2251524678926828,
-     "upper": 0.3539030792995815,
-     "ascent": 0.22593110536547728
+     "coarse_lower": 0.2251405757160468,
+     "upper": 0.3536261157233514,
+     "ascent": 0.22589887125966468
     }
    },
    "constant_cut": 0.3194759099103822
   },
   "soft EM, learned W and pi (round 4)": {
-   "pair_error": 0.8507784799844578,
-   "rank_corr": 0.7591494818456899,
-   "masked_bits": 5.915900196165362
+   "pair_error": 0.8500941396491035,
+   "rank_corr": 0.7598397712615249,
+   "masked_bits": 5.915513408706491
   },
   "W_recovery_W_pi": {
-   "degree_sorted": 0.22575920820236206,
-   "spectral": 0.04699748754501343,
+   "degree_sorted": 0.22541102766990662,
+   "spectral": 0.046994686126708984,
    "cut": {
     "em": {
-     "coarse_lower": 0.27119760618663197,
-     "upper": 0.5884606119611684,
-     "ascent": 0.2993673819057567,
-     "ascent_median_over_graphs": 0.31043075347753724
+     "coarse_lower": 0.2712151163937039,
+     "upper": 0.5884766479079432,
+     "ascent": 0.29939977383502275,
+     "ascent_median_over_graphs": 0.3101487930864701
     },
     "identity": {
-     "coarse_lower": 0.33120506281535783,
-     "upper": 0.41179846733226066,
-     "ascent": 0.333157021619763
+     "coarse_lower": 0.3312458338820233,
+     "upper": 0.4117314249343327,
+     "ascent": 0.3332059071697189
     },
     "degree": {
-     "coarse_lower": 0.2705279743490882,
-     "upper": 0.4091840132187117,
-     "ascent": 0.27054588792640866
+     "coarse_lower": 0.270553814787449,
+     "upper": 0.40902424252333075,
+     "ascent": 0.27056975610703665
     }
    },
    "constant_cut": 0.3194759099103822

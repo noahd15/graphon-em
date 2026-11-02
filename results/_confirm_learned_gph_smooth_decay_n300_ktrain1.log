@@ -1,17 +1,17 @@
 gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
-  cut distance to truth, seed 0, likelihood arm: em 0.130 [0.128, 0.382]  identity 0.161 [0.161, 0.271]  degree 0.170 [0.100, 0.815]   (constant graphon 0.171)
-seed 0 (start angular) likelihood arm: e 0.518   cut distance of W to truth: em alignment 0.130, identity 0.161   [1 s]
-  cut distance to truth, seed 0, cut-norm arm: em 0.157 [0.157, 0.345]  identity 0.151 [0.151, 0.258]  degree 0.162 [0.131, 0.783]   (constant graphon 0.171)
-seed 0 (start angular) cut-norm   arm: e 0.689   cut distance of W to truth: em alignment 0.157, identity 0.151   [19 s]
+  cut distance to truth, seed 0, likelihood arm: em 0.133 [0.131, 0.390]  identity 0.107 [0.106, 0.207]  degree 0.171 [0.111, 0.783]   (constant graphon 0.171)
+seed 0 (start fiedler) likelihood arm: e 0.508   cut distance of W to truth: em alignment 0.133, identity 0.107   [2 s]
+  cut distance to truth, seed 0, cut-norm arm: em 0.165 [0.164, 0.365]  identity 0.148 [0.147, 0.257]  degree 0.165 [0.157, 0.819]   (constant graphon 0.171)
+seed 0 (start fiedler) cut-norm   arm: e 0.690   cut distance of W to truth: em alignment 0.165, identity 0.148   [19 s]
   cut distance to truth, seed 1, likelihood arm: em 0.152 [0.151, 0.381]  identity 0.141 [0.141, 0.241]  degree 0.170 [0.141, 0.839]   (constant graphon 0.171)
-seed 1 (start fiedler) likelihood arm: e 0.510   cut distance of W to truth: em alignment 0.152, identity 0.141   [20 s]
-  cut distance to truth, seed 1, cut-norm arm: em 0.168 [0.166, 0.348]  identity 0.159 [0.158, 0.268]  degree 0.169 [0.160, 0.828]   (constant graphon 0.171)
-seed 1 (start fiedler) cut-norm   arm: e 0.690   cut distance of W to truth: em alignment 0.168, identity 0.159   [36 s]
+seed 1 (start fiedler) likelihood arm: e 0.510   cut distance of W to truth: em alignment 0.152, identity 0.141   [21 s]
+  cut distance to truth, seed 1, cut-norm arm: em 0.168 [0.166, 0.347]  identity 0.159 [0.158, 0.268]  degree 0.169 [0.160, 0.827]   (constant graphon 0.171)
+seed 1 (start fiedler) cut-norm   arm: e 0.690   cut distance of W to truth: em alignment 0.168, identity 0.159   [37 s]
   cut distance to truth, seed 2, likelihood arm: em 0.190 [0.189, 0.399]  identity 0.187 [0.186, 0.290]  degree 0.190 [0.167, 0.903]   (constant graphon 0.171)
-seed 2 (start fiedler) likelihood arm: e 0.544   cut distance of W to truth: em alignment 0.190, identity 0.187   [38 s]
-  cut distance to truth, seed 2, cut-norm arm: em 0.175 [0.175, 0.356]  identity 0.163 [0.163, 0.273]  degree 0.174 [0.164, 0.823]   (constant graphon 0.171)
-seed 2 (start fiedler) cut-norm   arm: e 0.691   cut distance of W to truth: em alignment 0.175, identity 0.163   [53 s]
+seed 2 (start fiedler) likelihood arm: e 0.545   cut distance of W to truth: em alignment 0.190, identity 0.187   [38 s]
+  cut distance to truth, seed 2, cut-norm arm: em 0.176 [0.175, 0.345]  identity 0.163 [0.163, 0.274]  degree 0.174 [0.164, 0.823]   (constant graphon 0.171)
+seed 2 (start fiedler) cut-norm   arm: e 0.691   cut distance of W to truth: em alignment 0.176, identity 0.163   [56 s]
 gph_smooth_decay_n300: learned W, 3 seeds x 1 train + 10 test graphs, 8 rounds
-  likelihood arm  e 0.524   cut distance (em alignment) 0.157
-  cut-norm   arm  e 0.690   cut distance (em alignment) 0.167
-  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1662  95% [+0.1237, +0.2087]  refuted False
+  likelihood arm  e 0.521   cut distance (em alignment) 0.158
+  cut-norm   arm  e 0.691   cut distance (em alignment) 0.170
+  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1695  95% [+0.1193, +0.2198]  refuted False

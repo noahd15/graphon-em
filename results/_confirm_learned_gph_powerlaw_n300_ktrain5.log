@@ -1,17 +1,17 @@
 gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
-  cut distance to truth, seed 0, likelihood arm: em 0.129 [0.061, 0.315]  identity 0.055 [0.041, 0.097]  degree 0.041 [0.041, 0.061]   (constant graphon 0.319)
-seed 0 (start degree) likelihood arm: e 0.323   cut distance of W to truth: em alignment 0.129, identity 0.055   [3 s]
-  cut distance to truth, seed 0, cut-norm arm: em 0.202 [0.168, 0.462]  identity 0.128 [0.128, 0.201]  degree 0.128 [0.128, 0.197]   (constant graphon 0.319)
-seed 0 (start degree) cut-norm   arm: e 0.460   cut distance of W to truth: em alignment 0.202, identity 0.128   [41 s]
-  cut distance to truth, seed 1, likelihood arm: em 0.132 [0.068, 0.332]  identity 0.057 [0.041, 0.098]  degree 0.044 [0.041, 0.069]   (constant graphon 0.319)
-seed 1 (start degree) likelihood arm: e 0.309   cut distance of W to truth: em alignment 0.132, identity 0.057   [43 s]
-  cut distance to truth, seed 1, cut-norm arm: em 0.196 [0.163, 0.431]  identity 0.125 [0.125, 0.197]  degree 0.125 [0.125, 0.195]   (constant graphon 0.319)
-seed 1 (start degree) cut-norm   arm: e 0.444   cut distance of W to truth: em alignment 0.196, identity 0.125   [78 s]
-  cut distance to truth, seed 2, likelihood arm: em 0.121 [0.066, 0.309]  identity 0.046 [0.037, 0.089]  degree 0.037 [0.037, 0.058]   (constant graphon 0.319)
-seed 2 (start degree) likelihood arm: e 0.319   cut distance of W to truth: em alignment 0.121, identity 0.046   [81 s]
-  cut distance to truth, seed 2, cut-norm arm: em 0.205 [0.175, 0.464]  identity 0.128 [0.128, 0.202]  degree 0.128 [0.128, 0.199]   (constant graphon 0.319)
-seed 2 (start degree) cut-norm   arm: e 0.449   cut distance of W to truth: em alignment 0.205, identity 0.128   [116 s]
+  cut distance to truth, seed 0, likelihood arm: em 0.130 [0.061, 0.315]  identity 0.055 [0.041, 0.097]  degree 0.041 [0.041, 0.061]   (constant graphon 0.319)
+seed 0 (start degree) likelihood arm: e 0.323   cut distance of W to truth: em alignment 0.130, identity 0.055   [3 s]
+  cut distance to truth, seed 0, cut-norm arm: em 0.200 [0.161, 0.454]  identity 0.124 [0.124, 0.199]  degree 0.124 [0.124, 0.195]   (constant graphon 0.319)
+seed 0 (start degree) cut-norm   arm: e 0.465   cut distance of W to truth: em alignment 0.200, identity 0.124   [45 s]
+  cut distance to truth, seed 1, likelihood arm: em 0.133 [0.068, 0.333]  identity 0.057 [0.041, 0.098]  degree 0.044 [0.041, 0.069]   (constant graphon 0.319)
+seed 1 (start degree) likelihood arm: e 0.309   cut distance of W to truth: em alignment 0.133, identity 0.057   [48 s]
+  cut distance to truth, seed 1, cut-norm arm: em 0.209 [0.169, 0.470]  identity 0.129 [0.128, 0.200]  degree 0.129 [0.128, 0.198]   (constant graphon 0.319)
+seed 1 (start degree) cut-norm   arm: e 0.446   cut distance of W to truth: em alignment 0.209, identity 0.129   [88 s]
+  cut distance to truth, seed 2, likelihood arm: em 0.121 [0.065, 0.306]  identity 0.046 [0.037, 0.088]  degree 0.037 [0.037, 0.058]   (constant graphon 0.319)
+seed 2 (start degree) likelihood arm: e 0.319   cut distance of W to truth: em alignment 0.121, identity 0.046   [90 s]
+  cut distance to truth, seed 2, cut-norm arm: em 0.213 [0.177, 0.479]  identity 0.131 [0.130, 0.204]  degree 0.131 [0.130, 0.200]   (constant graphon 0.319)
+seed 2 (start degree) cut-norm   arm: e 0.446   cut distance of W to truth: em alignment 0.213, identity 0.131   [126 s]
 gph_powerlaw_n300: learned W, 3 seeds x 5 train + 10 test graphs, 8 rounds
   likelihood arm  e 0.317   cut distance (em alignment) 0.128
-  cut-norm   arm  e 0.451   cut distance (em alignment) 0.201
-  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1341  95% [+0.1247, +0.1436]  refuted False
+  cut-norm   arm  e 0.452   cut distance (em alignment) 0.207
+  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1352  95% [+0.1175, +0.1530]  refuted False

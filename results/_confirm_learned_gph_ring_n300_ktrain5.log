@@ -1,17 +1,17 @@
 gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
-  cut distance to truth, seed 0, likelihood arm: em 0.052 [0.036, 0.394]  identity 0.041 [0.036, 0.229]  degree 0.161 [0.143, 1.274]   (constant graphon 0.152)
-seed 0 (start angular) likelihood arm: e 0.455   cut distance of W to truth: em alignment 0.052, identity 0.041   [3 s]
-  cut distance to truth, seed 0, cut-norm arm: em 0.118 [0.111, 0.579]  identity 0.079 [0.079, 0.280]  degree 0.157 [0.154, 0.856]   (constant graphon 0.152)
-seed 0 (start angular) cut-norm   arm: e 0.646   cut distance of W to truth: em alignment 0.118, identity 0.079   [58 s]
-  cut distance to truth, seed 1, likelihood arm: em 0.046 [0.032, 0.380]  identity 0.040 [0.036, 0.221]  degree 0.152 [0.132, 1.212]   (constant graphon 0.152)
-seed 1 (start angular) likelihood arm: e 0.452   cut distance of W to truth: em alignment 0.046, identity 0.040   [61 s]
-  cut distance to truth, seed 1, cut-norm arm: em 0.119 [0.115, 0.596]  identity 0.082 [0.080, 0.284]  degree 0.153 [0.133, 0.815]   (constant graphon 0.152)
-seed 1 (start angular) cut-norm   arm: e 0.650   cut distance of W to truth: em alignment 0.119, identity 0.082   [117 s]
-  cut distance to truth, seed 2, likelihood arm: em 0.052 [0.037, 0.403]  identity 0.045 [0.040, 0.229]  degree 0.165 [0.137, 1.317]   (constant graphon 0.152)
-seed 2 (start angular) likelihood arm: e 0.455   cut distance of W to truth: em alignment 0.052, identity 0.045   [120 s]
-  cut distance to truth, seed 2, cut-norm arm: em 0.113 [0.107, 0.582]  identity 0.081 [0.080, 0.286]  degree 0.153 [0.148, 0.852]   (constant graphon 0.152)
-seed 2 (start angular) cut-norm   arm: e 0.655   cut distance of W to truth: em alignment 0.113, identity 0.081   [172 s]
+  cut distance to truth, seed 0, likelihood arm: em 0.047 [0.035, 0.391]  identity 0.041 [0.037, 0.229]  degree 0.155 [0.135, 1.247]   (constant graphon 0.152)
+seed 0 (start angular) likelihood arm: e 0.452   cut distance of W to truth: em alignment 0.047, identity 0.041   [3 s]
+  cut distance to truth, seed 0, cut-norm arm: em 0.118 [0.113, 0.586]  identity 0.088 [0.086, 0.290]  degree 0.159 [0.155, 0.860]   (constant graphon 0.152)
+seed 0 (start angular) cut-norm   arm: e 0.637   cut distance of W to truth: em alignment 0.118, identity 0.088   [57 s]
+  cut distance to truth, seed 1, likelihood arm: em 0.041 [0.034, 0.393]  identity 0.039 [0.031, 0.217]  degree 0.154 [0.129, 1.242]   (constant graphon 0.152)
+seed 1 (start angular) likelihood arm: e 0.449   cut distance of W to truth: em alignment 0.041, identity 0.039   [60 s]
+  cut distance to truth, seed 1, cut-norm arm: em 0.114 [0.105, 0.566]  identity 0.083 [0.082, 0.288]  degree 0.156 [0.144, 0.856]   (constant graphon 0.152)
+seed 1 (start angular) cut-norm   arm: e 0.654   cut distance of W to truth: em alignment 0.114, identity 0.083   [116 s]
+  cut distance to truth, seed 2, likelihood arm: em 0.051 [0.036, 0.393]  identity 0.043 [0.039, 0.228]  degree 0.148 [0.120, 1.165]   (constant graphon 0.152)
+seed 2 (start angular) likelihood arm: e 0.454   cut distance of W to truth: em alignment 0.051, identity 0.043   [119 s]
+  cut distance to truth, seed 2, cut-norm arm: em 0.114 [0.107, 0.586]  identity 0.084 [0.082, 0.288]  degree 0.153 [0.148, 0.848]   (constant graphon 0.152)
+seed 2 (start angular) cut-norm   arm: e 0.653   cut distance of W to truth: em alignment 0.114, identity 0.084   [176 s]
 gph_ring_n300: learned W, 3 seeds x 5 train + 10 test graphs, 8 rounds
-  likelihood arm  e 0.454   cut distance (em alignment) 0.050
-  cut-norm   arm  e 0.651   cut distance (em alignment) 0.117
-  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1968  95% [+0.1856, +0.2079]  refuted False
+  likelihood arm  e 0.452   cut distance (em alignment) 0.046
+  cut-norm   arm  e 0.648   cut distance (em alignment) 0.115
+  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1964  95% [+0.1712, +0.2217]  refuted False

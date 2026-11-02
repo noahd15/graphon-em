@@ -1,51 +1,51 @@
 gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
-seed 0: 10 graphs  [56 s]
-seed 1: 10 graphs  [112 s]
-seed 2: 10 graphs  [168 s]
+seed 0: 10 graphs  [55 s]
+seed 1: 10 graphs  [110 s]
+seed 2: 10 graphs  [165 s]
 gph_powerlaw_n300: true W powerlaw, 3 seeds x 10 graphs (confirm.py's); node-set worst cut / (pairs x density)
-  true positions           e 0.000   node 0.1930   node held-out 0.5576   node check 0.1920
-  hard EM                  e 0.349   node 0.1228   node held-out 0.5717   node check 0.1196
-  soft EM, argmax          e 0.357   node 0.1291   node held-out 0.5739   node check 0.1257
-  cut-norm E step, argmax  e 0.337   node 0.1284   node held-out 0.5799   node check 0.1254
-  degree rank              e 0.300   node 0.1294   node held-out 0.5710   node check 0.1267
-  fiedler rank             e 1.004   node 0.4458   node held-out 0.6900   node check 0.4457
-  angular rank             e 1.046   node 0.4612   node held-out 0.7033   node check 0.4611
-  soft EM                  e 0.312   node 0.1365   node held-out 0.5780   node check 0.1337
-  cut-norm E step          e 0.319   node 0.1335   node held-out 0.5775   node check 0.1307
-  soft EM from fiedler     e 0.312   node 0.1365   node held-out 0.5780   node check 0.1337
-  soft EM from degree      e 0.312   node 0.1365   node held-out 0.5780   node check 0.1337
-  soft EM from angular     e 0.312   node 0.1365   node held-out 0.5780   node check 0.1337
-  hard EM from fiedler     e 0.349   node 0.1229   node held-out 0.5718   node check 0.1198
-  hard EM from degree      e 0.348   node 0.1229   node held-out 0.5718   node check 0.1198
-  hard EM from angular     e 0.349   node 0.1228   node held-out 0.5716   node check 0.1199
-  Spearman(node cut, e) over all arms, per seed: +0.30 +0.17 +0.13
-  Spearman(node held-out cut, e) over all arms, per seed: +0.53 +0.87 +0.73
-  truth_vs_hard EM_node                        [true positions] - [hard EM] = +0.0702  95% [+0.0615, +0.0789]  
-  truth_vs_soft EM, argmax_node                [true positions] - [soft EM, argmax] = +0.0639  95% [+0.0557, +0.0721]  
-  truth_vs_cut-norm E step, argmax_node        [true positions] - [cut-norm E step, argmax] = +0.0646  95% [+0.0599, +0.0692]  
-  truth_vs_degree rank_node                    [true positions] - [degree rank] = +0.0636  95% [+0.0616, +0.0656]  
-  truth_vs_fiedler rank_node                   [true positions] - [fiedler rank] = -0.2528  95% [-0.2722, -0.2335]  
-  truth_vs_angular rank_node                   [true positions] - [angular rank] = -0.2683  95% [-0.2807, -0.2559]  
-  truth_vs_soft EM_node                        [true positions] - [soft EM] = +0.0565  95% [+0.0504, +0.0626]  
-  truth_vs_cut-norm E step_node                [true positions] - [cut-norm E step] = +0.0594  95% [+0.0529, +0.0660]  
-  truth_vs_hard EM_node held-out               [true positions] - [hard EM] = -0.0141  95% [-0.0278, -0.0003]  
-  truth_vs_soft EM, argmax_node held-out       [true positions] - [soft EM, argmax] = -0.0162  95% [-0.0338, +0.0013]  
-  truth_vs_cut-norm E step, argmax_node held-out [true positions] - [cut-norm E step, argmax] = -0.0223  95% [-0.0387, -0.0059]  
-  truth_vs_degree rank_node held-out           [true positions] - [degree rank] = -0.0134  95% [-0.0208, -0.0060]  
-  truth_vs_fiedler rank_node held-out          [true positions] - [fiedler rank] = -0.1324  95% [-0.1529, -0.1119]  
-  truth_vs_angular rank_node held-out          [true positions] - [angular rank] = -0.1457  95% [-0.1599, -0.1314]  
-  truth_vs_soft EM_node held-out               [true positions] - [soft EM] = -0.0204  95% [-0.0238, -0.0169]  
-  truth_vs_cut-norm E step_node held-out       [true positions] - [cut-norm E step] = -0.0198  95% [-0.0248, -0.0148]  
-  truth_vs_hard EM_node check                  [true positions] - [hard EM] = +0.0724  95% [+0.0646, +0.0803]  
-  truth_vs_soft EM, argmax_node check          [true positions] - [soft EM, argmax] = +0.0663  95% [+0.0580, +0.0747]  
-  truth_vs_cut-norm E step, argmax_node check  [true positions] - [cut-norm E step, argmax] = +0.0666  95% [+0.0626, +0.0707]  
-  truth_vs_degree rank_node check              [true positions] - [degree rank] = +0.0653  95% [+0.0620, +0.0687]  
-  truth_vs_fiedler rank_node check             [true positions] - [fiedler rank] = -0.2537  95% [-0.2729, -0.2345]  
-  truth_vs_angular rank_node check             [true positions] - [angular rank] = -0.2691  95% [-0.2815, -0.2567]  
-  truth_vs_soft EM_node check                  [true positions] - [soft EM] = +0.0584  95% [+0.0529, +0.0638]  
-  truth_vs_cut-norm E step_node check          [true positions] - [cut-norm E step] = +0.0613  95% [+0.0546, +0.0680]  
-  select_soft_node                             [soft EM, node pick] - [soft EM, likelihood pick] = +0.0000  95% [-0.0000, +0.0000]  {'verdict': 'tie', 'agree': '7 of 30 graphs'}
-  select_hard_node                             [hard EM, node pick] - [hard EM, likelihood pick] = -0.0001  95% [-0.0009, +0.0008]  {'verdict': 'tie', 'agree': '15 of 30 graphs'}
-  select_soft_node held-out                    [soft EM, node held-out pick] - [soft EM, likelihood pick] = +0.0000  95% [-0.0000, +0.0000]  {'verdict': 'tie', 'agree': '7 of 30 graphs'}
-  select_hard_node held-out                    [hard EM, node held-out pick] - [hard EM, likelihood pick] = -0.0001  95% [-0.0008, +0.0006]  {'verdict': 'tie', 'agree': '10 of 30 graphs'}
+  true positions           e 0.000   node 0.1930   node held-out 0.5579   node check 0.1921
+  hard EM                  e 0.349   node 0.1229   node held-out 0.5724   node check 0.1203
+  soft EM, argmax          e 0.357   node 0.1290   node held-out 0.5738   node check 0.1261
+  cut-norm E step, argmax  e 0.337   node 0.1281   node held-out 0.5809   node check 0.1254
+  degree rank              e 0.326   node 0.1294   node held-out 0.5749   node check 0.1264
+  fiedler rank             e 1.004   node 0.4458   node held-out 0.6903   node check 0.4457
+  angular rank             e 1.038   node 0.4604   node held-out 0.6957   node check 0.4602
+  soft EM                  e 0.312   node 0.1363   node held-out 0.5789   node check 0.1336
+  cut-norm E step          e 0.319   node 0.1338   node held-out 0.5783   node check 0.1308
+  soft EM from fiedler     e 0.312   node 0.1363   node held-out 0.5789   node check 0.1336
+  soft EM from degree      e 0.312   node 0.1363   node held-out 0.5789   node check 0.1336
+  soft EM from angular     e 0.312   node 0.1363   node held-out 0.5789   node check 0.1336
+  hard EM from fiedler     e 0.349   node 0.1231   node held-out 0.5721   node check 0.1202
+  hard EM from degree      e 0.349   node 0.1229   node held-out 0.5724   node check 0.1202
+  hard EM from angular     e 0.349   node 0.1229   node held-out 0.5724   node check 0.1204
+  Spearman(node cut, e) over all arms, per seed: +0.17 +0.12 +0.08
+  Spearman(node held-out cut, e) over all arms, per seed: +0.42 +0.77 +0.58
+  truth_vs_hard EM_node                        [true positions] - [hard EM] = +0.0701  95% [+0.0615, +0.0786]  
+  truth_vs_soft EM, argmax_node                [true positions] - [soft EM, argmax] = +0.0640  95% [+0.0550, +0.0729]  
+  truth_vs_cut-norm E step, argmax_node        [true positions] - [cut-norm E step, argmax] = +0.0649  95% [+0.0604, +0.0694]  
+  truth_vs_degree rank_node                    [true positions] - [degree rank] = +0.0636  95% [+0.0625, +0.0647]  
+  truth_vs_fiedler rank_node                   [true positions] - [fiedler rank] = -0.2528  95% [-0.2721, -0.2335]  
+  truth_vs_angular rank_node                   [true positions] - [angular rank] = -0.2674  95% [-0.2828, -0.2519]  
+  truth_vs_soft EM_node                        [true positions] - [soft EM] = +0.0567  95% [+0.0503, +0.0630]  
+  truth_vs_cut-norm E step_node                [true positions] - [cut-norm E step] = +0.0592  95% [+0.0533, +0.0652]  
+  truth_vs_hard EM_node held-out               [true positions] - [hard EM] = -0.0144  95% [-0.0288, -0.0000]  
+  truth_vs_soft EM, argmax_node held-out       [true positions] - [soft EM, argmax] = -0.0158  95% [-0.0334, +0.0018]  
+  truth_vs_cut-norm E step, argmax_node held-out [true positions] - [cut-norm E step, argmax] = -0.0229  95% [-0.0366, -0.0093]  
+  truth_vs_degree rank_node held-out           [true positions] - [degree rank] = -0.0170  95% [-0.0269, -0.0071]  
+  truth_vs_fiedler rank_node held-out          [true positions] - [fiedler rank] = -0.1323  95% [-0.1549, -0.1098]  
+  truth_vs_angular rank_node held-out          [true positions] - [angular rank] = -0.1378  95% [-0.1654, -0.1102]  
+  truth_vs_soft EM_node held-out               [true positions] - [soft EM] = -0.0209  95% [-0.0248, -0.0171]  
+  truth_vs_cut-norm E step_node held-out       [true positions] - [cut-norm E step] = -0.0204  95% [-0.0259, -0.0148]  
+  truth_vs_hard EM_node check                  [true positions] - [hard EM] = +0.0718  95% [+0.0620, +0.0816]  
+  truth_vs_soft EM, argmax_node check          [true positions] - [soft EM, argmax] = +0.0660  95% [+0.0550, +0.0770]  
+  truth_vs_cut-norm E step, argmax_node check  [true positions] - [cut-norm E step, argmax] = +0.0667  95% [+0.0636, +0.0698]  
+  truth_vs_degree rank_node check              [true positions] - [degree rank] = +0.0657  95% [+0.0627, +0.0687]  
+  truth_vs_fiedler rank_node check             [true positions] - [fiedler rank] = -0.2536  95% [-0.2731, -0.2342]  
+  truth_vs_angular rank_node check             [true positions] - [angular rank] = -0.2682  95% [-0.2839, -0.2524]  
+  truth_vs_soft EM_node check                  [true positions] - [soft EM] = +0.0585  95% [+0.0525, +0.0644]  
+  truth_vs_cut-norm E step_node check          [true positions] - [cut-norm E step] = +0.0613  95% [+0.0572, +0.0653]  
+  select_soft_node                             [soft EM, node pick] - [soft EM, likelihood pick] = -0.0000  95% [-0.0000, -0.0000]  {'verdict': 'better', 'agree': '9 of 30 graphs'}
+  select_hard_node                             [hard EM, node pick] - [hard EM, likelihood pick] = +0.0000  95% [-0.0004, +0.0004]  {'verdict': 'tie', 'agree': '10 of 30 graphs'}
+  select_soft_node held-out                    [soft EM, node held-out pick] - [soft EM, likelihood pick] = -0.0000  95% [-0.0000, +0.0000]  {'verdict': 'tie', 'agree': '11 of 30 graphs'}
+  select_hard_node held-out                    [hard EM, node held-out pick] - [hard EM, likelihood pick] = -0.0001  95% [-0.0004, +0.0002]  {'verdict': 'tie', 'agree': '7 of 30 graphs'}
   ranking: {'node': 'objective fails', 'node held-out': 'mixed'}

@@ -1,25 +1,25 @@
 gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
-seed 0: 10 graphs  [15 s]
-seed 1: 10 graphs  [27 s]
-seed 2: 10 graphs  [39 s]
+seed 0: 10 graphs  [11 s]
+seed 1: 10 graphs  [21 s]
+seed 2: 10 graphs  [30 s]
 gph_smooth_decay_n300: true W smooth_decay, 3 seeds x 10 fresh graphs of n 100; e = ||P_hat - P||_F / ||P||_F, pair error alongside
-  fiedler rank                 e 0.856  (seeds 0.836 0.866 0.865)   pair error 0.849
+  fiedler rank                 e 0.856  (seeds 0.837 0.866 0.865)   pair error 0.848
   soft EM from fiedler         e 0.679  (seeds 0.673 0.687 0.676)   pair error 0.819
-  hard EM from fiedler         e 0.855  (seeds 0.845 0.861 0.858)   pair error 0.837
-  degree rank                  e 0.949  (seeds 0.947 0.944 0.955)   pair error 1.001
-  soft EM from degree          e 0.724  (seeds 0.722 0.721 0.729)   pair error 0.882
-  hard EM from degree          e 0.938  (seeds 0.930 0.935 0.948)   pair error 0.971
-  angular rank                 e 0.875  (seeds 0.866 0.889 0.870)   pair error 0.886
-  soft EM from angular         e 0.718  (seeds 0.734 0.719 0.700)   pair error 0.870
-  hard EM from angular         e 0.874  (seeds 0.874 0.876 0.873)   pair error 0.875
-  soft EM                      e 0.676  (seeds 0.673 0.696 0.659)   pair error 0.814
-  hard EM                      e 0.851  (seeds 0.845 0.851 0.858)   pair error 0.832
-  cut-norm E step              e 0.707  (seeds 0.705 0.726 0.691)   pair error 0.872
-  cut-norm E step, argmax      e 0.901  (seeds 0.905 0.905 0.893)   pair error 0.872
+  hard EM from fiedler         e 0.859  (seeds 0.843 0.876 0.859)   pair error 0.843
+  degree rank                  e 0.977  (seeds 0.975 0.974 0.981)   pair error 1.018
+  soft EM from degree          e 0.734  (seeds 0.727 0.747 0.727)   pair error 0.907
+  hard EM from degree          e 0.947  (seeds 0.948 0.951 0.942)   pair error 0.984
+  angular rank                 e 0.874  (seeds 0.862 0.885 0.876)   pair error 0.884
+  soft EM from angular         e 0.719  (seeds 0.736 0.720 0.702)   pair error 0.871
+  hard EM from angular         e 0.878  (seeds 0.867 0.887 0.878)   pair error 0.880
+  soft EM                      e 0.672  (seeds 0.680 0.685 0.650)   pair error 0.810
+  hard EM                      e 0.859  (seeds 0.843 0.874 0.859)   pair error 0.843
+  cut-norm E step              e 0.703  (seeds 0.713 0.713 0.683)   pair error 0.865
+  cut-norm E step, argmax      e 0.896  (seeds 0.899 0.900 0.888)   pair error 0.865
   true positions (floor)       e 0.000  (seeds 0.000 0.000 0.000)   pair error 0.000
-  start kept by objective (1), graphs: soft EM {'fiedler': 24, 'angular': 5, 'degree': 1}; hard EM {'fiedler': 28, 'angular': 2}
-  worst cut (relative): soft EM 0.079 -> cut-norm E step 0.014;  true positions 0.348
-  H1                e[soft EM] - e[hard EM] = -0.1754  95% [-0.2312, -0.1196]  {'holds': None}
-  H1_fiedler_start  e[soft EM from fiedler] - e[hard EM from fiedler] = -0.1762  95% [-0.1895, -0.1629]  
-  H2                e[cut-norm E step] - e[soft EM] = +0.0314  95% [+0.0291, +0.0338]  {'refuted': False}
-  H2_argmax         e[cut-norm E step, argmax] - e[soft EM] = +0.2252  95% [+0.1916, +0.2588]  
+  start kept by objective (1), graphs: soft EM {'angular': 6, 'fiedler': 23, 'degree': 1}; hard EM {'angular': 4, 'fiedler': 26}
+  worst cut (relative): soft EM 0.078 -> cut-norm E step 0.013;  true positions 0.348
+  H1                e[soft EM] - e[fiedler rank] = -0.1840  95% [-0.2563, -0.1116]  {'holds': None}
+  H1_fiedler_start  e[soft EM from fiedler] - e[fiedler rank] = -0.1771  95% [-0.2089, -0.1452]  
+  H2                e[cut-norm E step] - e[soft EM] = +0.0316  95% [+0.0247, +0.0385]  {'refuted': False}
+  H2_argmax         e[cut-norm E step, argmax] - e[soft EM] = +0.2239  95% [+0.1944, +0.2534]  
