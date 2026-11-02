@@ -1,0 +1,17 @@
+gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
+  cut distance to truth, seed 0, likelihood arm: em 0.223 [0.189, 0.465]  identity 0.172 [0.163, 0.268]  degree 0.164 [0.163, 0.201]   (constant graphon 0.319)
+seed 0 (start degree) likelihood arm: e 0.331   cut distance of W to truth: em alignment 0.223, identity 0.172   [2 s]
+  cut distance to truth, seed 0, cut-norm arm: em 0.300 [0.297, 0.479]  identity 0.243 [0.243, 0.326]  degree 0.243 [0.243, 0.320]   (constant graphon 0.319)
+seed 0 (start degree) cut-norm   arm: e 0.694   cut distance of W to truth: em alignment 0.300, identity 0.243   [17 s]
+  cut distance to truth, seed 1, likelihood arm: em 0.217 [0.191, 0.463]  identity 0.174 [0.164, 0.287]  degree 0.164 [0.164, 0.198]   (constant graphon 0.319)
+seed 1 (start degree) likelihood arm: e 0.327   cut distance of W to truth: em alignment 0.217, identity 0.174   [18 s]
+  cut distance to truth, seed 1, cut-norm arm: em 0.300 [0.298, 0.485]  identity 0.243 [0.242, 0.329]  degree 0.242 [0.242, 0.320]   (constant graphon 0.319)
+seed 1 (start degree) cut-norm   arm: e 0.692   cut distance of W to truth: em alignment 0.300, identity 0.243   [33 s]
+  cut distance to truth, seed 2, likelihood arm: em 0.215 [0.188, 0.446]  identity 0.167 [0.166, 0.278]  degree 0.166 [0.166, 0.196]   (constant graphon 0.319)
+seed 2 (start degree) likelihood arm: e 0.336   cut distance of W to truth: em alignment 0.215, identity 0.167   [35 s]
+  cut distance to truth, seed 2, cut-norm arm: em 0.297 [0.292, 0.476]  identity 0.248 [0.248, 0.334]  degree 0.248 [0.248, 0.329]   (constant graphon 0.319)
+seed 2 (start degree) cut-norm   arm: e 0.699   cut distance of W to truth: em alignment 0.297, identity 0.248   [49 s]
+gph_powerlaw_n300: learned W, 3 seeds x 1 train + 10 test graphs, 8 rounds
+  likelihood arm  e 0.331   cut distance (em alignment) 0.218
+  cut-norm   arm  e 0.695   cut distance (em alignment) 0.299
+  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.3638  95% [+0.3602, +0.3675]  refuted False

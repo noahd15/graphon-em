@@ -1,0 +1,14 @@
+gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
+seed 0: 10 graphs  [17 s]
+seed 1: 10 graphs  [34 s]
+seed 2: 10 graphs  [50 s]
+gph_powerlaw_n300: true W powerlaw, 3 seeds x 10 graphs (confirm.py's); worst cut / (observed pairs x density)
+  soft EM          e 0.312   optimizer 0.0157   fresh 0.0158   coarse 0.0144
+  cut-norm E step  e 0.319   optimizer 0.0070   fresh 0.0070   coarse 0.0043
+  true positions   e 0.000   optimizer 0.1438   fresh 0.1441   coarse 0.0525
+  cut_step_optimizer     optimizer [cut-norm E step] - [soft EM] = -0.0088  95% [-0.0114, -0.0062]  real True
+  cut_step_fresh         fresh     [cut-norm E step] - [soft EM] = -0.0089  95% [-0.0113, -0.0064]  real True
+  cut_step_coarse        coarse    [cut-norm E step] - [soft EM] = -0.0101  95% [-0.0121, -0.0082]  real True
+  truth_vs_soft_optimizer optimizer [true positions] - [soft EM] = +0.1281  95% [+0.1137, +0.1424]
+  truth_vs_soft_fresh    fresh     [true positions] - [soft EM] = +0.1282  95% [+0.1142, +0.1423]
+  truth_vs_soft_coarse   coarse    [true positions] - [soft EM] = +0.0381  95% [+0.0295, +0.0467]

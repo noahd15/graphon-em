@@ -1,0 +1,892 @@
+{
+ "per_seed": [
+  {
+   "true positions": {
+    "optimizer": 0.13895184456412116,
+    "fresh": 0.13922404887424783,
+    "coarse": 0.050635726105295265,
+    "e": 5.535860423304212e-08
+   },
+   "hard EM": {
+    "optimizer": 0.0919453935189796,
+    "fresh": 0.09322690396058217,
+    "coarse": 0.043978387907416906,
+    "e": 0.34939068198657125
+   },
+   "soft EM, argmax": {
+    "optimizer": 0.09679260833127856,
+    "fresh": 0.09945982112467722,
+    "coarse": 0.05505775809496884,
+    "e": 0.3566648340650222
+   },
+   "cut-norm E step, argmax": {
+    "optimizer": 0.09957436141396123,
+    "fresh": 0.10225659606811688,
+    "coarse": 0.07185590588704319,
+    "e": 0.332836547811933
+   },
+   "degree rank": {
+    "optimizer": 0.09450605779083664,
+    "fresh": 0.09621852912331032,
+    "coarse": 0.06711938713821192,
+    "e": 0.3075394696361646
+   },
+   "fiedler rank": {
+    "optimizer": 0.4027474321132954,
+    "fresh": 0.4027587611975026,
+    "coarse": 0.33783398451715824,
+    "e": 1.0189926529274504
+   },
+   "angular rank": {
+    "optimizer": 0.42106985471799685,
+    "fresh": 0.4211096023575972,
+    "coarse": 0.37346899637805675,
+    "e": 1.0521538358033296
+   },
+   "soft EM": {
+    "optimizer": 0.016770394222559642,
+    "fresh": 0.016770394272939002,
+    "coarse": 0.015073555700234085,
+    "e": 0.3170805057733993
+   },
+   "soft EM, likelihood pick": {
+    "e": 0.3170805057733993
+   },
+   "soft EM, cut pick": {
+    "e": 0.3170804975853948
+   },
+   "hard EM, likelihood pick": {
+    "e": 0.34939068198657125
+   },
+   "hard EM, cut pick": {
+    "e": 0.3498933027977544
+   },
+   "soft EM from fiedler": {
+    "e": 0.31708050669097676,
+    "optimizer": 0.016770393727299642,
+    "fresh": 0.016770393727299642,
+    "coarse": 0.01507355427072161
+   },
+   "soft EM from degree": {
+    "e": 0.3170805077853246,
+    "optimizer": 0.01677039619157028,
+    "fresh": 0.016770396241949637,
+    "coarse": 0.015073555833788738
+   },
+   "soft EM from angular": {
+    "e": 0.31708050662727805,
+    "optimizer": 0.016770400196723788,
+    "fresh": 0.016770400196723788,
+    "coarse": 0.01507355743477875
+   },
+   "hard EM from fiedler": {
+    "e": 0.3491544977176971,
+    "optimizer": 0.09176052121346268,
+    "fresh": 0.09376471864501576,
+    "coarse": 0.04401827844829913
+   },
+   "hard EM from degree": {
+    "e": 0.3491362293244801,
+    "optimizer": 0.09157398257363128,
+    "fresh": 0.0939035656533324,
+    "coarse": 0.04387843888073652
+   },
+   "hard EM from angular": {
+    "e": 0.34983954477955065,
+    "optimizer": 0.09133943475211173,
+    "fresh": 0.09369580952939262,
+    "coarse": 0.0442237770501127
+   },
+   "picks": [
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "degree",
+      "cut": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "angular",
+      "cut": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "angular",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "fiedler"
+     }
+    }
+   ]
+  },
+  {
+   "true positions": {
+    "optimizer": 0.14364463067149497,
+    "fresh": 0.14393327142648915,
+    "coarse": 0.05084427822634393,
+    "e": 5.535860423304212e-08
+   },
+   "hard EM": {
+    "optimizer": 0.09204815109372519,
+    "fresh": 0.09408657942944099,
+    "coarse": 0.04821515963103621,
+    "e": 0.35117532264608226
+   },
+   "soft EM, argmax": {
+    "optimizer": 0.09938661374731769,
+    "fresh": 0.10106448106487334,
+    "coarse": 0.057308453172059036,
+    "e": 0.36006580442337344
+   },
+   "cut-norm E step, argmax": {
+    "optimizer": 0.10134186686953046,
+    "fresh": 0.10323691693101567,
+    "coarse": 0.07118974974287418,
+    "e": 0.33946833254294484
+   },
+   "degree rank": {
+    "optimizer": 0.10428886783646463,
+    "fresh": 0.10554097099980633,
+    "coarse": 0.08121046883546673,
+    "e": 0.29802223839308595
+   },
+   "fiedler rank": {
+    "optimizer": 0.40142207505068284,
+    "fresh": 0.40143248303372464,
+    "coarse": 0.33711426056145455,
+    "e": 1.003254889729102
+   },
+   "angular rank": {
+    "optimizer": 0.4224814604258721,
+    "fresh": 0.42248522557775764,
+    "coarse": 0.37334472230507576,
+    "e": 1.0434973703359023
+   },
+   "soft EM": {
+    "optimizer": 0.015400683570344667,
+    "fresh": 0.015401105048890468,
+    "coarse": 0.014090923737669434,
+    "e": 0.3110201916914699
+   },
+   "soft EM, likelihood pick": {
+    "e": 0.3110201916914699
+   },
+   "soft EM, cut pick": {
+    "e": 0.3110201900664894
+   },
+   "hard EM, likelihood pick": {
+    "e": 0.35117532264608226
+   },
+   "hard EM, cut pick": {
+    "e": 0.3509273422666463
+   },
+   "soft EM from fiedler": {
+    "e": 0.31102019435886813,
+    "optimizer": 0.015400684008619048,
+    "fresh": 0.015401105487164852,
+    "coarse": 0.014090924816686579
+   },
+   "soft EM from degree": {
+    "e": 0.3110201927303696,
+    "optimizer": 0.015400680479224627,
+    "fresh": 0.015401101883541074,
+    "coarse": 0.01409091980973238
+   },
+   "soft EM from angular": {
+    "e": 0.3110201963661025,
+    "optimizer": 0.01540068877542353,
+    "fresh": 0.0154011101449342,
+    "coarse": 0.014090926955759014
+   },
+   "hard EM from fiedler": {
+    "e": 0.35130446876300847,
+    "optimizer": 0.0929337665493418,
+    "fresh": 0.09412368451963778,
+    "coarse": 0.04838392142867008
+   },
+   "hard EM from degree": {
+    "e": 0.3511247877713347,
+    "optimizer": 0.09134141133398795,
+    "fresh": 0.09410559718902403,
+    "coarse": 0.048294173373106285
+   },
+   "hard EM from angular": {
+    "e": 0.351104763947182,
+    "optimizer": 0.0923604490899516,
+    "fresh": 0.09484720940333179,
+    "coarse": 0.04814888998676186
+   },
+   "picks": [
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "degree",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     }
+    }
+   ]
+  },
+  {
+   "true positions": {
+    "optimizer": 0.14876823246641777,
+    "fresh": 0.1490715088510365,
+    "coarse": 0.056163241146454414,
+    "e": 5.535860423304212e-08
+   },
+   "hard EM": {
+    "optimizer": 0.092341669063412,
+    "fresh": 0.09484732720190914,
+    "coarse": 0.04387612937043618,
+    "e": 0.34585211195927595
+   },
+   "soft EM, argmax": {
+    "optimizer": 0.099030000346117,
+    "fresh": 0.10075459918670435,
+    "coarse": 0.053919001723121515,
+    "e": 0.35287627571743435
+   },
+   "cut-norm E step, argmax": {
+    "optimizer": 0.10088582086163005,
+    "fresh": 0.10301704177815377,
+    "coarse": 0.06954711402838386,
+    "e": 0.3377255762150727
+   },
+   "degree rank": {
+    "optimizer": 0.10548953517193141,
+    "fresh": 0.10665544367145596,
+    "coarse": 0.07948072308799918,
+    "e": 0.2933802910513268
+   },
+   "fiedler rank": {
+    "optimizer": 0.3927532471394441,
+    "fresh": 0.3927590398769968,
+    "coarse": 0.3224777740799694,
+    "e": 0.9892490506571853
+   },
+   "angular rank": {
+    "optimizer": 0.41140347626721085,
+    "fresh": 0.41144115267264664,
+    "coarse": 0.3591682567474833,
+    "e": 1.0433437978814666
+   },
+   "soft EM": {
+    "optimizer": 0.015039342846764897,
+    "fresh": 0.015346400585972964,
+    "coarse": 0.014099290625846209,
+    "e": 0.30801153423250155
+   },
+   "soft EM, likelihood pick": {
+    "e": 0.30801153423250155
+   },
+   "soft EM, cut pick": {
+    "e": 0.3080115415177475
+   },
+   "hard EM, likelihood pick": {
+    "e": 0.34585211195927595
+   },
+   "hard EM, cut pick": {
+    "e": 0.34543010239141864
+   },
+   "soft EM from fiedler": {
+    "e": 0.30801153689426736,
+    "optimizer": 0.015039342730528435,
+    "fresh": 0.015346401656726367,
+    "coarse": 0.014099292701867666
+   },
+   "soft EM from degree": {
+    "e": 0.3080115368607359,
+    "optimizer": 0.01503934094056764,
+    "fresh": 0.015346398716559581,
+    "coarse": 0.014099290282068359
+   },
+   "soft EM from angular": {
+    "e": 0.3080115393445093,
+    "optimizer": 0.01503934278799306,
+    "fresh": 0.01534640114516063,
+    "coarse": 0.014099289150361249
+   },
+   "hard EM from fiedler": {
+    "e": 0.34560444586930217,
+    "optimizer": 0.09241135626320812,
+    "fresh": 0.09480408922695067,
+    "coarse": 0.04378052169484246
+   },
+   "hard EM from degree": {
+    "e": 0.3451881930916738,
+    "optimizer": 0.09212713217952524,
+    "fresh": 0.09435048986644401,
+    "coarse": 0.04396634674236481
+   },
+   "hard EM from angular": {
+    "e": 0.3461075326471806,
+    "optimizer": 0.09202651559140895,
+    "fresh": 0.09477378827967861,
+    "coarse": 0.04372720547166574
+   },
+   "picks": [
+    {
+     "soft": {
+      "likelihood": "angular",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "fiedler"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "degree",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "angular",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "angular"
+     },
+     "hard": {
+      "likelihood": "angular",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "fiedler",
+      "cut": "fiedler"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "degree"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "degree",
+      "cut": "angular"
+     },
+     "hard": {
+      "likelihood": "fiedler",
+      "cut": "angular"
+     }
+    },
+    {
+     "soft": {
+      "likelihood": "angular",
+      "cut": "degree"
+     },
+     "hard": {
+      "likelihood": "degree",
+      "cut": "fiedler"
+     }
+    }
+   ]
+  }
+ ],
+ "tests": {
+  "truth_vs_hard EM_optimizer": {
+   "a": "true positions",
+   "b": "hard EM",
+   "measure": "optimizer",
+   "mean": 0.05167649800863903,
+   "lo": 0.03997480352789601,
+   "hi": 0.06337819248938205,
+   "per_seed": [
+    0.04700645104514156,
+    0.05159647957776978,
+    0.05642656340300577
+   ]
+  },
+  "truth_vs_hard EM_fresh": {
+   "a": "true positions",
+   "b": "hard EM",
+   "measure": "fresh",
+   "mean": 0.0500226728532804,
+   "lo": 0.03979711582205785,
+   "hi": 0.06024822988450295,
+   "per_seed": [
+    0.04599714491366566,
+    0.049846691997048165,
+    0.05422418164912737
+   ]
+  },
+  "truth_vs_hard EM_coarse": {
+   "a": "true positions",
+   "b": "hard EM",
+   "measure": "coarse",
+   "mean": 0.007191189523068103,
+   "lo": -0.004859555827477026,
+   "hi": 0.019241934873613233,
+   "per_seed": [
+    0.006657338197878358,
+    0.0026291185953077195,
+    0.012287111776018232
+   ]
+  },
+  "truth_vs_soft EM, argmax_optimizer": {
+   "a": "true positions",
+   "b": "soft EM, argmax",
+   "measure": "optimizer",
+   "mean": 0.045385161759106875,
+   "lo": 0.035664233419779576,
+   "hi": 0.055106090098434174,
+   "per_seed": [
+    0.042159236232842595,
+    0.044258016924177274,
+    0.04973823212030076
+   ]
+  },
+  "truth_vs_soft EM, argmax_fresh": {
+   "a": "true positions",
+   "b": "soft EM, argmax",
+   "measure": "fresh",
+   "mean": 0.04364997592517286,
+   "lo": 0.03289484148605133,
+   "hi": 0.05440511036429439,
+   "per_seed": [
+    0.03976422774957061,
+    0.04286879036161581,
+    0.048316909664332164
+   ]
+  },
+  "truth_vs_soft EM, argmax_coarse": {
+   "a": "true positions",
+   "b": "soft EM, argmax",
+   "measure": "coarse",
+   "mean": -0.0028806558373519267,
+   "lo": -0.01419398750411029,
+   "hi": 0.008432675829406436,
+   "per_seed": [
+    -0.004422031989673572,
+    -0.0064641749457151065,
+    0.0022442394233328986
+   ]
+  },
+  "truth_vs_cut-norm E step, argmax_optimizer": {
+   "a": "true positions",
+   "b": "cut-norm E step, argmax",
+   "measure": "optimizer",
+   "mean": 0.04318755285230405,
+   "lo": 0.03245372322417955,
+   "hi": 0.053921382480428555,
+   "per_seed": [
+    0.03937748315015993,
+    0.0423027638019645,
+    0.04788241160478772
+   ]
+  },
+  "truth_vs_cut-norm E step, argmax_fresh": {
+   "a": "true positions",
+   "b": "cut-norm E step, argmax",
+   "measure": "fresh",
+   "mean": 0.04123942479149573,
+   "lo": 0.02989242018656582,
+   "hi": 0.05258642939642563,
+   "per_seed": [
+    0.03696745280613095,
+    0.040696354495473486,
+    0.04605446707288274
+   ]
+  },
+  "truth_vs_cut-norm E step, argmax_coarse": {
+   "a": "true positions",
+   "b": "cut-norm E step, argmax",
+   "measure": "coarse",
+   "mean": -0.018316508060069205,
+   "lo": -0.02898368753606148,
+   "hi": -0.007649328584076931,
+   "per_seed": [
+    -0.021220179781747922,
+    -0.020345471516530246,
+    -0.013383872881929444
+   ]
+  },
+  "truth_vs_degree rank_optimizer": {
+   "a": "true positions",
+   "b": "degree rank",
+   "measure": "optimizer",
+   "mean": 0.042360082300933743,
+   "lo": 0.035736243773503776,
+   "hi": 0.04898392082836371,
+   "per_seed": [
+    0.04444578677328452,
+    0.03935576283503034,
+    0.04327869729448636
+   ]
+  },
+  "truth_vs_degree rank_fresh": {
+   "a": "true positions",
+   "b": "degree rank",
+   "measure": "fresh",
+   "mean": 0.04127129511906696,
+   "lo": 0.035034515264720456,
+   "hi": 0.04750807497341346,
+   "per_seed": [
+    0.04300551975093751,
+    0.03839230042668282,
+    0.04241606517958055
+   ]
+  },
+  "truth_vs_degree rank_coarse": {
+   "a": "true positions",
+   "b": "degree rank",
+   "measure": "coarse",
+   "mean": -0.023389111194528075,
+   "lo": -0.04063285737963544,
+   "hi": -0.006145365009420704,
+   "per_seed": [
+    -0.016483661032916652,
+    -0.030366190609122802,
+    -0.023317481941544767
+   ]
+  },
+  "truth_vs_fiedler rank_optimizer": {
+   "a": "true positions",
+   "b": "fiedler rank",
+   "measure": "optimizer",
+   "mean": -0.2551860155337961,
+   "lo": -0.2804157731139244,
+   "hi": -0.2299562579536678,
+   "per_seed": [
+    -0.2637955875491742,
+    -0.25777744437918787,
+    -0.24398501467302633
+   ]
+  },
+  "truth_vs_fiedler rank_fresh": {
+   "a": "true positions",
+   "b": "fiedler rank",
+   "measure": "fresh",
+   "mean": -0.25490715165215017,
+   "lo": -0.28018155694184343,
+   "hi": -0.2296327463624569,
+   "per_seed": [
+    -0.26353471232325476,
+    -0.2574992116072355,
+    -0.24368753102596027
+   ]
+  },
+  "truth_vs_fiedler rank_coarse": {
+   "a": "true positions",
+   "b": "fiedler rank",
+   "measure": "coarse",
+   "mean": -0.27992759122682953,
+   "lo": -0.30923640987839773,
+   "hi": -0.25061877257526133,
+   "per_seed": [
+    -0.28719825841186297,
+    -0.28626998233511064,
+    -0.266314532933515
+   ]
+  },
+  "truth_vs_angular rank_optimizer": {
+   "a": "true positions",
+   "b": "angular rank",
+   "measure": "optimizer",
+   "mean": -0.27453002790301534,
+   "lo": -0.30044209121634624,
+   "hi": -0.24861796458968446,
+   "per_seed": [
+    -0.2821180101538757,
+    -0.2788368297543771,
+    -0.26263524380079306
+   ]
+  },
+  "truth_vs_angular rank_fresh": {
+   "a": "true positions",
+   "b": "angular rank",
+   "measure": "fresh",
+   "mean": -0.27426905048540934,
+   "lo": -0.30020125072814213,
+   "hi": -0.24833685024267652,
+   "per_seed": [
+    -0.28188555348334937,
+    -0.2785519541512685,
+    -0.2623696438216101
+   ]
+  },
+  "truth_vs_angular rank_coarse": {
+   "a": "true positions",
+   "b": "angular rank",
+   "measure": "coarse",
+   "mean": -0.3161129099841741,
+   "lo": -0.3443152986965589,
+   "hi": -0.28791052127178923,
+   "per_seed": [
+    -0.3228332702727615,
+    -0.32250044407873185,
+    -0.3030050156010289
+   ]
+  },
+  "select_soft": {
+   "a": "soft EM, cut pick",
+   "b": "soft EM, likelihood pick",
+   "measure": "e",
+   "mean": -8.425796726996282e-10,
+   "lo": -2.0134989250737496e-08,
+   "hi": 1.844982990533824e-08,
+   "per_seed": [
+    -8.188004496645362e-09,
+    -1.624980483505567e-09,
+    7.285245962052045e-09
+   ],
+   "verdict": "tie",
+   "agree": "11 of 30 graphs",
+   "best_start_ceiling_e": 0.3120374120727945
+  },
+  "select_hard": {
+   "a": "hard EM, cut pick",
+   "b": "hard EM, likelihood pick",
+   "measure": "e",
+   "mean": -5.5789712036717155e-05,
+   "lo": -0.001276404779700291,
+   "hi": 0.0011648253556268565,
+   "per_seed": [
+    0.0005026208111831298,
+    -0.0002479803794359636,
+    -0.0004220095678573177
+   ],
+   "verdict": "tie",
+   "agree": "9 of 30 graphs",
+   "best_start_ceiling_e": 0.34847639545444525
+  }
+ },
+ "verdict": "objective fails",
+ "spearman_per_seed": [
+  0.4642857142857144,
+  0.3214285714285715,
+  0.3214285714285715
+ ],
+ "config": {
+  "dataset": "gph_powerlaw_n300",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "K": 10,
+  "n": 300,
+  "M": 256,
+  "optimizer_starts": 16,
+  "fresh_starts": 256,
+  "k_coarse": 16
+ }
+}

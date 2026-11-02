@@ -1,0 +1,6 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+gph_sbm5_n300: 16 test graphs, 3 hold-out seeds; true W sbm5, density 0.0333; anneal beta0 0.1 over 80 passes
+true W fixed
+  annealed soft EM from Fiedler, re-spread pair error 0.106 ± 0.011  (seeds 0.116 0.106 0.097)   rank corr 0.430   masked bits/edge  5.542   [3 s]
+  annealed soft EM from degree, re-spread pair error 0.146 ± 0.029  (seeds 0.154 0.145 0.137)   rank corr 0.422   masked bits/edge  5.598   [5 s]
+  annealed soft EM from angular, re-spread pair error 0.126 ± 0.029  (seeds 0.133 0.137 0.109)   rank corr 0.443   masked bits/edge  5.573   [8 s]

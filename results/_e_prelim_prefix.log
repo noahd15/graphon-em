@@ -1,0 +1,24 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+gph_sbm5_n300 (pre-fix labels), W true
+  degree rank          e 1.108   pair error 1.015
+  Fiedler rank         e 0.882   pair error 0.648
+  hard EM              e 0.428   pair error 0.157
+  soft EM              e 0.297   pair error 0.093
+  soft EM, MAP cell    e 0.323   pair error 0.093
+  hard EM over 8 seeds  e 0.462 sd 0.030 [0.428, 0.504]
+gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
+gph_ring_n300 (pre-fix labels), W true
+  degree rank          e 1.105   pair error 1.159
+  Fiedler rank         e 0.915   pair error 0.799
+  hard EM              e 0.852   pair error 0.688
+  soft EM              e 0.661   pair error 0.522
+  soft EM, MAP cell    e 0.741   pair error 0.522
+  hard EM over 8 seeds  e 0.860 sd 0.004 [0.852, 0.865]
+gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
+gph_powerlaw_n300 (pre-fix labels), W true
+  degree rank          e 0.292   pair error 0.254
+  Fiedler rank         e 1.005   pair error 0.856
+  hard EM              e 0.342   pair error 0.303
+  soft EM              e 0.305   pair error 0.310
+  soft EM, MAP cell    e 0.349   pair error 0.310
+  hard EM over 8 seeds  e 0.342 sd 0.000 [0.342, 0.342]

@@ -1,0 +1,99 @@
+{
+ "per_seed": [
+  {
+   "fiedler rank": 0.9131563334771983,
+   "soft EM from fiedler": 0.7007008239729787,
+   "hard EM from fiedler": 0.8626693356976135,
+   "degree rank": 1.1024506207900535,
+   "soft EM from degree": 0.5773566432873966,
+   "hard EM from degree": 0.9084361778934807,
+   "angular rank": 0.5496242326054629,
+   "soft EM from angular": 0.43855142845568523,
+   "hard EM from angular": 0.5678663886722212,
+   "soft EM": 0.43855142845568523,
+   "hard EM": 0.5678663886722212,
+   "cut-norm E step": 0.4761588194368663,
+   "cut-norm E step, argmax": 0.5707821522509005,
+   "true positions (floor)": 2.981777287862771e-08,
+   "Gibbs from degree, predictive": 0.42266820300802976,
+   "Gibbs from angular, predictive": 0.4230960407299608,
+   "Gibbs from fiedler, predictive": 0.4428506448832771,
+   "Gibbs from fiedler, marginals": 0.48448585706138797,
+   "Gibbs from fiedler, S-K readout": 0.7861884963799861,
+   "Gibbs, predictive": 0.4227576814840411,
+   "Gibbs, marginals": 0.443521821127759,
+   "Gibbs, S-K readout": 0.7415559564428429,
+   "soft EM from fiedler, 25000 passes": 0.5728859667301083
+  }
+ ],
+ "comparisons": {
+  "sampler_vs_meanfield": {
+   "a": "Gibbs from fiedler, predictive",
+   "b": "soft EM from fiedler",
+   "mean": -0.25785017908970165,
+   "lo": NaN,
+   "hi": NaN,
+   "per_seed": [
+    -0.25785017908970165
+   ]
+  },
+  "sampler_vs_meanfield_matched": {
+   "a": "Gibbs from fiedler, predictive",
+   "b": "soft EM from fiedler, 25000 passes",
+   "mean": -0.1300353218468312,
+   "lo": NaN,
+   "hi": NaN,
+   "per_seed": [
+    -0.1300353218468312
+   ]
+  },
+  "selected_gibbs_vs_soft_EM": {
+   "a": "Gibbs, predictive",
+   "b": "soft EM",
+   "mean": -0.01579374697164415,
+   "lo": NaN,
+   "hi": NaN,
+   "per_seed": [
+    -0.01579374697164415
+   ]
+  },
+  "sk_readout_vs_predictive": {
+   "a": "Gibbs, S-K readout",
+   "b": "Gibbs, predictive",
+   "mean": 0.3187982749588018,
+   "lo": NaN,
+   "hi": NaN,
+   "per_seed": [
+    0.3187982749588018
+   ]
+  },
+  "soft_EM_vs_sk_baseline": {
+   "a": "soft EM",
+   "b": "Gibbs, S-K readout",
+   "mean": -0.30300452798715766,
+   "lo": NaN,
+   "hi": NaN,
+   "per_seed": [
+    -0.30300452798715766
+   ]
+  }
+ },
+ "gibbs_start_picks": {
+  "angular": 5,
+  "fiedler": 3,
+  "degree": 2
+ },
+ "config": {
+  "dataset": "gph_ring_n300",
+  "seeds": [
+   0
+  ],
+  "K": 10,
+  "n": 300,
+  "M": 256,
+  "sweeps": 5000,
+  "burn": 2500,
+  "thin": 25,
+  "matched": 25000
+ }
+}

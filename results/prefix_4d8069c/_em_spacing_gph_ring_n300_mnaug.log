@@ -1,0 +1,21 @@
+gph_ring_n300: 64 train, 16 test graphs (n <= 6000); W from mnaug (R 64); 10% of test pairs hidden; true graphon ring
+  degree rank, even                  masked bits/edge  7.087  top-4E recall 0.147 | generated degree W1/mean 0.686  transitivity diff 0.010  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1196  TV(pi, uniform) 0.000   [0 s]
+  Fiedler rank, even (default)       masked bits/edge  6.732  top-4E recall 0.244 | generated degree W1/mean 0.686  transitivity diff 0.010  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1196  TV(pi, uniform) 0.000   [0 s]
+ pi only, round 1: candidates occupied per graph 123 of 256, pi entropy 7.16 of 8.00 bits
+  free positions, start W            masked bits/edge  6.315  top-4E recall 0.318 | generated degree W1/mean 0.683  transitivity diff 0.008  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1507  TV(pi, uniform) 0.435   [4 s]
+  pi only, round 1                   masked bits/edge  6.262  top-4E recall 0.320 | generated degree W1/mean 0.683  transitivity diff 0.008  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1507  TV(pi, uniform) 0.435   [5 s]
+ pi only, round 2: candidates occupied per graph 52 of 256, pi entropy 5.36 of 8.00 bits
+  pi only, round 2                   masked bits/edge  6.399  top-4E recall 0.305 | generated degree W1/mean 0.700  transitivity diff 0.013  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1487  TV(pi, uniform) 0.766   [8 s]
+ pi only, round 3: candidates occupied per graph 31 of 256, pi entropy 4.62 of 8.00 bits
+  pi only, round 3                   masked bits/edge  6.424  top-4E recall 0.308 | generated degree W1/mean 0.735  transitivity diff 0.019  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1490  TV(pi, uniform) 0.873   [11 s]
+ pi only, round 4: candidates occupied per graph 24 of 256, pi entropy 4.29 of 8.00 bits
+  pi only, round 4                   masked bits/edge  6.419  top-4E recall 0.293 | generated degree W1/mean 0.743  transitivity diff 0.019  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1478  TV(pi, uniform) 0.898   [14 s]
+ W and pi, round 1: candidates occupied per graph 124 of 256, pi entropy 7.18 of 8.00 bits
+  W and pi, round 1                  masked bits/edge  6.748  top-4E recall 0.299 | generated degree W1/mean 0.884  transitivity diff 0.042  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.1588  TV(pi, uniform) 0.427   [18 s]
+ W and pi, round 2: candidates occupied per graph 80 of 256, pi entropy 6.17 of 8.00 bits
+  W and pi, round 2                  masked bits/edge  7.389  top-4E recall 0.287 | generated degree W1/mean 1.073  transitivity diff 0.072  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.2108  TV(pi, uniform) 0.660   [21 s]
+ W and pi, round 3: candidates occupied per graph 65 of 256, pi entropy 5.74 of 8.00 bits
+  W and pi, round 3                  masked bits/edge  7.406  top-4E recall 0.296 | generated degree W1/mean 1.068  transitivity diff 0.071  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.2210  TV(pi, uniform) 0.729   [24 s]
+ W and pi, round 4: candidates occupied per graph 58 of 256, pi entropy 5.51 of 8.00 bits
+  W and pi, round 4                  masked bits/edge  7.240  top-4E recall 0.279 | generated degree W1/mean 1.030  transitivity diff 0.066  isolated 0.000 | recovery degree-sorted   n/a  spectral 0.2170  TV(pi, uniform) 0.758   [27 s]
+pass rule (last round beats even Fiedler on masked bits and generated degree W1): {'pi only': False, 'W and pi': False}

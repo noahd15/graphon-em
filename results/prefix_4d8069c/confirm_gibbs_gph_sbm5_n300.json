@@ -1,0 +1,155 @@
+{
+ "per_seed": [
+  {
+   "fiedler rank": 0.8790061120844327,
+   "soft EM from fiedler": 0.26226883719295413,
+   "hard EM from fiedler": 0.4557895494981476,
+   "degree rank": 1.1074456648538078,
+   "soft EM from degree": 0.5523366020297286,
+   "hard EM from degree": 0.7937091745738184,
+   "angular rank": 0.8683880125301349,
+   "soft EM from angular": 0.3460723145957982,
+   "hard EM from angular": 0.5533545936658555,
+   "soft EM": 0.2211887795799565,
+   "hard EM": 0.3422871510227691,
+   "cut-norm E step": 0.38431803932352043,
+   "cut-norm E step, argmax": 0.41837648123186094,
+   "true positions (floor)": 4.182927548498473e-08,
+   "Gibbs from fiedler, predictive": 0.2222551327274857,
+   "Gibbs from fiedler, marginals": 0.22224553504007125,
+   "Gibbs from fiedler, S-K readout": 0.33470669409410947,
+   "Gibbs, predictive": 0.22335704272993412,
+   "Gibbs, marginals": 0.22335063932416654,
+   "Gibbs, S-K readout": 0.32820473487079876,
+   "soft EM from fiedler, 25000 passes": 0.2216464106101323
+  },
+  {
+   "fiedler rank": 0.8664793679578169,
+   "soft EM from fiedler": 0.41628187217455614,
+   "hard EM from fiedler": 0.44330252153903643,
+   "degree rank": 1.1080876335416479,
+   "soft EM from degree": 0.5607443606592237,
+   "hard EM from degree": 0.8994993031960696,
+   "angular rank": 0.8429332844317133,
+   "soft EM from angular": 0.2669868715134982,
+   "hard EM from angular": 0.5257293415855768,
+   "soft EM": 0.24884842164469917,
+   "hard EM": 0.3967419161678828,
+   "cut-norm E step": 0.4103328681934537,
+   "cut-norm E step, argmax": 0.4435954721799453,
+   "true positions (floor)": 4.182927548498473e-08,
+   "Gibbs from fiedler, predictive": 0.24542443139770798,
+   "Gibbs from fiedler, marginals": 0.24544422025733834,
+   "Gibbs from fiedler, S-K readout": 0.3554628850596579,
+   "Gibbs, predictive": 0.24647539840235344,
+   "Gibbs, marginals": 0.24647811813961432,
+   "Gibbs, S-K readout": 0.3567045340110975,
+   "soft EM from fiedler, 25000 passes": 0.31280608695652423
+  },
+  {
+   "fiedler rank": 0.8850680635202324,
+   "soft EM from fiedler": 0.31820312611909674,
+   "hard EM from fiedler": 0.49085233790835003,
+   "degree rank": 1.1093876692421334,
+   "soft EM from degree": 0.5877991488498248,
+   "hard EM from degree": 0.8757966413601499,
+   "angular rank": 0.8709271319100127,
+   "soft EM from angular": 0.2931406688378536,
+   "hard EM from angular": 0.5234793220860627,
+   "soft EM": 0.2161929370071688,
+   "hard EM": 0.3856617416434047,
+   "cut-norm E step": 0.37944938037094583,
+   "cut-norm E step, argmax": 0.40214976025740234,
+   "true positions (floor)": 4.182927548498473e-08,
+   "Gibbs from fiedler, predictive": 0.21636259244162148,
+   "Gibbs from fiedler, marginals": 0.21634133121225468,
+   "Gibbs from fiedler, S-K readout": 0.30723789816599145,
+   "Gibbs, predictive": 0.21679111022863512,
+   "Gibbs, marginals": 0.2167591859524391,
+   "Gibbs, S-K readout": 0.3236674260513685,
+   "soft EM from fiedler, 25000 passes": 0.3206787507646996
+  }
+ ],
+ "comparisons": {
+  "sampler_vs_meanfield": {
+   "a": "Gibbs from fiedler, predictive",
+   "b": "soft EM from fiedler",
+   "mean": -0.10423722630659728,
+   "lo": -0.2668359271860742,
+   "hi": 0.058361474572879615,
+   "per_seed": [
+    -0.040013704465468425,
+    -0.17085744077684817,
+    -0.10184053367747525
+   ]
+  },
+  "sampler_vs_meanfield_matched": {
+   "a": "Gibbs from fiedler, predictive",
+   "b": "soft EM from fiedler, 25000 passes",
+   "mean": -0.05702969725484699,
+   "lo": -0.1892427763158243,
+   "hi": 0.07518338180613032,
+   "per_seed": [
+    0.0006087221173534108,
+    -0.06738165555881626,
+    -0.10431615832307811
+   ]
+  },
+  "selected_gibbs_vs_soft_EM": {
+   "a": "Gibbs, predictive",
+   "b": "soft EM",
+   "mean": 0.0001311377096994045,
+   "lo": -0.00559824045279774,
+   "hi": 0.005860515872196549,
+   "per_seed": [
+    0.0021682631499776173,
+    -0.0023730232423457287,
+    0.0005981732214663249
+   ]
+  },
+  "sk_readout_vs_predictive": {
+   "a": "Gibbs, S-K readout",
+   "b": "Gibbs, predictive",
+   "mean": 0.10731771452411402,
+   "lo": 0.1005664753096246,
+   "hi": 0.11406895373860344,
+   "per_seed": [
+    0.10484769214086465,
+    0.11022913560874403,
+    0.10687631582273338
+   ]
+  },
+  "soft_EM_vs_sk_baseline": {
+   "a": "soft EM",
+   "b": "Gibbs, S-K readout",
+   "mean": -0.10744885223381344,
+   "lo": -0.10849384164109713,
+   "hi": -0.10640386282652975,
+   "per_seed": [
+    -0.10701595529084226,
+    -0.1078561123663983,
+    -0.1074744890441997
+   ]
+  }
+ },
+ "gibbs_start_picks": {
+  "degree": 9,
+  "fiedler": 12,
+  "angular": 9
+ },
+ "config": {
+  "dataset": "gph_sbm5_n300",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "K": 10,
+  "n": 300,
+  "M": 256,
+  "sweeps": 1000,
+  "burn": 500,
+  "thin": 5,
+  "matched": 25000
+ }
+}

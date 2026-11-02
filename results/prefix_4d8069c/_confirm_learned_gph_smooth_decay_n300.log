@@ -1,0 +1,17 @@
+gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
+  cut distance to truth, seed 0, likelihood arm: em 0.069 [0.056, 0.378]  identity 0.051 [0.050, 0.119]  degree 0.163 [0.054, 0.836]   (constant graphon 0.171)
+seed 0 (start fiedler) likelihood arm: e 0.411   cut distance of W to truth: em alignment 0.069, identity 0.051   [5 s]
+  cut distance to truth, seed 0, cut-norm arm: em 0.155 [0.153, 0.518]  identity 0.130 [0.129, 0.232]  degree 0.163 [0.136, 0.943]   (constant graphon 0.171)
+seed 0 (start fiedler) cut-norm   arm: e 0.523   cut distance of W to truth: em alignment 0.155, identity 0.130   [109 s]
+  cut distance to truth, seed 1, likelihood arm: em 0.070 [0.058, 0.332]  identity 0.061 [0.057, 0.125]  degree 0.163 [0.057, 0.846]   (constant graphon 0.171)
+seed 1 (start fiedler) likelihood arm: e 0.418   cut distance of W to truth: em alignment 0.070, identity 0.061   [113 s]
+  cut distance to truth, seed 1, cut-norm arm: em 0.154 [0.151, 0.485]  identity 0.129 [0.128, 0.231]  degree 0.164 [0.139, 0.971]   (constant graphon 0.171)
+seed 1 (start fiedler) cut-norm   arm: e 0.533   cut distance of W to truth: em alignment 0.154, identity 0.129   [220 s]
+  cut distance to truth, seed 2, likelihood arm: em 0.082 [0.068, 0.363]  identity 0.068 [0.066, 0.136]  degree 0.168 [0.073, 0.878]   (constant graphon 0.171)
+seed 2 (start fiedler) likelihood arm: e 0.418   cut distance of W to truth: em alignment 0.082, identity 0.068   [224 s]
+  cut distance to truth, seed 2, cut-norm arm: em 0.166 [0.165, 0.498]  identity 0.144 [0.141, 0.243]  degree 0.168 [0.152, 1.001]   (constant graphon 0.171)
+seed 2 (start fiedler) cut-norm   arm: e 0.533   cut distance of W to truth: em alignment 0.166, identity 0.144   [329 s]
+gph_smooth_decay_n300: learned W, 3 seeds x 10 train + 10 test graphs, 8 rounds
+  likelihood arm  e 0.415   cut distance (em alignment) 0.074
+  cut-norm   arm  e 0.530   cut distance (em alignment) 0.158
+  H2 (learned W)  e[cut-norm] - e[likelihood] = +0.1140  95% [+0.1104, +0.1177]  refuted False

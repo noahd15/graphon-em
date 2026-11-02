@@ -1,0 +1,12 @@
+gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
+gph_powerlaw_n300: 16 test graphs, 3 hold-out seeds; true W powerlaw, density 0.0334; anneal beta0 0.1 over 80 passes
+true W fixed
+  soft EM from Fiedler, posterior mean pair error 0.271 ± 0.003  (seeds 0.270 0.270 0.272)   rank corr 0.776   masked bits/edge  5.883   [2 s]
+  soft EM from degree, posterior mean  pair error 0.271 ± 0.003  (seeds 0.270 0.270 0.272)   rank corr 0.776   masked bits/edge  5.883   [3 s]
+  annealed soft EM from Fiedler, posterior mean pair error 0.271 ± 0.003  (seeds 0.270 0.270 0.272)   rank corr 0.776   masked bits/edge  5.883   [5 s]
+W learned from the 64 training graphs, 8 rounds, one run per start (the truth is never used)
+  cut distance to truth, from fiedler: em 0.223 [0.192, 0.427]  identity 0.185 [0.185, 0.214]  degree 0.185 [0.185, 0.212]   (constant graphon 0.319)
+  annealed soft EM, learned W from fiedler pair error 0.484 ± 0.008  (seeds 0.483 0.483 0.487)   rank corr 0.772   masked bits/edge  5.913   train bits/pair round0 0.2045 -> 0.1875; W recovery deg 0.101 spec 0.0057   [35 s]
+  cut distance to truth, from angular: em 0.227 [0.191, 0.423]  identity 0.410 [0.401, 0.591]  degree 0.187 [0.187, 0.234]   (constant graphon 0.319)
+  annealed soft EM, learned W from angular pair error 0.839 ± 0.013  (seeds 0.837 0.838 0.843)   rank corr 0.435   masked bits/edge  5.896   train bits/pair round0 0.2030 -> 0.1872; W recovery deg 0.118 spec 0.0091   [66 s]
+  start chosen by training likelihood: after round 0 -> angular, after round 8 -> angular

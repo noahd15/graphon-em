@@ -1,0 +1,12 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+gph_sbm5_n300: 16 test graphs, 3 hold-out seeds; true W sbm5, density 0.0333; anneal beta0 0.1 over 80 passes
+true W fixed
+  soft EM from Fiedler, posterior mean pair error 0.144 ± 0.031  (seeds 0.121 0.192 0.118)   rank corr 0.410   masked bits/edge  5.632   [2 s]
+  soft EM from degree, posterior mean  pair error 0.344 ± 0.050  (seeds 0.343 0.308 0.380)   rank corr 0.314   masked bits/edge  5.978   [3 s]
+  annealed soft EM from Fiedler, posterior mean pair error 0.096 ± 0.011  (seeds 0.105 0.093 0.090)   rank corr 0.431   masked bits/edge  5.543   [5 s]
+W learned from the 64 training graphs, 8 rounds, one run per start (the truth is never used)
+  cut distance to truth, from fiedler: em 0.036 [0.029, 0.236]  identity 0.037 [0.032, 0.163]  degree 0.159 [0.127, 1.120]   (constant graphon 0.160)
+  annealed soft EM, learned W from fiedler pair error 0.162 ± 0.013  (seeds 0.155 0.167 0.165)   rank corr 0.422   masked bits/edge  5.554   train bits/pair round0 0.1925 -> 0.1761; W recovery deg n/a spec 0.0082   [35 s]
+  cut distance to truth, from angular: em 0.032 [0.018, 0.217]  identity 0.032 [0.026, 0.168]  degree 0.159 [0.137, 1.169]   (constant graphon 0.160)
+  annealed soft EM, learned W from angular pair error 0.241 ± 0.014  (seeds 0.254 0.237 0.231)   rank corr 0.475   masked bits/edge  5.551   train bits/pair round0 0.1893 -> 0.1760; W recovery deg n/a spec 0.0062   [66 s]
+  start chosen by training likelihood: after round 0 -> angular, after round 8 -> angular

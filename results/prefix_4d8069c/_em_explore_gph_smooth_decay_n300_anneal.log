@@ -1,0 +1,12 @@
+gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
+gph_smooth_decay_n300: 16 test graphs, 3 hold-out seeds; true W smooth_decay, density 0.0335; anneal beta0 0.1 over 80 passes
+true W fixed
+  soft EM from Fiedler, posterior mean pair error 0.415 ± 0.006  (seeds 0.419 0.411 0.415)   rank corr 0.960   masked bits/edge  5.820   [1 s]
+  soft EM from degree, posterior mean  pair error 0.515 ± 0.041  (seeds 0.522 0.511 0.514)   rank corr 0.826   masked bits/edge  5.969   [3 s]
+  annealed soft EM from Fiedler, posterior mean pair error 0.414 ± 0.006  (seeds 0.419 0.410 0.415)   rank corr 0.960   masked bits/edge  5.821   [5 s]
+W learned from the 64 training graphs, 8 rounds, one run per start (the truth is never used)
+  cut distance to truth, from fiedler: em 0.064 [0.050, 0.337]  identity 0.048 [0.048, 0.112]  degree 0.165 [0.051, 0.862]   (constant graphon 0.171)
+  annealed soft EM, learned W from fiedler pair error 0.441 ± 0.006  (seeds 0.444 0.438 0.443)   rank corr 0.953   masked bits/edge  5.822   train bits/pair round0 0.1881 -> 0.1836; W recovery deg 0.817 spec 0.0416   [34 s]
+  cut distance to truth, from angular: em 0.143 [0.136, 0.552]  identity 0.114 [0.111, 0.191]  degree 0.179 [0.141, 1.089]   (constant graphon 0.171)
+  annealed soft EM, learned W from angular pair error 0.632 ± 0.011  (seeds 0.628 0.638 0.631)   rank corr 0.083   masked bits/edge  5.909   train bits/pair round0 0.1884 -> 0.1831; W recovery deg 0.976 spec 0.0373   [64 s]
+  start chosen by training likelihood: after round 0 -> fiedler, after round 8 -> angular
