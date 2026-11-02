@@ -60,6 +60,18 @@ def edge_index(g):
     return torch.as_tensor(e[:, 0]), torch.as_tensor(e[:, 1])
 
 
+def relabel(g, rng):
+    """Node v of a synthetic graph becomes node pi[v], pi a random permutation from rng. The splits and confirm.py's sampler
+    put node i at (i + 0.5) / n, so without this a method can read positions off the labels (degree_rank breaks ties by
+    label). The truth by new label goes in h.graph["t"], pi in h.graph["perm"]; scoring reads the truth from there."""
+    n = g.number_of_nodes(); pi = rng.permutation(n)
+    h = nx.Graph(); h.add_nodes_from(range(n))
+    h.add_edges_from(sorted((min(pi[u], pi[v]), max(pi[u], pi[v])) for u, v in g.edges()))
+    t = np.empty(n); t[pi] = (np.arange(n) + 0.5) / n
+    h.graph.update(t=t, perm=pi)
+    return h
+
+
 def even(rank, n):
     return (torch.as_tensor(rank).float() + 0.5) / n
 
@@ -133,20 +145,28 @@ def m_step(graphs, rs, W_prev, learn_pi):
 
 
 def prepare(g, gen, hold):
-    """Dense adjacency, the observed-pair mask (HOLD of the pairs hidden when hold), density over observed pairs."""
+    """Dense adjacency, the observed-pair mask (HOLD of the pairs hidden when hold), density over observed pairs; the truth
+    as "tru" for a relabelled graph. The mask is drawn on the draw's labels and carried through pi, so it hides the same
+    pairs as before relabelling (it is independent of the graph, so this tells a method nothing)."""
     n = g.number_of_nodes()
     lo, hi = edge_index(g)
     A = torch.zeros(n, n); A[lo, hi] = 1; A = A + A.T
     hidden = torch.triu(torch.rand(n, n, generator=gen) < HOLD, 1) if hold else torch.zeros(n, n, dtype=torch.bool)
     hidden = hidden | hidden.T
+    if "perm" in g.graph:
+        inv = torch.as_tensor(np.argsort(g.graph["perm"]))
+        hidden = hidden[inv][:, inv]
     obs = 1 - hidden.float() - torch.eye(n)
     g_obs = nx.Graph(); g_obs.add_nodes_from(range(n)); g_obs.add_edges_from(zip(*[t.tolist() for t in torch.triu(A * obs, 1).nonzero(as_tuple=True)]))
-    return A * obs, obs, dict(g_obs=g_obs, hidden=torch.triu(hidden, 1), n=n, A_full=A)
+    extra = dict(g_obs=g_obs, hidden=torch.triu(hidden, 1), n=n, A_full=A)
+    if "t" in g.graph:
+        extra["tru"] = torch.as_tensor(g.graph["t"], dtype=torch.float32)
+    return A * obs, obs, extra
 
 
 def score(t, u, W):
-    """(pair error, rank correlation, masked bits) of positions u under W; the truth is t_i = (i + 0.5) / n."""
-    n = t["n"]; tru = (torch.arange(n) + 0.5) / n
+    """(pair error, rank correlation, masked bits) of positions u under W; the truth is t["tru"] (relabel)."""
+    tru = t["tru"]
     P_hat, P_true = eval_graphon_pairs(u[:, None], u[None, :], W_true), eval_graphon_pairs(tru[:, None], tru[None, :], W_true)
     row_error = float((P_hat - P_true).abs().mean()) / density
     if family == "ring":
@@ -160,15 +180,16 @@ def score(t, u, W):
     return row_error, rho, bits
 
 
-def cut_report(W, rs, label):
-    """Cut distance from the truth to the learned W under three alignments; values relative to the density."""
+def cut_report(W, rs, label, trus):
+    """Cut distance from the truth to the learned W under three alignments; values relative to the density. trus: each
+    graph's true positions, aligned with graphs."""
     Wt, Wl = W_true.double().numpy(), W.double().numpy()
     # One map per training graph: the coupling pooled over graphs is useless when W has symmetries (sbm5's equal blocks
     # can be placed on the learned blocks in any order with the same likelihood, so the pooled coupling is flat), while each
     # graph's own coupling is consistent. Every per-graph map gives an upper bound on delta_cut; the minimum still does.
     per_graph = []
-    for (A, _, _), r in zip(graphs, rs):
-        n = A.size(0); b = ((torch.arange(n) + 0.5) / n * M).long().clamp(max=M - 1)
+    for r, tru in zip(rs, trus):
+        b = (tru * M).long().clamp(max=M - 1)
         C = torch.zeros(M, M, dtype=torch.float64).index_add_(0, b, r.double())
         perm = linear_sum_assignment(C.numpy(), maximize=True)[1]
         per_graph.append(cut_distance(Wt, Wl, perm))
@@ -205,7 +226,7 @@ def evaluate(name, W, log_pi, method):
             R, trace = cut_e_step(A, obs, r, W)
             u = cand[R.argmax(1)]
             onehot = lambda cells: torch.zeros(n, M).index_put_((torch.arange(n), cells), torch.ones(n))
-            Rt = onehot(((torch.arange(n) + 0.5) / n * M).long().clamp(max=M - 1))
+            Rt = onehot((t["tru"] * M).long().clamp(max=M - 1))
             cuts.append((trace[0], trace[-1], cut_value(A, obs, onehot(r.argmax(1)), W), cut_value(A, obs, onehot(R.argmax(1)), W),
                          cut_value(A, obs, Rt, W)))
         else:
@@ -224,6 +245,8 @@ def evaluate(name, W, log_pi, method):
 train, test = load_split(dataset)
 if QUICK:
     train, test = train[:QUICK], test[:QUICK]
+relabel_rng = np.random.default_rng(0)
+train, test = [relabel(g, relabel_rng) for g in train], [relabel(g, relabel_rng) for g in test]
 gen = torch.Generator().manual_seed(0)
 tests = []
 for g in test:
@@ -261,7 +284,9 @@ for learn_pi in (False, True):
     evaluate(f"soft EM, learned {'W and pi' if learn_pi else 'W'} (round {ROUNDS})", W, log_pi, "soft")
     rs = [soft_e_step(A, obs, r, W, log_pi) for (A, obs, _), r in zip(graphs, rs)]      # positions under the final W
     out[f"W_recovery_{'W_pi' if learn_pi else 'W'}"] = dict(degree_sorted=sg.recovery_error(W, family), spectral=sg.spectral_recovery_error(W, family),
-                                                            cut=cut_report(W, rs, "W and pi" if learn_pi else "W"), constant_cut=const_cut)
+                                                            cut=cut_report(W, rs, "W and pi" if learn_pi else "W",
+                                                                           [torch.as_tensor(g.graph["t"], dtype=torch.float32) for g in train]),
+                                                            constant_cut=const_cut)
 passed = out["soft EM"]["pair_error"] < out["Fiedler rank, even"]["pair_error"]
 print(f"pass rule (soft EM at the true W beats Fiedler on pair error): {passed}")
 json.dump(dict(scores=out, passed=bool(passed), config=dict(dataset=dataset, M=M, iters=ITERS, hold=HOLD, rounds=ROUNDS, damp=DAMP, sigma0=SIGMA0, quick=QUICK,

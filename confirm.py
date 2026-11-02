@@ -34,7 +34,7 @@ sys.argv = [str(ROOT / "confirm.py"), dataset]
 M, cand, soft_init, logs, soft_e_step, hard_e_step, prepare, score, even = (ns[k] for k in
     "M cand soft_init logs soft_e_step hard_e_step prepare score even".split())
 W_true, density, family, uniform, test, sg, STARTS = (ns[k] for k in "W_true density family uniform test sg STARTS".split())
-cut_e_step, cut_value, eval_graphon_pairs = (ns["ns"][k] for k in "cut_e_step cut_value eval_graphon_pairs".split())
+cut_e_step, cut_value, eval_graphon_pairs, relabel = (ns["ns"][k] for k in "cut_e_step cut_value eval_graphon_pairs relabel".split())
 n_split = test[0].number_of_nodes()
 n = int(os.environ.get("N", n_split))
 AVG_DEG = 10.0 * (n - 1) / (n_split - 1)      # the split's density at any n: W fixed, n grows
@@ -43,7 +43,9 @@ START_NAMES = ("fiedler", "degree", "angular")
 
 
 def sample_graph(w, n, avg_degree, rng):
-    """graphdiff scripts/build_synthetic_graphon_splits.py's sampler, verbatim (that script writes the splits on import)."""
+    """graphdiff scripts/build_synthetic_graphon_splits.py's sampler, verbatim (that script writes the splits on import),
+    then relabelled (em_positions.py's relabel) so no method sees node i at (i + 0.5) / n. pi comes from a child of rng's
+    seed sequence, which leaves rng's stream and so every draw as before the relabelling (amendment 2026-11-01)."""
     p = F.interpolate(w[None, None], size=(n, n), mode="bilinear", align_corners=False)[0, 0].numpy().astype(np.float64)
     p = (p + p.T) / 2
     np.fill_diagonal(p, 0.0)
@@ -51,7 +53,7 @@ def sample_graph(w, n, avg_degree, rng):
     iu = np.triu_indices(n, k=1)
     hit = rng.random(iu[0].shape[0]) < p[iu]
     g = nx.Graph(); g.add_nodes_from(range(n)); g.add_edges_from(zip(iu[0][hit].tolist(), iu[1][hit].tolist()))
-    return g
+    return relabel(g, np.random.default_rng(rng.bit_generator.seed_seq.spawn(1)[0]))
 
 
 def onehot(u):
@@ -97,15 +99,18 @@ def run_graph(t):
     R, trace = cut_e_step(A, obs, arms["soft EM"][0], W_true)
     arms["cut-norm E step"] = (R, cand[R.argmax(1)])
     arms["cut-norm E step, argmax"] = (onehot(cand[R.argmax(1)]), cand[R.argmax(1)])
-    tru = (torch.arange(t["n"]) + 0.5) / t["n"]
+    tru = t["tru"]
     arms["true positions (floor)"] = (onehot(tru), tru)
     cuts = dict(soft_before=trace[0], soft_after=trace[-1], truth=cut_value(A, obs, onehot(tru), W_true))
     return arms, picks, cuts
 
 
+def p_true(t):
+    """P at the graph's true positions (by its labels after relabelling)."""
+    return eval_graphon_pairs(t["tru"][:, None], t["tru"][None, :], W_true)
+
+
 t0 = time.time()
-tru = (torch.arange(n) + 0.5) / n
-P_true = eval_graphon_pairs(tru[:, None], tru[None, :], W_true)
 w_sample = sg.graphon(family)
 per_seed, pick_counts, cut_rows = [], {}, []
 for seed in range(SEED0, SEED0 + SEEDS):
@@ -116,6 +121,7 @@ for seed in range(SEED0, SEED0 + SEEDS):
         t = dict(A=A, obs=obs, **extra)
         torch.manual_seed(seed * 1000 + k)
         arms, picks, cuts = run_graph(t)
+        P_true = p_true(t)
         for kind, s in picks.items():
             pick_counts.setdefault(kind, {}).setdefault(s, 0); pick_counts[kind][s] += 1
         cut_rows.append(dict(cuts, seed=seed))

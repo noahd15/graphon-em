@@ -55,12 +55,8 @@ def soft_e_step_anneal(A, obs, r, W, log_pi, iters=ANNEAL_ITERS, beta0=BETA0):
     return r
 
 
-def truth(n):
-    return (torch.arange(n) + 0.5) / n
-
-
 STARTS = dict(fiedler=lambda t: even(fiedler_rank(t["g_obs"]), t["n"]), degree=lambda t: even(degree_rank(t["g_obs"]), t["n"]),
-              angular=lambda t: even(angular_rank(t["g_obs"]), t["n"]), truth=lambda t: truth(t["n"]))
+              angular=lambda t: even(angular_rank(t["g_obs"]), t["n"]), truth=lambda t: t["tru"])
 ARMS = [("degree rank", "degree", "none"), ("Fiedler rank", "fiedler", "none"), ("angular rank", "angular", "none"),
         ("soft EM from Fiedler", "fiedler", "soft"), ("soft EM from degree", "degree", "soft"), ("soft EM from angular", "angular", "soft"),
         ("soft EM from truth", "truth", "soft"), ("soft EM from Fiedler, 200 passes", "fiedler", "soft200"),
@@ -154,7 +150,7 @@ if LEARN:
         ll = train_loglik(graphs, rs, W)
         rec = sg.recovery_error(W, family); spec = sg.spectral_recovery_error(W, family)
         per_seed = [run_arm(tests_, W, log_pi, start, "anneal" if ANNEAL_EM else "soft") for tests_ in tests_by_seed]
-        cut = ns["cut_report"](W, rs, f"from {start}")
+        cut = ns["cut_report"](W, rs, f"from {start}", [torch.as_tensor(g.graph["t"], dtype=torch.float32) for g in train])
         report(f"{'annealed ' if ANNEAL_EM else ''}soft EM, learned W from {start}", per_seed, out,
                extra=f"   train bits/pair round0 {-ll0:.4f} -> {-ll:.4f}; W recovery deg {('n/a' if rec is None else f'{rec:.3f}')} spec {spec:.4f}")
         learned[start] = dict(loglik_round0=ll0, loglik=ll, recovery_degree_sorted=rec, recovery_spectral=spec, cut=cut)

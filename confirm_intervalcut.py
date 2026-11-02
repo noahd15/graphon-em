@@ -55,8 +55,6 @@ def cuts(A, obs, A_h, hid, R):
 
 
 t0 = time.time()
-tru = (torch.arange(n) + 0.5) / n
-P_true = cs["eval_graphon_pairs"](tru[:, None], tru[None, :], W_true)
 w_sample = sg.graphon(family)
 ARMS = list(POINT) + list(SOFT)
 SELECTED = [f"{kind} EM, {rule}" for kind in ("soft", "hard") for rule in ("likelihood pick",) + TESTED] + \
@@ -68,6 +66,7 @@ for seed in range(SEED0, SEED0 + SEEDS):
     for k in range(K):                   # confirm.py's draws, in its order
         A, obs, extra = prepare(sample_graph(w_sample, n, 10.0, rng), gen, True)
         t = dict(A=A, obs=obs, **extra)
+        P_true = cs["p_true"](t)
         hid = (extra["hidden"] | extra["hidden"].T).float()
         A_h = extra["A_full"] * hid
         torch.manual_seed(seed * 1000 + k)

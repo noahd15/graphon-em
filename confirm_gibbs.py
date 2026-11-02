@@ -71,8 +71,6 @@ def sq_errors_P(P_hat, P_true):
 
 
 t0 = time.time()
-tru = (torch.arange(n) + 0.5) / n
-P_true = eval_graphon_pairs(tru[:, None], tru[None, :], W_true)
 w_sample = sg.graphon(family)
 if os.environ.get("TIMING") == "1":
     A, obs, extra = prepare(sample_graph(w_sample, n, 10.0, np.random.default_rng((SEED0, 0))), torch.Generator().manual_seed(SEED0), True)
@@ -90,6 +88,7 @@ for seed in range(SEED0, SEED0 + SEEDS):
     for k in range(K):                   # confirm.py's draws, in its order
         A, obs, extra = prepare(sample_graph(w_sample, n, 10.0, rng), gen, True)
         t = dict(A=A, obs=obs, **extra)
+        P_true = cs["p_true"](t)
         torch.manual_seed(seed * 1000 + k)
         arms = {name: sq_errors(R, P_true) for name, (R, _) in run_graph(t)[0].items()}
         chains = {s: gibbs(t, STARTS[s](t), W_true, np.random.default_rng((seed, k, i))) for i, s in enumerate(START_NAMES)}

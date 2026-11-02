@@ -42,8 +42,6 @@ def cuts(A, obs, R):
 
 
 t0 = time.time()
-tru = (torch.arange(n) + 0.5) / n
-P_true = cs["eval_graphon_pairs"](tru[:, None], tru[None, :], W_true)
 w_sample = sg.graphon(family)
 per_seed = []
 for seed in range(SEED0, SEED0 + SEEDS):
@@ -52,6 +50,7 @@ for seed in range(SEED0, SEED0 + SEEDS):
     for k in range(K):                   # confirm.py's draws, in its order
         A, obs, extra = prepare(sample_graph(w_sample, n, 10.0, rng), gen, True)
         t = dict(A=A, obs=obs, **extra)
+        P_true = cs["p_true"](t)
         torch.manual_seed(seed * 1000 + k)
         arms = run_graph(t)[0]
         rows.append({a: cuts(A, obs, arms[name][0]) for a, name in ARMS.items()})

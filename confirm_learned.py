@@ -61,8 +61,6 @@ def positions(t, W, cut):
 
 
 t0 = time.time()
-tru = (torch.arange(n) + 0.5) / n
-P_true = eval_graphon_pairs(tru[:, None], tru[None, :], W_true)
 w_sample = sg.graphon(family)
 fi = sg.names().index(family)
 per_seed = []
@@ -79,10 +77,10 @@ for seed in range(SEED0, SEED0 + SEEDS):
     for arm, cut in (("likelihood", False), ("cut-norm", True)):
         W, rs = train(trains, [soft_init(STARTS[start](t)) for t in trains], W0[start], cut)
         E["graphs"] = [(t["A"], t["obs"], None) for t in trains]
-        cr = cut_report(W, rs, f"seed {seed}, {arm} arm")
+        cr = cut_report(W, rs, f"seed {seed}, {arm} arm", [t["tru"] for t in trains])
         err = ref = 0.0
         for t in tests:
-            a, b = sq_errors(positions(t, W, cut), P_true, W); err += a; ref += b
+            a, b = sq_errors(positions(t, W, cut), cs["p_true"](t), W); err += a; ref += b
         res[arm] = dict(e=float(np.sqrt(err / ref)), cut_em=cr["em"]["ascent"], cut_identity=cr["identity"]["ascent"])
         print(f"seed {seed} (start {start}) {arm:10s} arm: e {res[arm]['e']:.3f}   cut distance of W to truth: em alignment "
               f"{res[arm]['cut_em']:.3f}, identity {res[arm]['cut_identity']:.3f}   [{time.time() - t0:.0f} s]", flush=True)
