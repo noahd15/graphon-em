@@ -137,8 +137,8 @@ to where the bound is loose, caught by rerunning with more restarts.
 On five-block and ring $d(t)=\int_0^1W(t,s)\,ds$ is constant, so degree ordering is a random permutation. The
 likelihood uses the full adjacency row, separating blocks once $n(p_{\mathrm{in}}-p_{\mathrm{out}})^2/\bar p$ is large. With a multimodal posterior (within a block, rotations of the ring) the argmax picks modes independently per
 node, so soft should beat hard; preliminary runs at the true $W$ agree ($e$ for soft EM, hard
-EM, spectral: 0.09, 0.16, 0.65 on five-block; 0.52, 0.69, 0.80 on ring), and on the power law EM does not beat degree
-(0.31 vs.\ 0.25). H2 follows from the cut norm's weakness: swapping a few nodes moves $\hat W(R)$ by $O(1/n)$ in cut
+EM, spectral: 0.30, 0.46, 0.88 on five-block; 0.66, 0.86, 0.92 on ring), and on the power law EM only ties degree
+(0.31 vs.\ 0.32). H2 follows from the cut norm's weakness: swapping a few nodes moves $\hat W(R)$ by $O(1/n)$ in cut
 norm but changes rows of $\hat P$, a flat direction (true positions: cut gap 0.18; fitted $R$: 0.02--0.08).
 
 \textbf{If H1 holds:} the likelihood identifies position beyond degree, justifying inferred positions over degree
