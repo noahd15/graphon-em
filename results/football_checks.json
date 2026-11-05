@@ -1,0 +1,246 @@
+{
+ "seasons": [
+  {
+   "year": 2014,
+   "teams": 128,
+   "edges": 719,
+   "games": 721,
+   "repeat_pairs": 2,
+   "dropped_non_fbs_games": 108,
+   "not_completed": 0,
+   "mean_degree": 11.234375,
+   "degree_sd": 0.5679688219234973,
+   "degree_cv": 0.05055633463574941,
+   "degree_min": 9,
+   "degree_max": 13,
+   "frac_games_within_conference": 0.7115117891816921,
+   "frac_games_with_independent": 0.05825242718446602,
+   "frac_edges_within_conference": 0.7107093184979137,
+   "conferences": 10,
+   "independents": 4,
+   "conference_sizes": {
+    "ACC": 14,
+    "American Athletic": 11,
+    "Big 12": 10,
+    "Big Ten": 14,
+    "Conference USA": 13,
+    "FBS Independents": 4,
+    "Mid-American": 13,
+    "Mountain West": 12,
+    "Pac-12": 12,
+    "SEC": 14,
+    "Sun Belt": 11
+   },
+   "components": 1
+  },
+  {
+   "year": 2015,
+   "teams": 128,
+   "edges": 723,
+   "games": 724,
+   "repeat_pairs": 1,
+   "dropped_non_fbs_games": 105,
+   "not_completed": 0,
+   "mean_degree": 11.296875,
+   "degree_sd": 0.5662332370500318,
+   "degree_cv": 0.05012299747054223,
+   "degree_min": 10,
+   "degree_max": 13,
+   "frac_games_within_conference": 0.7168508287292817,
+   "frac_games_with_independent": 0.04558011049723757,
+   "frac_edges_within_conference": 0.7164591977869986,
+   "conferences": 10,
+   "independents": 3,
+   "conference_sizes": {
+    "ACC": 14,
+    "American Athletic": 12,
+    "Big 12": 10,
+    "Big Ten": 14,
+    "Conference USA": 13,
+    "FBS Independents": 3,
+    "Mid-American": 13,
+    "Mountain West": 12,
+    "Pac-12": 12,
+    "SEC": 14,
+    "Sun Belt": 11
+   },
+   "components": 1
+  },
+  {
+   "year": 2016,
+   "teams": 128,
+   "edges": 717,
+   "games": 719,
+   "repeat_pairs": 2,
+   "dropped_non_fbs_games": 113,
+   "not_completed": 0,
+   "mean_degree": 11.203125,
+   "degree_sd": 0.5228536929696189,
+   "degree_cv": 0.046670343584456916,
+   "degree_min": 10,
+   "degree_max": 13,
+   "frac_games_within_conference": 0.7260083449235049,
+   "frac_games_with_independent": 0.0584144645340751,
+   "frac_edges_within_conference": 0.7252440725244073,
+   "conferences": 10,
+   "independents": 4,
+   "conference_sizes": {
+    "ACC": 14,
+    "American Athletic": 12,
+    "Big 12": 10,
+    "Big Ten": 14,
+    "Conference USA": 13,
+    "FBS Independents": 4,
+    "Mid-American": 12,
+    "Mountain West": 12,
+    "Pac-12": 12,
+    "SEC": 14,
+    "Sun Belt": 11
+   },
+   "components": 1
+  },
+  {
+   "year": 2017,
+   "teams": 130,
+   "edges": 729,
+   "games": 736,
+   "repeat_pairs": 7,
+   "dropped_non_fbs_games": 98,
+   "not_completed": 0,
+   "mean_degree": 11.215384615384615,
+   "degree_sd": 0.5566318336307143,
+   "degree_cv": 0.04963109627708701,
+   "degree_min": 10,
+   "degree_max": 13,
+   "frac_games_within_conference": 0.7214673913043478,
+   "frac_games_with_independent": 0.06114130434782609,
+   "frac_edges_within_conference": 0.7187928669410151,
+   "conferences": 10,
+   "independents": 4,
+   "conference_sizes": {
+    "ACC": 14,
+    "American Athletic": 12,
+    "Big 12": 10,
+    "Big Ten": 14,
+    "Conference USA": 14,
+    "FBS Independents": 4,
+    "Mid-American": 12,
+    "Mountain West": 12,
+    "Pac-12": 12,
+    "SEC": 14,
+    "Sun Belt": 12
+   },
+   "components": 1
+  },
+  {
+   "year": 2018,
+   "teams": 130,
+   "edges": 726,
+   "games": 733,
+   "repeat_pairs": 7,
+   "dropped_non_fbs_games": 112,
+   "not_completed": 0,
+   "mean_degree": 11.169230769230769,
+   "degree_sd": 0.5989456050474076,
+   "degree_cv": 0.05362460651250894,
+   "degree_min": 9,
+   "degree_max": 13,
+   "frac_games_within_conference": 0.7148703956343793,
+   "frac_games_with_independent": 0.08049113233287858,
+   "frac_edges_within_conference": 0.7134986225895317,
+   "conferences": 10,
+   "independents": 6,
+   "conference_sizes": {
+    "ACC": 14,
+    "American Athletic": 12,
+    "Big 12": 10,
+    "Big Ten": 14,
+    "Conference USA": 14,
+    "FBS Independents": 6,
+    "Mid-American": 12,
+    "Mountain West": 12,
+    "Pac-12": 12,
+    "SEC": 14,
+    "Sun Belt": 10
+   },
+   "components": 1
+  },
+  {
+   "year": 2019,
+   "teams": 130,
+   "edges": 728,
+   "games": 734,
+   "repeat_pairs": 6,
+   "dropped_non_fbs_games": 114,
+   "not_completed": 0,
+   "mean_degree": 11.2,
+   "degree_sd": 0.5193914148890653,
+   "degree_cv": 0.04637423347223797,
+   "degree_min": 9,
+   "degree_max": 12,
+   "frac_games_within_conference": 0.715258855585831,
+   "frac_games_with_independent": 0.08174386920980926,
+   "frac_edges_within_conference": 0.7142857142857143,
+   "conferences": 10,
+   "independents": 6,
+   "conference_sizes": {
+    "ACC": 14,
+    "American Athletic": 12,
+    "Big 12": 10,
+    "Big Ten": 14,
+    "Conference USA": 14,
+    "FBS Independents": 6,
+    "Mid-American": 12,
+    "Mountain West": 12,
+    "Pac-12": 12,
+    "SEC": 14,
+    "Sun Belt": 10
+   },
+   "components": 1
+  }
+ ],
+ "changes": {
+  "2014->2015": {
+   "joined_fbs": [
+    "Charlotte (Conference USA)"
+   ],
+   "left_fbs": [
+    "UAB (Conference USA)"
+   ],
+   "switched": [
+    "Navy: FBS Independents -> American Athletic"
+   ]
+  },
+  "2015->2016": {
+   "joined_fbs": [],
+   "left_fbs": [],
+   "switched": [
+    "Massachusetts: Mid-American -> FBS Independents"
+   ]
+  },
+  "2016->2017": {
+   "joined_fbs": [
+    "Coastal Carolina (Sun Belt)",
+    "UAB (Conference USA)"
+   ],
+   "left_fbs": [],
+   "switched": []
+  },
+  "2017->2018": {
+   "joined_fbs": [
+    "Liberty (FBS Independents)"
+   ],
+   "left_fbs": [
+    "Idaho (Sun Belt)"
+   ],
+   "switched": [
+    "New Mexico State: Sun Belt -> FBS Independents"
+   ]
+  },
+  "2018->2019": {
+   "joined_fbs": [],
+   "left_fbs": [],
+   "switched": []
+  }
+ }
+}

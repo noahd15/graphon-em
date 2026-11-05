@@ -1,0 +1,122 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+/array/dahlenw/miniconda3/envs/digress/lib/python3.10/site-packages/sklearn/base.py:1365: ConvergenceWarning: Number of distinct clusters (9) found smaller than n_clusters (10). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+/array/dahlenw/miniconda3/envs/digress/lib/python3.10/site-packages/sklearn/base.py:1365: ConvergenceWarning: Number of distinct clusters (9) found smaller than n_clusters (10). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+layout (train seasons 2014, 2015, 2016): ACC [0.000, 0.109), American Athletic [0.109, 0.201), Big 12 [0.201, 0.279), Big Ten [0.279, 0.388), Conference USA [0.388, 0.490), FBS Independents [0.490, 0.518), Mid-American [0.518, 0.617), Mountain West [0.617, 0.711), Pac-12 [0.711, 0.805), SEC [0.805, 0.914), Sun Belt [0.914, 1.000)
+
+M 32: cells per label {'ACC': 4, 'American Athletic': 3, 'Big 12': 2, 'Big Ten': 4, 'Conference USA': 3, 'FBS Independents': 1, 'Mid-American': 3, 'Mountain West': 3, 'Pac-12': 2, 'SEC': 4, 'Sun Belt': 3}; oracle W within-label spread 0.0e+00; within-conference W 0.241-0.937 (independents 0.241), mean between 0.0390
+  2017:
+    block truth   [80 passes, last delta 0e+00]
+      start obj -0.1965 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.1954 own 1.000 (min 1.000; independents 0.401) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.1954 own 1.000 (min 1.000; independents 0.401) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 2e-13]
+      start obj -0.3199 own 0.636 (min 0.349; independents 0.247) argmax 0.873 ARI argmax/1d/rows 0.751/0.821/0.815
+      after_ITERS obj -0.1954 own 1.000 (min 1.000; independents 0.401) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.1954 own 1.000 (min 1.000; independents 0.401) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [80 passes, last delta 2e-12]
+      after_ITERS obj -0.2184 own 0.056 (min 0.000; independents 0.426) argmax 0.056 ARI argmax/1d/rows 0.827/0.830/0.827
+      end obj -0.2184 own 0.056 (min 0.000; independents 0.426) argmax 0.056 ARI argmax/1d/rows 0.827/0.830/0.827
+  2018:
+    block truth   [80 passes, last delta 1e-07]
+      start obj -0.1956 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.1949 own 1.000 (min 1.000; independents 0.552) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.1949 own 1.000 (min 1.000; independents 0.552) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 2e-08]
+      start obj -0.3194 own 0.634 (min 0.349; independents 0.247) argmax 0.871 ARI argmax/1d/rows 0.745/0.819/0.874
+      after_ITERS obj -0.1949 own 1.000 (min 1.000; independents 0.552) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.1949 own 1.000 (min 1.000; independents 0.552) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [80 passes, last delta 2e-07]
+      after_ITERS obj -0.2114 own 0.081 (min 0.000; independents 0.236) argmax 0.081 ARI argmax/1d/rows 0.883/0.884/0.884
+      end obj -0.2114 own 0.081 (min 0.000; independents 0.236) argmax 0.081 ARI argmax/1d/rows 0.883/0.884/0.884
+  2019:
+    block truth   [80 passes, last delta 0e+00]
+      start obj -0.1957 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.1956 own 1.000 (min 1.000; independents 0.821) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.1956 own 1.000 (min 1.000; independents 0.821) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 4e-13]
+      start obj -0.3201 own 0.634 (min 0.349; independents 0.247) argmax 0.871 ARI argmax/1d/rows 0.745/0.819/0.803
+      after_ITERS obj -0.1956 own 1.000 (min 1.000; independents 0.821) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.1956 own 1.000 (min 1.000; independents 0.821) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [80 passes, last delta 5e-07]
+      after_ITERS obj -0.2118 own 0.419 (min 0.000; independents 0.166) argmax 0.419 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2118 own 0.419 (min 0.000; independents 0.166) argmax 0.419 ARI argmax/1d/rows 1.000/1.000/1.000
+
+M 64: cells per label {'ACC': 7, 'American Athletic': 6, 'Big 12': 5, 'Big Ten': 7, 'Conference USA': 6, 'FBS Independents': 2, 'Mid-American': 6, 'Mountain West': 6, 'Pac-12': 6, 'SEC': 7, 'Sun Belt': 6}; oracle W within-label spread 0.0e+00; within-conference W 0.195-0.712 (independents 0.195), mean between 0.0500
+  2017:
+    block truth   [80 passes, last delta 0e+00]
+      start obj -0.2077 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.2059 own 1.000 (min 1.000; independents 0.200) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2059 own 1.000 (min 1.000; independents 0.200) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 1e-13]
+      start obj -0.3001 own 0.636 (min 0.459; independents 0.246) argmax 0.960 ARI argmax/1d/rows 0.913/0.803/0.863
+      after_ITERS obj -0.2059 own 1.000 (min 1.000; independents 0.200) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2059 own 1.000 (min 1.000; independents 0.200) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from fiedler) [80 passes, last delta 4e-12]
+      after_ITERS obj -0.2218 own 0.000 (min 0.000; independents 0.188) argmax 0.000 ARI argmax/1d/rows 0.822/0.822/0.822
+      end obj -0.2218 own 0.000 (min 0.000; independents 0.188) argmax 0.000 ARI argmax/1d/rows 0.822/0.822/0.822
+  2018:
+    block truth   [120 passes, last delta 4e-07]
+      start obj -0.2074 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.2059 own 1.000 (min 1.000; independents 0.318) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2059 own 1.000 (min 1.000; independents 0.318) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [120 passes, last delta 4e-07]
+      start obj -0.2997 own 0.635 (min 0.459; independents 0.246) argmax 0.960 ARI argmax/1d/rows 0.910/0.801/0.874
+      after_ITERS obj -0.2059 own 1.000 (min 1.000; independents 0.318) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2059 own 1.000 (min 1.000; independents 0.318) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [240 passes, last delta 2e-07]
+      after_ITERS obj -0.2130 own 0.081 (min 0.000; independents 0.198) argmax 0.081 ARI argmax/1d/rows 0.910/0.910/0.910
+      end obj -0.2130 own 0.081 (min 0.000; independents 0.202) argmax 0.081 ARI argmax/1d/rows 0.910/0.910/0.910
+  2019:
+    block truth   [80 passes, last delta 2e-07]
+      start obj -0.2075 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.2067 own 1.000 (min 1.000; independents 0.459) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2067 own 1.000 (min 1.000; independents 0.459) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 3e-07]
+      start obj -0.3003 own 0.635 (min 0.459; independents 0.246) argmax 0.960 ARI argmax/1d/rows 0.910/0.801/0.803
+      after_ITERS obj -0.2067 own 1.000 (min 1.000; independents 0.459) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2067 own 1.000 (min 1.000; independents 0.459) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [120 passes, last delta 1e-07]
+      after_ITERS obj -0.2180 own 0.516 (min 0.000; independents 0.403) argmax 0.516 ARI argmax/1d/rows 0.890/0.890/0.890
+      end obj -0.2180 own 0.516 (min 0.000; independents 0.403) argmax 0.516 ARI argmax/1d/rows 0.890/0.890/0.890
+
+M 128: cells per label {'ACC': 14, 'American Athletic': 12, 'Big 12': 10, 'Big Ten': 14, 'Conference USA': 13, 'FBS Independents': 3, 'Mid-American': 13, 'Mountain West': 12, 'Pac-12': 12, 'SEC': 14, 'Sun Belt': 11}; oracle W within-label spread 0.0e+00; within-conference W 0.160-0.408 (independents 0.160), mean between 0.0682
+  2017:
+    block truth   [80 passes, last delta 0e+00]
+      start obj -0.2434 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.2411 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2411 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 6e-14]
+      start obj -0.2926 own 0.639 (min 0.463; independents 0.185) argmax 0.992 ARI argmax/1d/rows 0.981/0.803/0.863
+      after_ITERS obj -0.2411 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2411 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [80 passes, last delta 2e-13]
+      after_ITERS obj -0.2449 own 0.135 (min 0.000; independents 0.009) argmax 0.135 ARI argmax/1d/rows 0.903/0.903/0.903
+      end obj -0.2449 own 0.135 (min 0.000; independents 0.009) argmax 0.135 ARI argmax/1d/rows 0.903/0.903/0.903
+  2018:
+    block truth   [120 passes, last delta 3e-07]
+      start obj -0.2434 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.2407 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2407 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [120 passes, last delta 4e-07]
+      start obj -0.2921 own 0.638 (min 0.463; independents 0.185) argmax 0.992 ARI argmax/1d/rows 0.982/0.761/0.874
+      after_ITERS obj -0.2407 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2407 own 1.000 (min 1.000; independents 0.021) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from fiedler) [120 passes, last delta 2e-07]
+      after_ITERS obj -0.2415 own 0.000 (min 0.000; independents 0.018) argmax 0.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2415 own 0.000 (min 0.000; independents 0.018) argmax 0.000 ARI argmax/1d/rows 1.000/1.000/1.000
+  2019:
+    block truth   [120 passes, last delta 3e-07]
+      start obj -0.2436 own 1.000 (min 1.000; independents 1.000) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      after_ITERS obj -0.2413 own 1.000 (min 1.000; independents 0.036) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2413 own 1.000 (min 1.000; independents 0.036) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    point truth   [80 passes, last delta 1e-06]
+      start obj -0.2926 own 0.638 (min 0.463; independents 0.185) argmax 0.992 ARI argmax/1d/rows 0.982/0.761/0.813
+      after_ITERS obj -0.2413 own 1.000 (min 1.000; independents 0.036) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2413 own 1.000 (min 1.000; independents 0.036) argmax 1.000 ARI argmax/1d/rows 1.000/1.000/1.000
+    protocol pick (from angular) [120 passes, last delta 1e-07]
+      after_ITERS obj -0.2421 own 0.516 (min 0.000; independents 0.024) argmax 0.516 ARI argmax/1d/rows 1.000/1.000/1.000
+      end obj -0.2421 own 0.516 (min 0.000; independents 0.024) argmax 0.516 ARI argmax/1d/rows 1.000/1.000/1.000
+
+7 s
