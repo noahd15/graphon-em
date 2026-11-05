@@ -1,0 +1,170 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+bucket 100-149 (173 graphs), seed 0: M 128, 86 train / 87 test, learned-W start angular, fit 5 s, bucket 15 s  [16 s]
+bucket 100-149 (173 graphs), seed 1: M 128, 86 train / 87 test, learned-W start angular, fit 5 s, bucket 15 s  [31 s]
+bucket 100-149 (173 graphs), seed 2: M 128, 86 train / 87 test, learned-W start angular, fit 5 s, bucket 14 s  [46 s]
+bucket 100-149: 3 seeds; e vs P_oracle (pooled over the seed's test graphs), |Spearman| and hidden-pair AUC (means over test graphs)
+  learned W: fiedler rank                  e 1.554 (0.031)   |rho| 0.168 (0.002)   AUC 0.768 (0.004)
+  learned W: soft EM from fiedler          e 1.335 (0.024)   |rho| 0.167 (0.002)   AUC 0.900 (0.003)
+  learned W: hard EM from fiedler          e 1.445 (0.031)   |rho| 0.167 (0.002)   AUC 0.868 (0.007)
+  learned W: degree rank                   e 1.654 (0.027)   |rho| 0.196 (0.012)   AUC 0.527 (0.003)
+  learned W: soft EM from degree           e 1.377 (0.030)   |rho| 0.161 (0.016)   AUC 0.848 (0.004)
+  learned W: hard EM from degree           e 1.497 (0.038)   |rho| 0.143 (0.008)   AUC 0.794 (0.006)
+  learned W: angular rank                  e 1.459 (0.030)   |rho| 0.165 (0.017)   AUC 0.852 (0.007)
+  learned W: soft EM from angular          e 1.326 (0.028)   |rho| 0.169 (0.024)   AUC 0.914 (0.001)
+  learned W: hard EM from angular          e 1.426 (0.030)   |rho| 0.166 (0.019)   AUC 0.893 (0.004)
+  learned W: soft EM                       e 1.325 (0.026)   |rho| 0.172 (0.020)   AUC 0.916 (0.002)
+  learned W: hard EM                       e 1.425 (0.031)   |rho| 0.167 (0.022)   AUC 0.894 (0.003)
+  learned W: uniform r                     e 0.882 (0.001)   |rho| nan (nan)   AUC 0.501 (0.002)
+  learned W: random permutation            e 1.663 (0.027)   |rho| 0.078 (0.005)   AUC 0.508 (0.003)
+  learned W: soft EM from truth (diagnostic) e 1.327 (0.029)   |rho| 0.600 (0.008)   AUC 0.853 (0.002)
+  oracle W: fiedler rank                   e 1.164 (0.002)   |rho| 0.168 (0.002)   AUC 0.704 (0.012)
+  oracle W: soft EM from fiedler           e 1.010 (0.003)   |rho| 0.170 (0.001)   AUC 0.900 (0.002)
+  oracle W: hard EM from fiedler           e 1.142 (0.003)   |rho| 0.166 (0.003)   AUC 0.826 (0.005)
+  oracle W: degree rank                    e 1.239 (0.001)   |rho| 0.196 (0.012)   AUC 0.542 (0.008)
+  oracle W: soft EM from degree            e 1.050 (0.003)   |rho| 0.169 (0.017)   AUC 0.875 (0.004)
+  oracle W: hard EM from degree            e 1.190 (0.005)   |rho| 0.154 (0.009)   AUC 0.774 (0.008)
+  oracle W: angular rank                   e 1.086 (0.006)   |rho| 0.165 (0.017)   AUC 0.795 (0.010)
+  oracle W: soft EM from angular           e 0.995 (0.005)   |rho| 0.166 (0.016)   AUC 0.901 (0.006)
+  oracle W: hard EM from angular           e 1.106 (0.004)   |rho| 0.165 (0.016)   AUC 0.830 (0.007)
+  oracle W: soft EM                        e 1.008 (0.003)   |rho| 0.172 (0.007)   AUC 0.901 (0.004)
+  oracle W: hard EM                        e 1.112 (0.005)   |rho| 0.166 (0.027)   AUC 0.834 (0.006)
+  oracle W: uniform r                      e 0.882 (0.000)   |rho| nan (nan)   AUC 0.500 (0.002)
+  oracle W: random permutation             e 1.246 (0.001)   |rho| 0.078 (0.005)   AUC 0.504 (0.006)
+  oracle W: true positions                 e 0.000 (0.000)   |rho| 1.000 (0.000)   AUC 0.744 (0.007)
+  oracle W: soft EM from truth (diagnostic) e 0.999 (0.003)   |rho| 0.596 (0.001)   AUC 0.866 (0.005)
+  degree product (no W)                    e nan (nan)   |rho| nan (nan)   AUC 0.409 (0.008)
+  learned W objective (1) per observed pair: soft EM -0.1352, soft EM from truth -0.1509; truth start higher on 0% of test graphs
+  oracle W objective (1) per observed pair: soft EM -0.1498, soft EM from truth -0.1537; truth start higher on 1% of test graphs
+  H1 learned W e         learned W: soft EM - learned W: hard EM = -0.0992  95% [-0.1143, -0.0842]  holds True
+  H1 learned W rho       learned W: soft EM - learned W: degree rank = -0.0245  95% [-0.0938, +0.0448]  holds False
+  H1 learned W auc       learned W: soft EM - learned W: hard EM = +0.0219  95% [+0.0180, +0.0258]  holds True
+  H1 oracle W e          oracle W: soft EM - oracle W: angular rank = -0.0779  95% [-0.0988, -0.0570]  holds True
+  H1 oracle W rho        oracle W: soft EM - oracle W: degree rank = -0.0243  95% [-0.0597, +0.0111]  holds False
+  H1 oracle W auc        oracle W: soft EM - oracle W: hard EM = +0.0671  95% [+0.0533, +0.0810]  holds True
+bucket 150-224 (228 graphs), seed 0: M 192, 114 train / 114 test, learned-W start angular, fit 12 s, bucket 31 s  [78 s]
+bucket 150-224 (228 graphs), seed 1: M 192, 114 train / 114 test, learned-W start angular, fit 12 s, bucket 31 s  [109 s]
+bucket 150-224 (228 graphs), seed 2: M 192, 114 train / 114 test, learned-W start angular, fit 12 s, bucket 31 s  [141 s]
+bucket 150-224: 3 seeds; e vs P_oracle (pooled over the seed's test graphs), |Spearman| and hidden-pair AUC (means over test graphs)
+  learned W: fiedler rank                  e 1.595 (0.012)   |rho| 0.135 (0.009)   AUC 0.778 (0.001)
+  learned W: soft EM from fiedler          e 1.358 (0.008)   |rho| 0.135 (0.010)   AUC 0.914 (0.001)
+  learned W: hard EM from fiedler          e 1.461 (0.016)   |rho| 0.134 (0.007)   AUC 0.886 (0.004)
+  learned W: degree rank                   e 1.683 (0.012)   |rho| 0.203 (0.003)   AUC 0.536 (0.001)
+  learned W: soft EM from degree           e 1.384 (0.017)   |rho| 0.143 (0.012)   AUC 0.862 (0.003)
+  learned W: hard EM from degree           e 1.510 (0.022)   |rho| 0.145 (0.007)   AUC 0.807 (0.006)
+  learned W: angular rank                  e 1.496 (0.010)   |rho| 0.119 (0.012)   AUC 0.864 (0.004)
+  learned W: soft EM from angular          e 1.347 (0.010)   |rho| 0.122 (0.008)   AUC 0.926 (0.001)
+  learned W: hard EM from angular          e 1.448 (0.016)   |rho| 0.119 (0.010)   AUC 0.906 (0.002)
+  learned W: soft EM                       e 1.348 (0.009)   |rho| 0.128 (0.007)   AUC 0.926 (0.001)
+  learned W: hard EM                       e 1.447 (0.016)   |rho| 0.120 (0.012)   AUC 0.906 (0.003)
+  learned W: uniform r                     e 0.914 (0.000)   |rho| nan (nan)   AUC 0.500 (0.001)
+  learned W: random permutation            e 1.689 (0.012)   |rho| 0.055 (0.004)   AUC 0.503 (0.007)
+  learned W: soft EM from truth (diagnostic) e 1.341 (0.012)   |rho| 0.597 (0.007)   AUC 0.865 (0.003)
+  oracle W: fiedler rank                   e 1.221 (0.001)   |rho| 0.135 (0.009)   AUC 0.698 (0.002)
+  oracle W: soft EM from fiedler           e 1.060 (0.005)   |rho| 0.133 (0.008)   AUC 0.916 (0.002)
+  oracle W: hard EM from fiedler           e 1.186 (0.003)   |rho| 0.130 (0.006)   AUC 0.835 (0.007)
+  oracle W: degree rank                    e 1.288 (0.001)   |rho| 0.203 (0.003)   AUC 0.554 (0.004)
+  oracle W: soft EM from degree            e 1.106 (0.004)   |rho| 0.146 (0.003)   AUC 0.892 (0.001)
+  oracle W: hard EM from degree            e 1.236 (0.007)   |rho| 0.140 (0.007)   AUC 0.777 (0.009)
+  oracle W: angular rank                   e 1.138 (0.001)   |rho| 0.119 (0.012)   AUC 0.791 (0.007)
+  oracle W: soft EM from angular           e 1.043 (0.003)   |rho| 0.121 (0.014)   AUC 0.913 (0.001)
+  oracle W: hard EM from angular           e 1.150 (0.005)   |rho| 0.122 (0.010)   AUC 0.843 (0.001)
+  oracle W: soft EM                        e 1.053 (0.004)   |rho| 0.131 (0.009)   AUC 0.914 (0.002)
+  oracle W: hard EM                        e 1.154 (0.005)   |rho| 0.122 (0.009)   AUC 0.845 (0.003)
+  oracle W: uniform r                      e 0.914 (0.001)   |rho| nan (nan)   AUC 0.500 (0.001)
+  oracle W: random permutation             e 1.292 (0.001)   |rho| 0.055 (0.004)   AUC 0.503 (0.004)
+  oracle W: true positions                 e 0.000 (0.000)   |rho| 1.000 (0.000)   AUC 0.749 (0.004)
+  oracle W: soft EM from truth (diagnostic) e 1.054 (0.006)   |rho| 0.596 (0.007)   AUC 0.884 (0.003)
+  degree product (no W)                    e nan (nan)   |rho| nan (nan)   AUC 0.401 (0.004)
+  learned W objective (1) per observed pair: soft EM -0.0974, soft EM from truth -0.1097; truth start higher on 0% of test graphs
+  oracle W objective (1) per observed pair: soft EM -0.1074, soft EM from truth -0.1105; truth start higher on 1% of test graphs
+  H1 learned W e         learned W: soft EM - learned W: hard EM = -0.0997  95% [-0.1172, -0.0823]  holds True
+  H1 learned W rho       learned W: soft EM - learned W: degree rank = -0.0749  95% [-0.0933, -0.0565]  holds False
+  H1 learned W auc       learned W: soft EM - learned W: hard EM = +0.0199  95% [+0.0129, +0.0268]  holds True
+  H1 oracle W e          oracle W: soft EM - oracle W: angular rank = -0.0853  95% [-0.0967, -0.0739]  holds True
+  H1 oracle W rho        oracle W: soft EM - oracle W: degree rank = -0.0713  95% [-0.0944, -0.0483]  holds False
+  H1 oracle W auc        oracle W: soft EM - oracle W: hard EM = +0.0689  95% [+0.0673, +0.0705]  holds True
+bucket 225-337 (296 graphs), seed 0: M 288, 148 train / 148 test, learned-W start angular, fit 29 s, bucket 73 s  [215 s]
+bucket 225-337 (296 graphs), seed 1: M 288, 148 train / 148 test, learned-W start angular, fit 29 s, bucket 73 s  [289 s]
+bucket 225-337 (296 graphs), seed 2: M 288, 148 train / 148 test, learned-W start angular, fit 29 s, bucket 73 s  [364 s]
+bucket 225-337: 3 seeds; e vs P_oracle (pooled over the seed's test graphs), |Spearman| and hidden-pair AUC (means over test graphs)
+  learned W: fiedler rank                  e 1.556 (0.009)   |rho| 0.113 (0.003)   AUC 0.800 (0.005)
+  learned W: soft EM from fiedler          e 1.311 (0.005)   |rho| 0.111 (0.004)   AUC 0.924 (0.002)
+  learned W: hard EM from fiedler          e 1.418 (0.006)   |rho| 0.111 (0.004)   AUC 0.897 (0.002)
+  learned W: degree rank                   e 1.629 (0.008)   |rho| 0.193 (0.009)   AUC 0.533 (0.004)
+  learned W: soft EM from degree           e 1.354 (0.008)   |rho| 0.129 (0.006)   AUC 0.862 (0.002)
+  learned W: hard EM from degree           e 1.482 (0.009)   |rho| 0.120 (0.005)   AUC 0.809 (0.002)
+  learned W: angular rank                  e 1.464 (0.010)   |rho| 0.097 (0.005)   AUC 0.873 (0.003)
+  learned W: soft EM from angular          e 1.306 (0.006)   |rho| 0.100 (0.007)   AUC 0.933 (0.002)
+  learned W: hard EM from angular          e 1.406 (0.008)   |rho| 0.099 (0.005)   AUC 0.912 (0.002)
+  learned W: soft EM                       e 1.305 (0.005)   |rho| 0.101 (0.006)   AUC 0.935 (0.002)
+  learned W: hard EM                       e 1.405 (0.008)   |rho| 0.099 (0.006)   AUC 0.914 (0.002)
+  learned W: uniform r                     e 0.942 (0.000)   |rho| nan (nan)   AUC 0.500 (0.000)
+  learned W: random permutation            e 1.635 (0.009)   |rho| 0.045 (0.004)   AUC 0.501 (0.004)
+  learned W: soft EM from truth (diagnostic) e 1.307 (0.008)   |rho| 0.597 (0.010)   AUC 0.864 (0.002)
+  oracle W: fiedler rank                   e 1.272 (0.002)   |rho| 0.113 (0.003)   AUC 0.683 (0.002)
+  oracle W: soft EM from fiedler           e 1.102 (0.002)   |rho| 0.110 (0.002)   AUC 0.921 (0.001)
+  oracle W: hard EM from fiedler           e 1.230 (0.004)   |rho| 0.110 (0.004)   AUC 0.839 (0.001)
+  oracle W: degree rank                    e 1.328 (0.001)   |rho| 0.193 (0.009)   AUC 0.553 (0.002)
+  oracle W: soft EM from degree            e 1.138 (0.006)   |rho| 0.114 (0.002)   AUC 0.906 (0.001)
+  oracle W: hard EM from degree            e 1.280 (0.001)   |rho| 0.126 (0.004)   AUC 0.788 (0.002)
+  oracle W: angular rank                   e 1.196 (0.002)   |rho| 0.097 (0.005)   AUC 0.771 (0.004)
+  oracle W: soft EM from angular           e 1.084 (0.001)   |rho| 0.101 (0.006)   AUC 0.919 (0.001)
+  oracle W: hard EM from angular           e 1.193 (0.004)   |rho| 0.100 (0.005)   AUC 0.847 (0.001)
+  oracle W: soft EM                        e 1.092 (0.001)   |rho| 0.106 (0.005)   AUC 0.921 (0.003)
+  oracle W: hard EM                        e 1.194 (0.004)   |rho| 0.100 (0.007)   AUC 0.850 (0.001)
+  oracle W: uniform r                      e 0.942 (0.000)   |rho| nan (nan)   AUC 0.500 (0.000)
+  oracle W: random permutation             e 1.331 (0.001)   |rho| 0.045 (0.004)   AUC 0.501 (0.003)
+  oracle W: true positions                 e 0.000 (0.000)   |rho| 1.000 (0.000)   AUC 0.742 (0.003)
+  oracle W: soft EM from truth (diagnostic) e 1.098 (0.002)   |rho| 0.551 (0.006)   AUC 0.893 (0.000)
+  degree product (no W)                    e nan (nan)   |rho| nan (nan)   AUC 0.407 (0.002)
+  learned W objective (1) per observed pair: soft EM -0.0711, soft EM from truth -0.0804; truth start higher on 0% of test graphs
+  oracle W objective (1) per observed pair: soft EM -0.0772, soft EM from truth -0.0790; truth start higher on 1% of test graphs
+  H1 learned W e         learned W: soft EM - learned W: hard EM = -0.0998  95% [-0.1076, -0.0919]  holds True
+  H1 learned W rho       learned W: soft EM - learned W: degree rank = -0.0917  95% [-0.1271, -0.0564]  holds False
+  H1 learned W auc       learned W: soft EM - learned W: hard EM = +0.0210  95% [+0.0190, +0.0230]  holds True
+  H1 oracle W e          oracle W: soft EM - oracle W: hard EM = -0.1022  95% [-0.1084, -0.0961]  holds True
+  H1 oracle W rho        oracle W: soft EM - oracle W: degree rank = -0.0870  95% [-0.1181, -0.0559]  holds False
+  H1 oracle W auc        oracle W: soft EM - oracle W: hard EM = +0.0709  95% [+0.0630, +0.0789]  holds True
+bucket 338-506 (225 graphs), seed 0: M 384, 112 train / 113 test, learned-W start angular, fit 40 s, bucket 97 s  [462 s]
+bucket 338-506 (225 graphs), seed 1: M 384, 112 train / 113 test, learned-W start angular, fit 40 s, bucket 97 s  [560 s]
+bucket 338-506 (225 graphs), seed 2: M 384, 112 train / 113 test, learned-W start angular, fit 40 s, bucket 97 s  [658 s]
+bucket 338-506: 3 seeds; e vs P_oracle (pooled over the seed's test graphs), |Spearman| and hidden-pair AUC (means over test graphs)
+  learned W: fiedler rank                  e 1.510 (0.010)   |rho| 0.080 (0.001)   AUC 0.808 (0.005)
+  learned W: soft EM from fiedler          e 1.280 (0.006)   |rho| 0.078 (0.001)   AUC 0.932 (0.002)
+  learned W: hard EM from fiedler          e 1.377 (0.011)   |rho| 0.076 (0.002)   AUC 0.907 (0.003)
+  learned W: degree rank                   e 1.572 (0.010)   |rho| 0.184 (0.004)   AUC 0.538 (0.004)
+  learned W: soft EM from degree           e 1.324 (0.011)   |rho| 0.116 (0.008)   AUC 0.865 (0.003)
+  learned W: hard EM from degree           e 1.444 (0.016)   |rho| 0.105 (0.006)   AUC 0.813 (0.004)
+  learned W: angular rank                  e 1.428 (0.016)   |rho| 0.083 (0.006)   AUC 0.885 (0.010)
+  learned W: soft EM from angular          e 1.281 (0.006)   |rho| 0.083 (0.007)   AUC 0.940 (0.004)
+  learned W: hard EM from angular          e 1.375 (0.010)   |rho| 0.082 (0.007)   AUC 0.923 (0.005)
+  learned W: soft EM                       e 1.279 (0.006)   |rho| 0.084 (0.005)   AUC 0.943 (0.003)
+  learned W: hard EM                       e 1.373 (0.009)   |rho| 0.083 (0.006)   AUC 0.926 (0.004)
+  learned W: uniform r                     e 0.957 (0.000)   |rho| nan (nan)   AUC 0.500 (0.000)
+  learned W: random permutation            e 1.576 (0.011)   |rho| 0.037 (0.002)   AUC 0.500 (0.003)
+  learned W: soft EM from truth (diagnostic) e 1.287 (0.012)   |rho| 0.590 (0.005)   AUC 0.861 (0.003)
+  oracle W: fiedler rank                   e 1.305 (0.001)   |rho| 0.080 (0.001)   AUC 0.641 (0.002)
+  oracle W: soft EM from fiedler           e 1.150 (0.002)   |rho| 0.079 (0.002)   AUC 0.927 (0.003)
+  oracle W: hard EM from fiedler           e 1.269 (0.001)   |rho| 0.078 (0.001)   AUC 0.836 (0.006)
+  oracle W: degree rank                    e 1.350 (0.001)   |rho| 0.184 (0.004)   AUC 0.547 (0.001)
+  oracle W: soft EM from degree            e 1.165 (0.003)   |rho| 0.085 (0.003)   AUC 0.915 (0.002)
+  oracle W: hard EM from degree            e 1.312 (0.002)   |rho| 0.108 (0.005)   AUC 0.799 (0.002)
+  oracle W: angular rank                   e 1.238 (0.007)   |rho| 0.083 (0.006)   AUC 0.738 (0.016)
+  oracle W: soft EM from angular           e 1.131 (0.005)   |rho| 0.083 (0.005)   AUC 0.924 (0.003)
+  oracle W: hard EM from angular           e 1.232 (0.004)   |rho| 0.085 (0.005)   AUC 0.845 (0.009)
+  oracle W: soft EM                        e 1.138 (0.006)   |rho| 0.085 (0.003)   AUC 0.926 (0.002)
+  oracle W: hard EM                        e 1.233 (0.003)   |rho| 0.085 (0.003)   AUC 0.849 (0.006)
+  oracle W: uniform r                      e 0.957 (0.001)   |rho| nan (nan)   AUC 0.500 (0.000)
+  oracle W: random permutation             e 1.353 (0.001)   |rho| 0.037 (0.002)   AUC 0.503 (0.002)
+  oracle W: true positions                 e 0.000 (0.000)   |rho| 1.000 (0.000)   AUC 0.740 (0.001)
+  oracle W: soft EM from truth (diagnostic) e 1.132 (0.003)   |rho| 0.473 (0.003)   AUC 0.905 (0.001)
+  degree product (no W)                    e nan (nan)   |rho| nan (nan)   AUC 0.403 (0.003)
+  learned W objective (1) per observed pair: soft EM -0.0530, soft EM from truth -0.0609; truth start higher on 0% of test graphs
+  oracle W objective (1) per observed pair: soft EM -0.0570, soft EM from truth -0.0581; truth start higher on 2% of test graphs
+  H1 learned W e         learned W: soft EM - learned W: hard EM = -0.0931  95% [-0.1006, -0.0856]  holds True
+  H1 learned W rho       learned W: soft EM - learned W: degree rank = -0.1000  95% [-0.1102, -0.0898]  holds False
+  H1 learned W auc       learned W: soft EM - learned W: hard EM = +0.0167  95% [+0.0146, +0.0189]  holds True
+  H1 oracle W e          oracle W: soft EM - oracle W: hard EM = -0.0945  95% [-0.1073, -0.0817]  holds True
+  H1 oracle W rho        oracle W: soft EM - oracle W: degree rank = -0.0995  95% [-0.1096, -0.0894]  holds False
+  H1 oracle W auc        oracle W: soft EM - oracle W: hard EM = +0.0776  95% [+0.0675, +0.0876]  holds True
+-> results/confirm_dd_M2.json  [658 s]
