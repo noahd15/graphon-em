@@ -1,0 +1,58 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+seed 0: M 64, train [2014, 2015, 2019] / test [2016, 2017, 2018], learned-W start fiedler, fit 0 s, seed 4 s  [4 s]
+seed 1: M 64, train [2014, 2017, 2019] / test [2015, 2016, 2018], learned-W start angular, fit 0 s, seed 3 s  [7 s]
+seed 2: M 64, train [2015, 2016, 2019] / test [2014, 2017, 2018], learned-W start fiedler, fit 0 s, seed 3 s  [11 s]
+seed 3: M 64, train [2015, 2017, 2018] / test [2014, 2016, 2019], learned-W start angular, fit 0 s, seed 3 s  [14 s]
+seed 4: M 64, train [2015, 2017, 2019] / test [2014, 2016, 2018], learned-W start angular, fit 0 s, seed 3 s  [17 s]
+5 seeds; e vs P_oracle (pooled over the seed's test seasons), ARI (1-D k-means; rows k-means), hidden-pair AUC (means over test seasons)
+  learned W: fiedler rank                  e 1.016 (0.049)   ARI 0.364 (0.022)   ARI rows 0.047 (0.004)   AUC 0.700 (0.021)
+  learned W: soft EM from fiedler          e 0.573 (0.037)   ARI 0.764 (0.053)   ARI rows 0.561 (0.149)   AUC 0.856 (0.009)
+  learned W: hard EM from fiedler          e 0.595 (0.047)   ARI 0.624 (0.036)   ARI rows 0.168 (0.046)   AUC 0.848 (0.007)
+  learned W: degree rank                   e 1.279 (0.058)   ARI 0.008 (0.011)   ARI rows 0.001 (0.004)   AUC 0.531 (0.038)
+  learned W: soft EM from degree           e 0.608 (0.071)   ARI 0.690 (0.085)   ARI rows 0.530 (0.127)   AUC 0.837 (0.026)
+  learned W: hard EM from degree           e 0.635 (0.027)   ARI 0.571 (0.080)   ARI rows 0.180 (0.033)   AUC 0.821 (0.008)
+  learned W: angular rank                  e 1.017 (0.049)   ARI 0.405 (0.048)   ARI rows 0.061 (0.005)   AUC 0.696 (0.025)
+  learned W: soft EM from angular          e 0.604 (0.034)   ARI 0.753 (0.093)   ARI rows 0.541 (0.140)   AUC 0.842 (0.028)
+  learned W: hard EM from angular          e 0.606 (0.047)   ARI 0.622 (0.075)   ARI rows 0.137 (0.036)   AUC 0.836 (0.016)
+  learned W: soft EM                       e 0.564 (0.029)   ARI 0.790 (0.055)   ARI rows 0.597 (0.170)   AUC 0.855 (0.017)
+  learned W: hard EM                       e 0.585 (0.025)   ARI 0.653 (0.072)   ARI rows 0.135 (0.051)   AUC 0.845 (0.009)
+  learned W: uniform r                     e 0.846 (0.001)   ARI 0.000 (0.000)   ARI rows 0.000 (0.000)   AUC 0.500 (0.000)
+  learned W: random permutation            e 1.281 (0.054)   ARI -0.000 (0.007)   ARI rows 0.000 (0.002)   AUC 0.517 (0.014)
+  learned W: soft EM from truth (diagnostic) e 0.564 (0.066)   ARI 0.844 (0.100)   ARI rows 0.656 (0.123)   AUC 0.851 (0.027)
+  oracle W: fiedler rank                   e 0.902 (0.024)   ARI 0.364 (0.022)   ARI rows 0.047 (0.004)   AUC 0.679 (0.020)
+  oracle W: soft EM from fiedler           e 0.474 (0.048)   ARI 0.850 (0.033)   ARI rows 0.853 (0.033)   AUC 0.845 (0.018)
+  oracle W: hard EM from fiedler           e 0.414 (0.049)   ARI 0.902 (0.036)   ARI rows 0.916 (0.034)   AUC 0.859 (0.019)
+  oracle W: degree rank                    e 1.159 (0.007)   ARI 0.008 (0.011)   ARI rows 0.001 (0.004)   AUC 0.542 (0.016)
+  oracle W: soft EM from degree            e 0.486 (0.011)   ARI 0.849 (0.013)   ARI rows 0.854 (0.014)   AUC 0.837 (0.025)
+  oracle W: hard EM from degree            e 0.530 (0.052)   ARI 0.831 (0.052)   ARI rows 0.842 (0.046)   AUC 0.822 (0.015)
+  oracle W: angular rank                   e 0.910 (0.025)   ARI 0.405 (0.048)   ARI rows 0.061 (0.005)   AUC 0.675 (0.017)
+  oracle W: soft EM from angular           e 0.474 (0.073)   ARI 0.860 (0.061)   ARI rows 0.860 (0.061)   AUC 0.844 (0.016)
+  oracle W: hard EM from angular           e 0.491 (0.068)   ARI 0.861 (0.051)   ARI rows 0.865 (0.042)   AUC 0.826 (0.029)
+  oracle W: soft EM                        e 0.430 (0.049)   ARI 0.900 (0.043)   ARI rows 0.900 (0.043)   AUC 0.847 (0.015)
+  oracle W: hard EM                        e 0.364 (0.038)   ARI 0.934 (0.028)   ARI rows 0.945 (0.039)   AUC 0.853 (0.022)
+  oracle W: uniform r                      e 0.846 (0.001)   ARI 0.000 (0.000)   ARI rows 0.000 (0.000)   AUC 0.500 (0.000)
+  oracle W: random permutation             e 1.163 (0.004)   ARI -0.000 (0.007)   ARI rows 0.000 (0.002)   AUC 0.493 (0.010)
+  oracle W: true positions                 e 0.000 (0.000)   ARI 1.000 (0.000)   ARI rows 1.000 (0.000)   AUC 0.892 (0.016)
+  oracle W: soft EM from truth (diagnostic) e 0.150 (0.023)   ARI 1.000 (0.000)   ARI rows 1.000 (0.000)   AUC 0.886 (0.017)
+  degree product (no W)                    e nan (nan)   ARI nan (nan)   ARI rows nan (nan)   AUC 0.232 (0.008)
+  learned W objective (1) per observed pair: soft EM -0.2230, soft EM from truth -0.2260; truth start higher on 40% of test seasons
+  oracle W objective (1) per observed pair: soft EM -0.2219, soft EM from truth -0.2101; truth start higher on 100% of test seasons
+H1 (soft EM minus the best non-likelihood competitor: degree, Fiedler, angular rank)
+  H1 learned W e               learned W: soft EM - learned W: fiedler rank = -0.4513  95% [-0.5419, -0.3606]  sign 5/5 in soft EM's favour (p 0.062)  per seed [-0.399, -0.513, -0.373, -0.429, -0.542]  holds True
+  H1 learned W ari             learned W: soft EM - learned W: angular rank = +0.3848  95% [+0.2709, +0.4987]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.326, +0.467, +0.285, +0.349, +0.496]  holds True
+  descriptive learned W ari_rows learned W: soft EM - learned W: angular rank = +0.5362  95% [+0.3265, +0.7459]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.400, +0.316, +0.638, +0.712, +0.614]  holds True
+  H1 learned W auc             learned W: soft EM - learned W: fiedler rank = +0.1550  95% [+0.1224, +0.1876]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.178, +0.181, +0.130, +0.125, +0.161]  holds True
+  H1 oracle W e                oracle W: soft EM - oracle W: fiedler rank = -0.4711  95% [-0.5218, -0.4205]  sign 5/5 in soft EM's favour (p 0.062)  per seed [-0.461, -0.495, -0.455, -0.526, -0.419]  holds True
+  H1 oracle W ari              oracle W: soft EM - oracle W: angular rank = +0.4949  95% [+0.4147, +0.5752]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.404, +0.551, +0.451, +0.526, +0.543]  holds True
+  descriptive oracle W ari_rows oracle W: soft EM - oracle W: angular rank = +0.8389  95% [+0.7879, +0.8900]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.795, +0.880, +0.812, +0.886, +0.822]  holds True
+  H1 oracle W auc              oracle W: soft EM - oracle W: fiedler rank = +0.1676  95% [+0.1330, +0.2022]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.201, +0.190, +0.166, +0.139, +0.142]  holds True
+soft-vs-hard ablation (soft EM minus hard EM: the same likelihood, not H1)
+  ablation soft-hard learned W e learned W: soft EM - learned W: hard EM = -0.0203  95% [-0.0473, +0.0066]  sign 4/5 in soft EM's favour (p 0.375)  per seed [+0.012, -0.032, -0.014, -0.045, -0.023]  no difference
+  ablation soft-hard learned W ari learned W: soft EM - learned W: hard EM = +0.1364  95% [+0.0607, +0.2122]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.098, +0.114, +0.078, +0.230, +0.162]  soft better
+  ablation soft-hard learned W ari_rows learned W: soft EM - learned W: hard EM = +0.4624  95% [+0.2330, +0.6917]  sign 5/5 in soft EM's favour (p 0.062)  per seed [+0.285, +0.274, +0.602, +0.686, +0.465]  soft better
+  ablation soft-hard learned W auc learned W: soft EM - learned W: hard EM = +0.0103  95% [-0.0074, +0.0279]  sign 4/5 in soft EM's favour (p 0.375)  per seed [+0.010, +0.017, -0.014, +0.018, +0.020]  no difference
+  ablation soft-hard oracle W e oracle W: soft EM - oracle W: hard EM = +0.0666  95% [-0.0116, +0.1449]  sign 1/5 in soft EM's favour (p 0.375)  per seed [+0.062, +0.029, +0.131, -0.015, +0.127]  no difference
+  ablation soft-hard oracle W ari oracle W: soft EM - oracle W: hard EM = -0.0340  95% [-0.1059, +0.0378]  sign 2/5 in soft EM's favour (p 1.000)  per seed [-0.044, +0.027, -0.088, +0.025, -0.090]  no difference
+  ablation soft-hard oracle W ari_rows oracle W: soft EM - oracle W: hard EM = -0.0449  95% [-0.1264, +0.0365]  sign 2/5 in soft EM's favour (p 1.000)  per seed [-0.045, +0.005, -0.126, +0.032, -0.091]  no difference
+  ablation soft-hard oracle W auc oracle W: soft EM - oracle W: hard EM = -0.0061  95% [-0.0290, +0.0167]  sign 2/5 in soft EM's favour (p 1.000)  per seed [-0.002, +0.011, +0.000, -0.002, -0.038]  no difference
+-> results/confirm_football.json  [17 s]
