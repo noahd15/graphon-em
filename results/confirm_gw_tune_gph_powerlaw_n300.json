@@ -1,0 +1,76 @@
+{
+ "dataset": "gph_powerlaw_n300",
+ "seed": 100,
+ "graphs": 4,
+ "results": {
+  "0.3": {
+   "GW (true W) from fiedler": {
+    "rho": 0.7252732808142311,
+    "e_W": 0.5830014500003043,
+    "ARI": null,
+    "seconds": 0.4497028589248657,
+    "retries": 0
+   },
+   "GW (true W), best start": {
+    "rho": 0.7253307258969544,
+    "e_W": 0.5819267411331963,
+    "ARI": null,
+    "seconds": 1.0665160417556763,
+    "retries": 0
+   },
+   "GW alternating from fiedler": {
+    "rho": 0.5463439593773264,
+    "e_W": 0.6598509127366065,
+    "ARI": null,
+    "seconds": 113.96410870552063,
+    "retries": null
+   }
+  },
+  "1.0": {
+   "GW (true W) from fiedler": {
+    "rho": 0.7266551850576117,
+    "e_W": 0.5844874935373939,
+    "ARI": null,
+    "seconds": 0.10726392269134521,
+    "retries": 0
+   },
+   "GW (true W), best start": {
+    "rho": 0.7262831809242325,
+    "e_W": 0.5853152942139965,
+    "ARI": null,
+    "seconds": 0.2622513771057129,
+    "retries": 0
+   },
+   "GW alternating from fiedler": {
+    "rho": 0.6623994711052344,
+    "e_W": 0.6227560940143679,
+    "ARI": null,
+    "seconds": 6.565277934074402,
+    "retries": null
+   }
+  },
+  "3.0": {
+   "GW (true W) from fiedler": {
+    "rho": 0.737004744497161,
+    "e_W": 0.579593464858426,
+    "ARI": null,
+    "seconds": 0.03649848699569702,
+    "retries": 0
+   },
+   "GW (true W), best start": {
+    "rho": 0.7354825053611707,
+    "e_W": 0.578738338682071,
+    "ARI": null,
+    "seconds": 0.08215159177780151,
+    "retries": 0
+   },
+   "GW alternating from fiedler": {
+    "rho": 0.7215889065434059,
+    "e_W": 0.5881879249718036,
+    "ARI": null,
+    "seconds": 0.2212548851966858,
+    "retries": null
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+n   100: fiedler 0.00 s (rank corr 0.341)  soft_em_one_start 0.01 s (rank corr 0.169)  gw 5.50 s (rank corr 0.349)
+n   100: fiedler 0.00 s (rank corr 0.055)  soft_em_one_start 0.01 s (rank corr 0.039)  gw 3.85 s (rank corr 0.019)
+n   300: fiedler 0.00 s (rank corr 0.877)  soft_em_one_start 0.02 s (rank corr 0.959)  gw 1.10 s (rank corr 0.958)
+n   300: fiedler 0.00 s (rank corr 0.654)  soft_em_one_start 0.02 s (rank corr 0.658)  gw 13.45 s (rank corr 0.653)
+n  1000: fiedler 0.02 s (rank corr 0.365)  soft_em_one_start 0.09 s (rank corr 0.385)  gw 1.03 s (rank corr 0.386)
+n  1000: fiedler 0.02 s (rank corr 0.558)  soft_em_one_start 0.09 s (rank corr 0.669)  gw 1.12 s (rank corr 0.668)
+n  3000: fiedler 0.46 s (rank corr 0.607)  soft_em_one_start 0.59 s (rank corr 0.573)  gw 1.10 s (rank corr 0.574)  gw_subsample_1000 0.98 s (rank corr 0.573)
+n  3000: fiedler 0.23 s (rank corr 0.959)  soft_em_one_start 0.58 s (rank corr 0.961)  gw 1.14 s (rank corr 0.962)  gw_subsample_1000 1.10 s (rank corr 0.961)

@@ -1,0 +1,76 @@
+{
+ "dataset": "gph_smooth_decay_n300",
+ "seed": 100,
+ "graphs": 4,
+ "results": {
+  "0.3": {
+   "GW (true W) from fiedler": {
+    "rho": 0.9418634651496127,
+    "e_W": 0.6695300511585092,
+    "ARI": null,
+    "seconds": 9.792792737483978,
+    "retries": 0
+   },
+   "GW (true W), best start": {
+    "rho": 0.9418634651496127,
+    "e_W": 0.6695300511585092,
+    "ARI": null,
+    "seconds": 30.54124790430069,
+    "retries": 0
+   },
+   "GW alternating from fiedler": {
+    "rho": 0.9027468082978699,
+    "e_W": 0.753023485509643,
+    "ARI": null,
+    "seconds": 108.01677399873734,
+    "retries": null
+   }
+  },
+  "1.0": {
+   "GW (true W) from fiedler": {
+    "rho": 0.9389656551739464,
+    "e_W": 0.6486460043181413,
+    "ARI": null,
+    "seconds": 0.2616058588027954,
+    "retries": 0
+   },
+   "GW (true W), best start": {
+    "rho": 0.946072511916799,
+    "e_W": 0.6447060319607111,
+    "ARI": null,
+    "seconds": 3.1425326466560364,
+    "retries": 0
+   },
+   "GW alternating from fiedler": {
+    "rho": 0.775072278580873,
+    "e_W": 0.724572723572076,
+    "ARI": null,
+    "seconds": 10.867339074611664,
+    "retries": null
+   }
+  },
+  "3.0": {
+   "GW (true W) from fiedler": {
+    "rho": 0.8288956543961599,
+    "e_W": 0.7040115143445225,
+    "ARI": null,
+    "seconds": 0.025830447673797607,
+    "retries": 0
+   },
+   "GW (true W), best start": {
+    "rho": 0.8461490683229812,
+    "e_W": 0.695229591906385,
+    "ARI": null,
+    "seconds": 0.14947158098220825,
+    "retries": 0
+   },
+   "GW alternating from fiedler": {
+    "rho": 0.1604691163235147,
+    "e_W": 0.7885642937926659,
+    "ARI": null,
+    "seconds": 0.05365169048309326,
+    "retries": null
+   }
+  }
+ }
+}

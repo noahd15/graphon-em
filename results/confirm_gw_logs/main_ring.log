@@ -1,0 +1,32 @@
+gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
+seed 0: 10 graphs  [1268 s]  degree rank 0.148  fiedler rank 0.508  angular rank 0.821  soft EM (true W) 0.844  GW (true W) from fiedler 0.644  GW (true W), best start 0.799  GW (true W) from fiedler, circular 0.667  GW alternating from fiedler 0.624  learned soft EM from fiedler 0.682  true ordering 1.000
+seed 1: 10 graphs  [2767 s]  degree rank 0.150  fiedler rank 0.602  angular rank 0.807  soft EM (true W) 0.843  GW (true W) from fiedler 0.715  GW (true W), best start 0.807  GW (true W) from fiedler, circular 0.752  GW alternating from fiedler 0.621  learned soft EM from fiedler 0.601  true ordering 1.000
+seed 2: 10 graphs  [4182 s]  degree rank 0.138  fiedler rank 0.622  angular rank 0.826  soft EM (true W) 0.852  GW (true W) from fiedler 0.744  GW (true W), best start 0.814  GW (true W) from fiedler, circular 0.764  GW alternating from fiedler 0.670  learned soft EM from fiedler 0.605  true ordering 1.000
+seed 3: 10 graphs  [5515 s]  degree rank 0.135  fiedler rank 0.427  angular rank 0.822  soft EM (true W) 0.846  GW (true W) from fiedler 0.693  GW (true W), best start 0.762  GW (true W) from fiedler, circular 0.769  GW alternating from fiedler 0.616  learned soft EM from fiedler 0.718  true ordering 1.000
+seed 4: 10 graphs  [6835 s]  degree rank 0.152  fiedler rank 0.474  angular rank 0.835  soft EM (true W) 0.845  GW (true W) from fiedler 0.696  GW (true W), best start 0.803  GW (true W) from fiedler, circular 0.735  GW alternating from fiedler 0.651  learned soft EM from fiedler 0.510  true ordering 1.000
+
+gph_ring_n300: true W ring, 5 seeds x 10 graphs of n 300; GW grid K 64, eps_rel 0.3, 8 rounds max
+  rank correlation = |Spearman| with the true positions (best rotation and reflection); e_W, L2_W: W estimated from the ordering alone; seconds per graph
+  ordering                                      rank corr              e_W             L2_W   seconds
+  degree rank                               0.144 (0.008)    0.856 (0.001)    0.796 (0.003)     0.000
+  fiedler rank                              0.527 (0.083)    0.741 (0.002)    0.609 (0.002)     0.004
+  angular rank                              0.822 (0.010)    0.581 (0.003)    0.334 (0.003)     0.009
+  soft EM (true W)                          0.846 (0.003)    0.585 (0.004)    0.269 (0.005)     0.123
+  GW (true W) from fiedler                  0.698 (0.037)    0.685 (0.015)    0.379 (0.018)     7.808
+  GW (true W), best start                   0.797 (0.020)    0.635 (0.004)    0.331 (0.004)    29.831
+  GW (true W) from fiedler, circular        0.737 (0.042)    0.649 (0.023)    0.328 (0.024)     7.923
+  GW alternating from fiedler               0.637 (0.023)    0.775 (0.012)    0.578 (0.008)    97.609
+  learned soft EM from fiedler              0.623 (0.081)    0.703 (0.039)    0.522 (0.080)     0.211
+  true ordering                             1.000 (0.000)    0.411 (0.003)    0.280 (0.006)     0.000
+  GW (true W) from fiedler: seed 0: retries 0; seed 1: retries 0; seed 2: retries 0; seed 3: retries 0; seed 4: retries 0
+  GW (true W), best start: seed 0: retries 0, picks {'fiedler': 1, 'degree': 8, 'angular': 1}; seed 1: retries 0, picks {'fiedler': 4, 'degree': 5, 'angular': 1}; seed 2: retries 0, picks {'fiedler': 4, 'degree': 5, 'angular': 1}; seed 3: retries 0, picks {'fiedler': 4, 'degree': 6, 'angular': 0}; seed 4: retries 0, picks {'fiedler': 2, 'degree': 6, 'angular': 2}
+  GW (true W) from fiedler, circular: seed 0: retries 0; seed 1: retries 0; seed 2: retries 0; seed 3: retries 0; seed 4: retries 0
+  GW alternating from fiedler: seed 0: rounds 8; seed 1: rounds 8; seed 2: rounds 8; seed 3: rounds 8; seed 4: rounds 8
+  rho  GW (true W) from fiedler - fiedler rank: +0.1718  95% [+0.0873, +0.2563]  (seeds +0.136 +0.114 +0.121 +0.265 +0.222)
+  rho  GW (true W), best start - soft EM (true W): -0.0490  95% [-0.0740, -0.0241]  (seeds -0.045 -0.036 -0.038 -0.084 -0.042)
+  rho  GW alternating from fiedler - learned soft EM from fiedler: +0.0135  95% [-0.1060, +0.1330]  (seeds -0.057 +0.020 +0.065 -0.101 +0.141)
+  rho  GW alternating from fiedler - fiedler rank: +0.1100  95% [+0.0161, +0.2039]  (seeds +0.117 +0.019 +0.048 +0.189 +0.177)
+  e_W  GW (true W) from fiedler - fiedler rank: -0.0556  95% [-0.0753, -0.0360]  (seeds -0.044 -0.065 -0.062 -0.072 -0.035)
+  e_W  GW (true W), best start - soft EM (true W): +0.0499  95% [+0.0438, +0.0560]  (seeds +0.045 +0.057 +0.046 +0.051 +0.050)
+  e_W  GW alternating from fiedler - learned soft EM from fiedler: +0.0727  95% [+0.0225, +0.1228]  (seeds +0.080 +0.058 +0.033 +0.138 +0.053)
+  e_W  GW alternating from fiedler - fiedler rank: +0.0346  95% [+0.0201, +0.0490]  (seeds +0.019 +0.047 +0.026 +0.041 +0.041)

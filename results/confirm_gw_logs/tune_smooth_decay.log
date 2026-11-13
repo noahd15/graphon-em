@@ -1,0 +1,4 @@
+gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
+eps_rel 0.3: GW (true W) from fiedler: rank corr 0.942, e_W 0.670 (9.8 s)  GW (true W), best start: rank corr 0.942, e_W 0.670 (30.5 s)  GW alternating from fiedler: rank corr 0.903, e_W 0.753 (108.0 s)
+eps_rel 1.0: GW (true W) from fiedler: rank corr 0.939, e_W 0.649 (0.3 s)  GW (true W), best start: rank corr 0.946, e_W 0.645 (3.1 s)  GW alternating from fiedler: rank corr 0.775, e_W 0.725 (10.9 s)
+eps_rel 3.0: GW (true W) from fiedler: rank corr 0.829, e_W 0.704 (0.0 s)  GW (true W), best start: rank corr 0.846, e_W 0.695 (0.1 s)  GW alternating from fiedler: rank corr 0.160, e_W 0.789 (0.1 s)
