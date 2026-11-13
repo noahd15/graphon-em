@@ -1049,6 +1049,21 @@ project.
   graphs come from W at even positions either way. So "no detectable difference" is the most likely outcome, and the
   2026-10-12 runs lean the same way.
 
+- **Amendment (2026-11-13, committed before the re-run).** The first run did not use the paper's configuration. The
+  driver called PARAS without its `mode` argument, and the script's own default is `off` (no rescale). PARAS's README
+  gives `global` (the global rescale at every reverse step) for every paper row. The protocol promised "PARAS defaults
+  for these rows", so the first run missed it. The symptom was generated degree below the test degree (ring 7.8 against
+  10.2), with MMDs 2–7× above the old graphdiff rows on the same splits.
+  - **Re-run.** All 100 runs again with `global` (the driver's `MODE`, now default `global`, tag `_global`). Arms, data,
+    seeds, score, intervals and pass rule are unchanged, and the verdict is read from this re-run.
+  - **The first run is kept as a recorded no-rescale result** (`MODE=off python3 downstream_report.py`; logs in
+    `results/downstream/logs_off/`). Under no rescale, em_map against fiedler: pooled D −0.31 [−0.68, +0.06], 15/25,
+    no detectable difference. em_rank: −0.86 [−1.33, −0.39], 21/25. The degree reference arm had the lowest MMDs on most
+    datasets and statistics.
+  - **Looked at before this amendment** (so it is not blind): the no-rescale results above. A post-hoc check found that
+    reversing the Fiedler positions does not fix their poor fit to W (better on about half the graphs; on powerlaw the
+    orientation was already right).
+
 ## Results so far (2026-10-02)
 
 Pairwise error against the truth, relative to density, lower is better; W fixed to the truth unless noted.

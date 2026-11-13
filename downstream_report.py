@@ -8,9 +8,9 @@ test"). Reads results/downstream/<tag>.json and <tag>_positions.json.
             hurt" if the pooled interval is above 0; otherwise "no detectable difference"
   secondary em_rank against fiedler (same D); per-statistic log ratios; the degree arm's raw MMDs; the paired runs' W
             difference (the arms should share W); training-placement log-likelihoods per pair
-  python3 downstream_report.py
+  python3 downstream_report.py            (MODE=off python3 downstream_report.py for the first, no-rescale run)
 """
-import glob, json
+import glob, json, os
 from pathlib import Path
 
 import numpy as np
@@ -22,12 +22,13 @@ DATASETS = ["gph_sbm5_n300", "gph_ring_n300", "gph_smooth_decay_n300", "gph_powe
 SEEDS = [0, 1, 2, 3, 4]
 STATS = ["degree", "clustering", "orbit", "spectral"]
 FLOOR = 1e-3
+MODE = os.environ.get("MODE", "global"); assert MODE in ("global", "off")   # off: the first run (no rescale), kept as recorded
 SUFFIX = {"fiedler": "_dsp", "degree": "_dsp", "em_rank": "_dsp_emrank", "em_map": "_dsp_emmap"}
 
 
 def load(dataset, arm, seed):
     order = "" if arm == "degree" else "_fiedler"
-    pat = f"{dataset}_graphon_L2_momentnet_k4_draw{order}{'_s' + str(seed) if seed else ''}{SUFFIX[arm]}.json"
+    pat = f"{dataset}_graphon_L2{'' if MODE == 'off' else '_' + MODE}_momentnet_k4_draw{order}{'_s' + str(seed) if seed else ''}{SUFFIX[arm]}.json"
     path = D_DIR / pat
     if not path.exists():
         return None, None

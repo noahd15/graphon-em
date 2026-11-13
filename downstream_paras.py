@@ -19,7 +19,8 @@ log-likelihood per pair under W of the em, fiedler and degree positions (cells r
 (the graph's density), and how many of the R cells the MAP placement uses.
 
   CUDA_VISIBLE_DEVICES=0 ARM=em_rank SEED=0 python downstream_paras.py gph_ring_n300
-Environment: ARM (fiedler | degree | em_rank | em_map), SEED, STEPS (default PARAS's 6000), PARAS (default ~/repos/paras),
+Environment: ARM (fiedler | degree | em_rank | em_map), SEED, MODE (global, the paper's rescale at every reverse step,
+the default since the 11-13 amendment; off, the first run's setting), STEPS (default PARAS's 6000), PARAS (default ~/repos/paras),
 SPLITS (default ~/repos/graphdiff/results), SMOKE=1 (tag suffix _smoke, a mechanics check). PARAS writes its JSON to its own gitignored results/misc/local_smoke/<tag>.json
 (tag suffix _dsp, _dsp_emrank or _dsp_emmap); the result JSON and the diagnostics are copied to results/downstream/.
 """
@@ -143,8 +144,8 @@ def patched_train_denoiser(train, prior, cfg, device, positions, log=print):
 _train_denoiser = sampler.train_denoiser
 sampler.train_denoiser = patched_train_denoiser     # run_experiment.py imports it by name after this
 
-steps = os.environ.get("STEPS")
-sys.argv = [str(PARAS / "scripts/run_experiment.py"), dataset, "graphon", "2"] + ([steps] if steps else [])
+MODE = os.environ.get("MODE", "global"); assert MODE in ("global", "off"), MODE   # global: the paper's rescale (amendment 11-13)
+sys.argv = [str(PARAS / "scripts/run_experiment.py"), dataset, "graphon", "2", os.environ.get("STEPS", "6000"), MODE]
 ns = runpy.run_path(str(PARAS / "scripts/run_experiment.py"), run_name="__main__")
 OUT.mkdir(parents=True, exist_ok=True)
 tag = ns["tag"]
