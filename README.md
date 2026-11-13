@@ -58,6 +58,8 @@ supplying the alignment map.
   Certification only, used in no objective.
 - `gw_order.py`, `test_gw_order.py`, `confirm_gw.py`: Gromov–Wasserstein ordering baseline (true W, alternating with
   learned W, barycenter) beside degree, Fiedler, angular and soft EM.
+- `downstream_paras.py`, `downstream_report.py`: the downstream test, EM positions in place of the Fiedler rank in the
+  graphon-prior generator (PARAS, unchanged, run on GPU) and its report.
 
 ## Confirmatory protocol for H1 and H2 (fixed 2026-10-28, committed before the run)
 
@@ -993,6 +995,59 @@ em_explore.py and their results are untouched.
     and on smooth_decay it is worse.
   - Time: 1–13 s per graph at n 300 (often the 500-iteration cap) against 0.02 s for one soft EM start; at n 3000 GW
     converges in 20–30 iterations (about 1 s).
+
+## Downstream test: EM positions in the graphon-prior generator (protocol fixed 2026-11-13, committed before the run)
+
+`downstream_paras.py` (driver), `downstream_report.py` (analysis, written before the run). Proposal step: "use the
+inferred positions in place of the Fiedler ordering in the generator and compare output quality". PARAS
+(`~/repos/paras`) is used as a library and is not changed. The driver replaces one function in memory
+(`paras.sampler.train_denoiser`, so that it places the training graphs first) and then runs PARAS's own
+`scripts/run_experiment.py` unchanged. **This runs on GPU** (PARAS's denoiser training), unlike the rest of this
+project.
+
+- **What changes between arms.** PARAS fits W by moment matching, which never sees node positions. It then sorts W by
+  its Fiedler vector and scales it to the training density. Generated graphs use evenly spaced positions. Node
+  positions enter in one place: the denoiser's training graphs, so that its prior features read W at each node. With
+  the same seed, the arms below share W (the report checks this), and only the training positions differ.
+  - **fiedler** (control): PARAS's default, positions evenly spaced by Fiedler rank.
+  - **em_map** (primary): soft EM under the fitted W:
+    - R = 64 cells, 40 damped mean-field passes;
+    - started from Fiedler, degree and angular rank, keeping the start with the highest log-likelihood under W;
+    - each node at its MAP cell, u = a / (R − 1).
+
+    No truth is used.
+  - **em_rank** (secondary): EM's order (MAP cell, ties by posterior mean), placed evenly like the fiedler arm. It
+    asks whether the order alone matters.
+  - **degree** (reference only): PARAS's ORDER=degree ablation. W is sorted by degree, so it does not share W.
+- **Data.** graphon-em's four families at n = 300 (sbm5, ring, smooth_decay, powerlaw; graphdiff's split pickles, 64
+  train / 16 test graphs), and DD (PARAS's DD split). Facebook and MalNet are out: the dense E step is O(n²) memory
+  per graph, and those graphs are too large for it.
+- **Settings.** PARAS defaults for these rows: graphon arm, 2 layers, 6000 steps, T 30, R 64, κ 4, per-graph density
+  draw, MomentNet. Seeds 0–4. 4 arms × 5 datasets × 5 seeds = 100 runs.
+- **Score.** PARAS's four test-set MMDs: degree, clustering, orbit, spectral. Per dataset and seed,
+  D = mean over the four of log(max(MMD_em, 10⁻³) / max(MMD_fiedler, 10⁻³)). Negative D favours EM.
+- **Tests.** Paired t 95% intervals over the 5 seeds per dataset, and pooled over all 25 dataset × seed pairs, plus
+  sign counts. Each seed refits W and retrains the denoiser, but all seeds share one split, so the pooled interval
+  treats the 25 runs as independent, which is optimistic.
+- **Pass rule (em_map against fiedler).**
+  - **"EM positions help"** if the pooled interval is below 0 and no dataset's interval is above 0.
+  - **"EM positions hurt"** if the pooled interval is above 0.
+  - Otherwise **no detectable difference**.
+
+  em_rank, per-statistic ratios, the degree arm and the placement log-likelihoods are reported but carry no verdict.
+- **Prior looks at the data** (disclosed because they inform the expectation):
+  - 2026-10-12, informal `ORDER=em` runs in the paper repository (graphdiff), with a different code version and an
+    annealed E step at MAP cells, seeds 0–2. Against older Fiedler runs, EM looked worse on DD and MalNet on clustering
+    and spectral, and level on Facebook. On the synthetic families: better on ring and smooth_decay degree MMD, worse
+    on sbm5 (huge seed variance: degree MMD 0.06–1.10), mixed on powerlaw.
+  - 2026-11-13, mechanics smoke runs of this driver (3 training steps, ring and DD; deleted, MMDs meaningless at 3
+    steps). Only the placement diagnostic was read. On ring, under the fitted W, Fiedler-rank positions fit the
+    training graphs worse than a constant graphon (−0.180 against −0.146 nats per pair), and EM's MAP cells fit better
+    (−0.133, 64/64 graphs). EM's order spread evenly does not (−0.181). DD shows the same pattern: Fiedler −0.186,
+    constant −0.119, EM MAP −0.076 (824 graphs, placed in 40 s).
+- **Expectation.** EM placements fit the training graphs better under W, but only the denoiser sees them. The generated
+  graphs come from W at even positions either way. So "no detectable difference" is the most likely outcome, and the
+  2026-10-12 runs lean the same way.
 
 ## Results so far (2026-10-02)
 
