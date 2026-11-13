@@ -48,6 +48,16 @@ supplying the alignment map.
   to a few atoms (TV to uniform 0.78 to 0.98), which is the block-model rearrangement of W, not new information.
 - `em_order_probe.py`: the 2026-10-01 probe that started the project (Facebook, n ≤ 6000): EM under even spacing does not
   beat the Fiedler rank on held-out edges (top-4E recall flat at 0.244), free positions do (about 0.40).
+- `dd_data.py`, `confirm_dd.py`, `figure_dd.py`, `test_dd_shuffle.py`: TU DD protein graphs as an H1 test; dropped,
+  because the truth is not a fixed point of soft EM under its own W (exploratory section below).
+- `football_data.py`, `football_valid.py`, `confirm_football.py`, `figure_football.py`, `test_football_shuffle.py`:
+  college football seasons 2014–2019 (CFBD API, key from the environment), the step-3 stability check, then H1 with
+  seeded splits and leave-one-season-out (exploratory section below).
+- `cut_sdp.py`, `test_cut_sdp.py`, `cut_bracket.py`, `cut_degree.py`: a certified upper bound on the cut norm
+  (Alon–Naor SDP, dual certificate) to bracket `cutnorm.py`'s lower bound, at n 300 and over a grid of n and degree.
+  Certification only, used in no objective.
+- `gw_order.py`, `test_gw_order.py`, `confirm_gw.py`: Gromov–Wasserstein ordering baseline (true W, alternating with
+  learned W, barycenter) beside degree, Fiedler, angular and soft EM.
 
 ## Confirmatory protocol for H1 and H2 (fixed 2026-10-28, committed before the run)
 
@@ -844,6 +854,145 @@ H2 with learned W (`confirm_learned.py`), old → new:
   n = 300 and 1000 are unchanged) and in all five `confirm_gibbs.py` runs, by up to 7 of 30 graphs per start (hard EM
   on sbm5 at n = 1000; Gibbs on sbm5). The counts are in the log. `em_explore.py`'s learned-W run on powerlaw picks the same starts
   as before: degree at round 0, angular at the final likelihood.
+
+## Exploratory runs after the confirmatory protocol (2026-11-04 to 2026-11-13; not fixed before the run)
+
+These runs came after the confirmatory protocol. They were designed and run in the same session, and no protocol was
+committed before them. Read them as exploratory: the rules each one states (what H1 means, which arm is the competitor)
+were written into the script before its main run, but nothing here was pre-registered the way the sections above were.
+No confirmatory result, synthetic result or writeup text was changed by any of them.
+
+### DD protein graphs: dropped as an H1 test (2026-11-04, exploratory)
+
+`dd_data.py`, `confirm_dd.py`, `test_dd_shuffle.py`, `figure_dd.py`; commit e52db01.
+
+- **Data.** TU "DD" (1,178 protein graphs, amino acids as nodes, edges between residues within 6 Å). Node IDs follow
+  the chain, so the truth would be tᵢ = (i + 0.5)/n by ID rank: a band graphon (46% of edges within the band in ID
+  order against 4.5% after shuffling). Every graph is relabelled by its own permutation before any method sees it. The
+  band is a fixed number of residues wide, so in [0, 1] it narrows like 1/n; there is one W per size bucket
+  (100–149, 150–224, 225–337 and 338–506 nodes, 922 graphs), with M = 64/96/144/192 (×0.5 and ×2 as sensitivity runs).
+- **Why it was dropped.** The truth is not a fixed point of the method under its own W. Soft EM started at the true
+  positions, under the oracle W (one M step at the truth), ends at |ρ| 0.46–0.60 with the truth (learned W: 0.59–0.60). The
+  protocol's start pick reaches a higher objective (1) than the run started at the truth on 98–100% of test graphs,
+  in every bucket and at every M. Every EM arm also scores e above uniform r: oracle-W soft EM e 1.01–1.15 against
+  0.83–0.95. So H1 on DD would compare methods against a truth that the likelihood itself does not prefer. The H1
+  intervals are in `results/_confirm_dd*.log`: they hold on e and AUC and fail on |ρ| in every bucket. They are not
+  evidence for or against H1.
+- **What it changed.** Football (below) runs this check first, as step 3, before any H1 comparison.
+
+### College football: H1 on real data (2026-11-04, exploratory)
+
+`football_data.py`, `football_valid.py`, `confirm_football.py`, `test_football_shuffle.py`, `figure_football.py`;
+commits 2d9123f and 32b41a1.
+
+- **Data.** CollegeFootballData API, FBS regular seasons 2014–2019 (2020 excluded), one graph per season. Nodes are
+  that season's FBS teams; an edge means the two teams met. The truth is conference intervals: conferences in a fixed
+  order, each an interval sized by its share of teams. The order within a conference is arbitrary and no score uses it.
+  Degree is nearly flat (CV about 0.05), so unlike Facebook the degree carries almost none of the structure. The API
+  key is read from the environment and never written to disk. Raw JSON is cached under the gitignored
+  `data/football/raw/`.
+- **Step 3 first (`football_valid.py`).** Under the oracle W, the conference assignment is a stable point of soft EM on
+  9/9 test season × M (3 seasons × M 32/64/128). Only the independents move. The protocol's start pick (degree,
+  Fiedler, angular, kept by objective (1)) reaches conference ARI 0.82–1.00 (exactly 1 on 3/9).
+- **Protocol (`confirm_football.py`).**
+  - Splits: 5 seeded 3/3 season splits, and leave-one-season-out (LOSO, 6 folds); every season is relabelled.
+  - M: 64 (two teams per cell), plus 32 and 128.
+  - W: learned on the train seasons (no truth), or the oracle (one M step at the block-uniform truth).
+  - Scores: e against the oracle P, conference ARI (1-D k-means on the posterior mean), hidden-pair AUC.
+  - H1 as the proposal states it: soft EM minus the best non-likelihood competitor (degree, Fiedler, angular rank).
+    Soft minus hard EM is reported separately as an ablation.
+  - Tests: paired t intervals and two-sided sign tests.
+- **Result: H1 holds on e, ARI and AUC under both W at every M**, with every interval clear of zero. In LOSO all six
+  folds go soft EM's way at every M (sign p = 0.031, the smallest possible with 6). In the seeded splits it is 5/5
+  (p = 0.062), but those seeds share test seasons and are not independent. At M = 64, LOSO, versus the best
+  competitor: e −0.54 (learned W) and −0.62 (oracle); ARI +0.51 and +0.58; AUC +0.15 and +0.18. Soft EM's ARI is 0.90
+  (learned W) and 0.97 (oracle).
+- **Soft against hard (same likelihood, not H1).** Mostly no difference. Soft is better on learned-W ARI at M = 64:
+  +0.14 [+0.06, +0.21] in the seeded splits and +0.21 [+0.03, +0.39] in LOSO.
+- **Caution.** The learned W overfits at M = 128. In the seeded splits uniform r beats every learned-W arm on e (0.64
+  against 0.87 for soft EM), although H1 still holds there because the competitors are worse still.
+
+### Certified cut-norm bracket (2026-11-04, exploratory)
+
+`cut_sdp.py`, `test_cut_sdp.py`, `cut_bracket.py`; commit 4cc38c9. This is certification only: it is used in no
+objective and changes no earlier result.
+
+- **Method.** Alon–Naor: the M × M difference D is augmented to zero row and column sums, so that its ∞→1 norm is 4×
+  its cut norm. The SDP relaxation is solved by Burer–Monteiro block-coordinate ascent. The upper bound is the weak
+  dual certificate, sum(y) + N λ_max(C − Diag(y)), which is valid for any y. The solver only makes it tight; LAPACK
+  error is padded. The lower bounds are hyperplane rounding plus the `worst_cut` cleanup, and the earlier 16-start
+  search. Checked by brute force at M ≤ 12 (`test_cut_sdp.py`).
+- **Result.** True W, M = 256, the 16 test graphs of each family:
+  - The upper/lower ratio is 1.04–1.23 and the SDP takes 0.03 s per matrix (median).
+  - Certified on every graph: soft EM's R has a smaller graph-vs-W cut norm than the true positions, in all four
+    families. The EM one-hot argmax does too, except on ring, where it holds on 15/16 graphs and the last misses by
+    1e-4.
+  - The truth is certified below a random relabelling only on smooth_decay and powerlaw, not on sbm5 or ring.
+- **What it settles.** The earlier negative cut-norm results (the cut-norm E step, the point, interval and node cuts)
+  were not artefacts of a loose lower bound. At n = 300 and degree 10, fitted positions really do sit below the truth
+  in cut norm.
+
+### Cut norm against average degree (2026-11-13, exploratory)
+
+`cut_degree.py`; commit 2678243. The question: is the cut norm uninformative at our sizes because of n or because of
+the degree?
+
+- **Grid.** The certified bracket above on sbm5 and ring:
+  - n 300 at degree 10/20/40/80;
+  - n 1200 at degree 10/40/160/320;
+  - n 600 at degree 10.
+  Each cell has 16 fresh Bernoulli graphs. W is scaled to the target density, so the block contrast is the same at
+  every degree.
+- **Result.**
+  - The truth's noise floor does not scale like 1/√degree alone: floor × √d falls from 0.57 to 0.21–0.23 across the
+    grid. It tracks edges per cell, √(M v)/(n p).
+  - Truth < permuted is certified on every graph from degree 20 at n 300, or from n 600 at degree 10. At n 300,
+    degree 10 (our splits) it holds on only 3–4 of 16.
+  - On ring at degree ≥ 40 the truth is certifiably below soft EM: soft EM's lower bound is above the truth's upper
+    bound. The Fiedler start's fold persists, and the likelihood does not undo it.
+  - On sbm5 soft EM stays below the truth at every cell.
+- **Reading.** At denser graphs the cut norm does separate the truth from a relabelling, so it is a weak criterion at
+  our size and degree rather than a broken one. Even where it separates, it still prefers soft EM's fit to the truth
+  on sbm5.
+
+### Gromov–Wasserstein ordering baseline (2026-11-13, exploratory)
+
+`gw_order.py`, `test_gw_order.py`, `confirm_gw.py`; commit d6d03c9. GW is added to `STARTS` at run time; confirm.py,
+em_explore.py and their results are untouched.
+
+- **Method.** Entropic GW (POT) of the graph to W on a 64 × 64 grid, started from the start ordering's interval
+  coupling. With fixed marginals this is a local quadratic assignment, so the start matters. ε is relative to the
+  gradient's spread, and the stopping tolerance is relative to ‖G0‖. The position is the barycentric projection (ring:
+  also a circular projection), and the result is sorted to even ranks. Several starts are compared by the ε-free GW
+  objective at each ordering's interval coupling. There is also an alternating version (W by `m_step`, GW realigns,
+  repeat) and a GW barycenter version.
+- **ε.** eps_rel 0.3, picked by `MODE=tune` on separate seeds (lowest e_W averaged over the families). No plan needed a
+  retry at 0.3.
+- **Protocol.** confirm.py's graphs: n 300, 5 seeds × 10 graphs. Scores:
+  - rank correlation;
+  - e_W, the proposal's e for W re-estimated from the ordering alone;
+  - L2_W;
+  - sbm5 only: block ARI. Its blocks are equal and interchangeable, so Spearman penalises a correct grouping in
+    another order.
+
+  Paired t intervals over seeds.
+- **Result (e_W; sbm5 also ARI).**
+
+  | Family | Fiedler | GW, true W, from Fiedler | GW, true W, best start | Soft EM, true W | GW alternating | Learned soft EM |
+  |---|---|---|---|---|---|---|
+  | sbm5 (e_W / ARI) | 0.752 / 0.38 | 0.535 / 0.92 | 0.535 / 0.93 | 0.498 / 0.92 | 0.711 / 0.46 | 0.627 / 0.69 |
+  | ring | 0.741 | 0.685 (circular 0.649) | 0.635 | 0.585 | 0.775 | 0.703 |
+  | smooth_decay | 0.623 | 0.641 | — | 0.605 | 0.727 | 0.587 |
+  | powerlaw | 0.833 | 0.529 | — | 0.495 | 0.642 | 0.562 |
+
+  - At the true W, GW improves on its Fiedler start, except on smooth_decay. It loses to soft EM on e_W in all four
+    families: GW best start − soft EM is +0.034 to +0.050, with every interval above zero.
+  - With W learned, alternating GW loses to learned soft EM in all four families (+0.07 to +0.14, every interval above
+    zero). On smooth_decay and ring it ends worse than its Fiedler start: a blurred Ŵ makes GW smooth the ordering.
+  - The barycenter version (3 seeds, mixed n 150/300/600) adds nothing over Fiedler: sbm5 e_W 0.695 against 0.699,
+    and on smooth_decay it is worse.
+  - Time: 1–13 s per graph at n 300 (often the 500-iteration cap) against 0.02 s for one soft EM start; at n 3000 GW
+    converges in 20–30 iterations (about 1 s).
 
 ## Results so far (2026-10-02)
 
