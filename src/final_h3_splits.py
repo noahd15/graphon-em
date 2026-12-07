@@ -18,7 +18,7 @@ import numpy as np
 SRC = Path(__file__).resolve().parent            # src/: the scripts
 ROOT = SRC.parent                                  # the repo: results/, writeup/, data/
 SPLITS = Path(os.environ.get("SPLITS", Path.home() / "repos/graphdiff/results"))
-OUT = ROOT / "results/final_h3/splits"
+OUT = ROOT / os.environ.get("H3_DIR", "results/final_h3") / "splits"   # H3_DIR: results/final_h3_more for the 20-seed rerun
 DATASETS = ["gph_sbm5_n300", "gph_ring_n300", "gph_smooth_decay_n300", "gph_powerlaw_n300", "dd"]
 SEEDS = [int(s) for s in os.environ.get("SEEDS_H3", "5,6,7,8,9").split(",")]
 SYNTH = os.environ.get("SYNTH", "fresh"); assert SYNTH in ("relabel", "fresh"), SYNTH

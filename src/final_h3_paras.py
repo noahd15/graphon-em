@@ -19,7 +19,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent            # src/: the scripts
 ROOT = SRC.parent                                  # the repo: results/, writeup/, data/
-OUT = ROOT / "results/final_h3"
+OUT = ROOT / os.environ.get("H3_DIR", "results/final_h3")   # H3_DIR: results/final_h3_more for the 20-seed rerun
 dataset = sys.argv[1]
 ARM = os.environ.get("ARM", "fiedler"); assert ARM in ("fiedler", "em_rank", "em_map", "em_jitter"), ARM
 SEED = int(os.environ.get("SEED", 5))
