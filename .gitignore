@@ -1,3 +1,4 @@
 __pycache__/
 data/football/raw/
 results/final_h3/splits/
+results/final_fig/*.pkl

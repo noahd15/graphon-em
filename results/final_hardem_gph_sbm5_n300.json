@@ -1,0 +1,209 @@
+{
+ "protocol_note": "confirm.py (2026-10-28 protocol) already gave hard EM the three starts (Fiedler, degree, angular) and kept one per graph by objective (1) at its one-hot R, which equals the complete-data log-likelihood up to a constant (n log M). Checked before this run on confirm.py's seed 0 (sbm5 and ring, 10 graphs each): the two rules pick the same start on 20/20 graphs. This run keeps the start by the complete-data log-likelihood itself; it is the H1 rerun on fresh seeds 5-9 with the same rule.",
+ "per_seed": [
+  {
+   "fiedler rank": 0.8860928063219219,
+   "soft EM from fiedler": 0.3646086093254005,
+   "hard EM from fiedler": 0.5202212425271255,
+   "degree rank": 1.1136807941932492,
+   "soft EM from degree": 0.6666967694759511,
+   "hard EM from degree": 0.8662432209833515,
+   "angular rank": 0.8131119261775202,
+   "soft EM from angular": 0.27547870287057397,
+   "hard EM from angular": 0.3994656206197244,
+   "soft EM": 0.2703151900550623,
+   "hard EM": 0.32930194102457794,
+   "true positions (floor)": 4.182927548498473e-08
+  },
+  {
+   "fiedler rank": 0.8893923405757959,
+   "soft EM from fiedler": 0.4361034155501904,
+   "hard EM from fiedler": 0.5449531161615756,
+   "degree rank": 1.1163466764949213,
+   "soft EM from degree": 0.621071830861772,
+   "hard EM from degree": 0.9084635648198529,
+   "angular rank": 0.8245619409786046,
+   "soft EM from angular": 0.2973084202029092,
+   "hard EM from angular": 0.4052546899671447,
+   "soft EM": 0.24882134631494918,
+   "hard EM": 0.3647925176545512,
+   "true positions (floor)": 4.182927548498473e-08
+  },
+  {
+   "fiedler rank": 0.8841345108939658,
+   "soft EM from fiedler": 0.2800311709617707,
+   "hard EM from fiedler": 0.4242988452188176,
+   "degree rank": 1.1127421255658005,
+   "soft EM from degree": 0.6082445602644247,
+   "hard EM from degree": 0.8204876504139018,
+   "angular rank": 0.8647998370834379,
+   "soft EM from angular": 0.36316585898425846,
+   "hard EM from angular": 0.5109588788127881,
+   "soft EM": 0.2201089645711924,
+   "hard EM": 0.3988822760806798,
+   "true positions (floor)": 4.182927548498473e-08
+  },
+  {
+   "fiedler rank": 0.8648445008530715,
+   "soft EM from fiedler": 0.30977175022342746,
+   "hard EM from fiedler": 0.4301472141135879,
+   "degree rank": 1.112903450451435,
+   "soft EM from degree": 0.6394980648335752,
+   "hard EM from degree": 0.9214744882006034,
+   "angular rank": 0.8478574087181814,
+   "soft EM from angular": 0.330407407369281,
+   "hard EM from angular": 0.4995092741564175,
+   "soft EM": 0.25986685669630155,
+   "hard EM": 0.39065496673606664,
+   "true positions (floor)": 4.182927548498473e-08
+  },
+  {
+   "fiedler rank": 0.8859782668471151,
+   "soft EM from fiedler": 0.29090349497033974,
+   "hard EM from fiedler": 0.48626377483061817,
+   "degree rank": 1.1134479751801745,
+   "soft EM from degree": 0.5690404553223256,
+   "hard EM from degree": 0.8900013959926986,
+   "angular rank": 0.8038937354687866,
+   "soft EM from angular": 0.31223587270368747,
+   "hard EM from angular": 0.45543675764019415,
+   "soft EM": 0.23530025235081356,
+   "hard EM": 0.35796602725906085,
+   "true positions (floor)": 4.182927548498473e-08
+  }
+ ],
+ "tests": {
+  "H1": {
+   "a": "soft EM",
+   "b": "hard EM",
+   "mean": -0.12143702375332348,
+   "lo": -0.17450387008952298,
+   "hi": -0.06837017741712398,
+   "per_seed": [
+    -0.05898675096951561,
+    -0.115971171339602,
+    -0.1787733115094874,
+    -0.1307881100397651,
+    -0.12266577490824729
+   ],
+   "holds": true
+  },
+  "H1_fiedler_start": {
+   "a": "soft EM from fiedler",
+   "b": "hard EM from fiedler",
+   "mean": -0.14489315036411923,
+   "lo": -0.18682793657390995,
+   "hi": -0.1029583641543285,
+   "per_seed": [
+    -0.15561263320172503,
+    -0.10884970061138521,
+    -0.1442676742570469,
+    -0.12037546389016046,
+    -0.19536027986027843
+   ]
+  },
+  "soft_sel_minus_hard_fiedler": {
+   "a": "soft EM",
+   "b": "hard EM from fiedler",
+   "mean": -0.23429431657268118,
+   "lo": -0.29432438374778697,
+   "hi": -0.17426424939757537,
+   "per_seed": [
+    -0.2499060524720632,
+    -0.2961317698466264,
+    -0.20418988064762522,
+    -0.17028035741728637,
+    -0.2509635224798046
+   ]
+  },
+  "soft_sel_minus_hard_sel": {
+   "a": "soft EM",
+   "b": "hard EM",
+   "mean": -0.12143702375332348,
+   "lo": -0.17450387008952298,
+   "hi": -0.06837017741712398,
+   "per_seed": [
+    -0.05898675096951561,
+    -0.115971171339602,
+    -0.1787733115094874,
+    -0.1307881100397651,
+    -0.12266577490824729
+   ]
+  },
+  "hard_sel_minus_hard_fiedler": {
+   "a": "hard EM",
+   "b": "hard EM from fiedler",
+   "mean": -0.11285729281935768,
+   "lo": -0.20881577026694048,
+   "hi": -0.016898815371774872,
+   "per_seed": [
+    -0.1909193015025476,
+    -0.18016059850702443,
+    -0.025416569138137834,
+    -0.03949224737752127,
+    -0.12829774757155732
+   ]
+  },
+  "soft_fiedler_minus_hard_fiedler": {
+   "a": "soft EM from fiedler",
+   "b": "hard EM from fiedler",
+   "mean": -0.14489315036411923,
+   "lo": -0.18682793657390995,
+   "hi": -0.1029583641543285,
+   "per_seed": [
+    -0.15561263320172503,
+    -0.10884970061138521,
+    -0.1442676742570469,
+    -0.12037546389016046,
+    -0.19536027986027843
+   ]
+  },
+  "soft_sel_minus_soft_fiedler": {
+   "a": "soft EM",
+   "b": "soft EM from fiedler",
+   "mean": -0.08940116620856195,
+   "lo": -0.16066410647319743,
+   "hi": -0.018138225943926473,
+   "per_seed": [
+    -0.09429341927033819,
+    -0.1872820692352412,
+    -0.059922206390578325,
+    -0.049904893527125904,
+    -0.05560324261952618
+   ]
+  }
+ },
+ "best_competitor": "hard EM",
+ "start_picks": {
+  "soft": {
+   "angular": 29,
+   "fiedler": 19,
+   "degree": 2
+  },
+  "hard": {
+   "angular": 29,
+   "fiedler": 21
+  },
+  "hard_obj1": {
+   "angular": 29,
+   "fiedler": 21
+  }
+ },
+ "hard_pick_agreement": 50,
+ "config": {
+  "dataset": "gph_sbm5_n300",
+  "seeds": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "K": 10,
+  "n": 300,
+  "M": 256,
+  "hold": 0.1,
+  "iters": 40,
+  "hard_sweeps": 5
+ }
+}

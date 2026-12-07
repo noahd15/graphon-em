@@ -1,0 +1,1181 @@
+{
+ "compare": {
+  "em_rank": {
+   "datasets": {
+    "gph_sbm5_n300": {
+     "mean": 0.044309553232916084,
+     "lo": -0.3253017593838734,
+     "hi": 0.41392086584970555,
+     "n": 5,
+     "favour": 1,
+     "per_seed": [
+      0.13393140189150143,
+      -0.48401784515463697,
+      0.1479217990020597,
+      0.19774068750234858,
+      0.22597172292330767
+     ],
+     "per_stat": {
+      "degree": 0.3048455332054832,
+      "clustering": 0.015358875310570374,
+      "orbit": -0.09098063491190242,
+      "spectral": -0.051985560672486816
+     },
+     "max_dW": 0.0
+    },
+    "gph_ring_n300": {
+     "mean": -0.5363902824250435,
+     "lo": -1.873577193245987,
+     "hi": 0.8007966283959,
+     "n": 5,
+     "favour": 4,
+     "per_seed": [
+      -2.335400471768737,
+      -0.25718684498887245,
+      0.5724599284221565,
+      -0.40419589001934453,
+      -0.2576281337704195
+     ],
+     "per_stat": {
+      "degree": -1.468401855251285,
+      "clustering": 0.44454388336030204,
+      "orbit": 0.03373316057046407,
+      "spectral": -1.1554363183796545
+     },
+     "max_dW": 0.0
+    },
+    "gph_smooth_decay_n300": {
+     "mean": -0.451428412042228,
+     "lo": -1.7628456216114186,
+     "hi": 0.8599887975269624,
+     "n": 5,
+     "favour": 4,
+     "per_seed": [
+      -1.5993762401167966,
+      -0.36162917878292555,
+      -0.8621587463714073,
+      1.2547854508560943,
+      -0.6887633457961051
+     ],
+     "per_stat": {
+      "degree": -1.466351485579981,
+      "clustering": 0.6147844421830118,
+      "orbit": -0.11346524811052638,
+      "spectral": -0.8406813566614162
+     },
+     "max_dW": 0.0
+    },
+    "gph_powerlaw_n300": {
+     "mean": -0.7833411456417684,
+     "lo": -1.8573920085990556,
+     "hi": 0.29070971731551876,
+     "n": 5,
+     "favour": 4,
+     "per_seed": [
+      -2.1001177580904473,
+      -0.7158032347033447,
+      -0.6122921769344358,
+      -0.8116957486799242,
+      0.32320319019931076
+     ],
+     "per_stat": {
+      "degree": -0.8095766866467035,
+      "clustering": 0.6437400619228665,
+      "orbit": 0.21759587503191674,
+      "spectral": -3.185123832875153
+     },
+     "max_dW": 0.0
+    },
+    "dd": {
+     "mean": 0.36653667681479485,
+     "lo": -0.06774907506498512,
+     "hi": 0.8008224286945749,
+     "n": 5,
+     "favour": 1,
+     "per_seed": [
+      0.21091924384485072,
+      0.5202064098411241,
+      -0.0740534844525798,
+      0.31443723413260577,
+      0.8611739807079736
+     ],
+     "per_stat": {
+      "degree": 0.7003312008171694,
+      "clustering": 0.079920885151751,
+      "orbit": 0.6283949887417943,
+      "spectral": 0.057499632548464755
+     },
+     "max_dW": 0.0
+    }
+   },
+   "pooled": {
+    "mean": -0.2720627220122658,
+    "lo": -0.6224662391101634,
+    "hi": 0.0783407950856318,
+    "n": 25,
+    "favour": 14,
+    "sign_p": 0.6900379657745361
+   }
+  },
+  "em_map": {
+   "datasets": {
+    "gph_sbm5_n300": {
+     "mean": 0.8819197716503316,
+     "lo": 0.6307649358835883,
+     "hi": 1.133074607417075,
+     "n": 5,
+     "favour": 0,
+     "per_seed": [
+      0.9014182481787026,
+      0.6693099025583188,
+      0.8607617566977936,
+      1.206621271073797,
+      0.7714876797430461
+     ],
+     "per_stat": {
+      "degree": 1.3925793583463952,
+      "clustering": 1.1034297103230486,
+      "orbit": 0.32920247688519294,
+      "spectral": 0.7024675410466898
+     },
+     "max_dW": 0.0
+    },
+    "gph_ring_n300": {
+     "mean": 0.19405835357130363,
+     "lo": -1.2818564345303423,
+     "hi": 1.6699731416729495,
+     "n": 5,
+     "favour": 2,
+     "per_seed": [
+      -1.6951351399943713,
+      0.5951994537698697,
+      1.0103469265205585,
+      1.2474749320568999,
+      -0.18759440449643863
+     ],
+     "per_stat": {
+      "degree": -0.6596708197052804,
+      "clustering": 1.8736850625792774,
+      "orbit": 0.3572789269585085,
+      "spectral": -0.7950597555472912
+     },
+     "max_dW": 0.0
+    },
+    "gph_smooth_decay_n300": {
+     "mean": -0.5403528443655418,
+     "lo": -1.665461639319774,
+     "hi": 0.5847559505886905,
+     "n": 5,
+     "favour": 3,
+     "per_seed": [
+      -1.8342031999590562,
+      0.4268200162623403,
+      -0.8414902098442293,
+      0.2134713795538385,
+      -0.666362207840602
+     ],
+     "per_stat": {
+      "degree": -1.7299067448293706,
+      "clustering": 0.39751817294345154,
+      "orbit": -0.12261217721537802,
+      "spectral": -0.7064106283608702
+     },
+     "max_dW": 0.0
+    },
+    "gph_powerlaw_n300": {
+     "mean": -0.4100737819927301,
+     "lo": -1.5306256235287825,
+     "hi": 0.7104780595433224,
+     "n": 5,
+     "favour": 3,
+     "per_seed": [
+      -1.892426178613289,
+      0.47272848195498784,
+      -0.3509429737727945,
+      -0.39628497551461045,
+      0.11655673598205535
+     ],
+     "per_stat": {
+      "degree": 0.24231961126615387,
+      "clustering": 0.4189907722578895,
+      "orbit": 0.1595800233385253,
+      "spectral": -2.4611855348334895
+     },
+     "max_dW": 0.0
+    },
+    "dd": {
+     "mean": 0.4326458393589297,
+     "lo": -0.012229565103751616,
+     "hi": 0.877521243821611,
+     "n": 5,
+     "favour": 0,
+     "per_seed": [
+      0.7695113361367604,
+      0.1595270899271321,
+      0.014997941365791106,
+      0.3994048303572097,
+      0.8197879990077553
+     ],
+     "per_stat": {
+      "degree": 0.37879532578964914,
+      "clustering": 0.4895850553963603,
+      "orbit": 0.6960471595024159,
+      "spectral": 0.16615581674729357
+     },
+     "max_dW": 0.0
+    }
+   },
+   "pooled": {
+    "mean": 0.11163946764445862,
+    "lo": -0.26397725201143873,
+    "hi": 0.4872561873003559,
+    "n": 25,
+    "favour": 8,
+    "sign_p": 0.10775214433670044
+   }
+  },
+  "em_jitter": {
+   "datasets": {
+    "gph_sbm5_n300": {
+     "mean": 0.5375934777355986,
+     "lo": 0.18400343368875405,
+     "hi": 0.8911835217824432,
+     "n": 5,
+     "favour": 0,
+     "per_seed": [
+      0.5347026741829626,
+      0.2087684473631685,
+      0.9415559453953286,
+      0.6602918159842924,
+      0.3426485057522408
+     ],
+     "per_stat": {
+      "degree": 0.7139683960891567,
+      "clustering": 0.852908219807382,
+      "orbit": 0.12112045958424425,
+      "spectral": 0.46237683546161107
+     },
+     "max_dW": 0.0
+    },
+    "gph_ring_n300": {
+     "mean": -0.1972450704433652,
+     "lo": -0.6647579968097546,
+     "hi": 0.27026785592302416,
+     "n": 5,
+     "favour": 4,
+     "per_seed": [
+      -0.3960229765095919,
+      -0.2805305153798764,
+      -0.13966382200465124,
+      -0.5810444857528843,
+      0.4110364474301775
+     ],
+     "per_stat": {
+      "degree": -1.3124890589146272,
+      "clustering": 1.396712623991775,
+      "orbit": 0.2503183557678335,
+      "spectral": -1.1235222026184426
+     },
+     "max_dW": 0.0
+    },
+    "gph_smooth_decay_n300": {
+     "mean": 0.18880490590781118,
+     "lo": -1.531944316497552,
+     "hi": 1.9095541283131743,
+     "n": 5,
+     "favour": 3,
+     "per_seed": [
+      -1.4277165228993074,
+      0.6348417664128954,
+      -0.504102487886336,
+      2.2724336811127586,
+      -0.03143190720095451
+     ],
+     "per_stat": {
+      "degree": -0.9492501948947829,
+      "clustering": 1.5711721243190753,
+      "orbit": 0.2973536682247892,
+      "spectral": -0.1640559740178364
+     },
+     "max_dW": 0.0
+    },
+    "gph_powerlaw_n300": {
+     "mean": -0.262812644031244,
+     "lo": -1.201945629153815,
+     "hi": 0.676320341091327,
+     "n": 5,
+     "favour": 3,
+     "per_seed": [
+      -1.5100244037654487,
+      0.040842657607163546,
+      -0.20192065717791674,
+      0.5301326621815543,
+      -0.1730934790015722
+     ],
+     "per_stat": {
+      "degree": 0.26240538424424964,
+      "clustering": 0.8646895675124089,
+      "orbit": 0.058108842578179234,
+      "spectral": -2.236454370459813
+     },
+     "max_dW": 0.0
+    },
+    "dd": {
+     "mean": 0.36565337308805557,
+     "lo": -0.24596773758310653,
+     "hi": 0.9772744837592177,
+     "n": 5,
+     "favour": 0,
+     "per_seed": [
+      0.27442530857538294,
+      0.027828548134449432,
+      0.13721766391230697,
+      0.15598764317939942,
+      1.232807701638739
+     ],
+     "per_stat": {
+      "degree": 0.8453258981834819,
+      "clustering": 0.21888795259830668,
+      "orbit": 0.36426423762275817,
+      "spectral": 0.03413540394767554
+     },
+     "max_dW": 0.0
+    }
+   },
+   "pooled": {
+    "mean": 0.12639880845137122,
+    "lo": -0.1918336988622177,
+    "hi": 0.4446313157649602,
+    "n": 25,
+    "favour": 10,
+    "sign_p": 0.42435622215270996
+   }
+  }
+ },
+ "verdict": {
+  "even_spaced_order_wins": false,
+  "crowding_supported": false,
+  "em_rank_pooled_above_zero": false,
+  "complete": true
+ },
+ "degree_starts": {
+  "gph_sbm5_n300": {
+   "final": {
+    "fiedler": [
+     106,
+     320
+    ],
+    "em_rank": [
+     106,
+     320
+    ],
+    "em_map": [
+     106,
+     320
+    ],
+    "em_jitter": [
+     106,
+     320
+    ]
+   },
+   "midway": {
+    "em_rank": [
+     131,
+     320
+    ],
+    "em_map": [
+     131,
+     320
+    ]
+   }
+  },
+  "gph_ring_n300": {
+   "final": {
+    "fiedler": [
+     73,
+     320
+    ],
+    "em_rank": [
+     73,
+     320
+    ],
+    "em_map": [
+     73,
+     320
+    ],
+    "em_jitter": [
+     73,
+     320
+    ]
+   },
+   "midway": {
+    "em_rank": [
+     52,
+     320
+    ],
+    "em_map": [
+     52,
+     320
+    ]
+   }
+  },
+  "gph_smooth_decay_n300": {
+   "final": {
+    "fiedler": [
+     0,
+     320
+    ],
+    "em_rank": [
+     0,
+     320
+    ],
+    "em_map": [
+     0,
+     320
+    ],
+    "em_jitter": [
+     0,
+     320
+    ]
+   },
+   "midway": {
+    "em_rank": [
+     0,
+     320
+    ],
+    "em_map": [
+     0,
+     320
+    ]
+   }
+  },
+  "gph_powerlaw_n300": {
+   "final": {
+    "fiedler": [
+     36,
+     320
+    ],
+    "em_rank": [
+     36,
+     320
+    ],
+    "em_map": [
+     36,
+     320
+    ],
+    "em_jitter": [
+     36,
+     320
+    ]
+   },
+   "midway": {
+    "em_rank": [
+     7,
+     320
+    ],
+    "em_map": [
+     7,
+     320
+    ]
+   }
+  },
+  "dd": {
+   "final": {
+    "fiedler": [
+     62,
+     4120
+    ],
+    "em_rank": [
+     62,
+     4120
+    ],
+    "em_map": [
+     62,
+     4120
+    ],
+    "em_jitter": [
+     62,
+     4120
+    ]
+   },
+   "midway": {
+    "em_rank": [
+     56,
+     4120
+    ],
+    "em_map": [
+     56,
+     4120
+    ]
+   }
+  }
+ },
+ "raw": {
+  "gph_sbm5_n300/fiedler": {
+   "mmd": [
+    0.1254648069011291,
+    0.08908141687516284,
+    0.3519779545323104,
+    0.24257426712681932
+   ],
+   "starts": {
+    "fiedler": 142,
+    "degree": 106,
+    "angular": 72
+   },
+   "ll_used": -0.22534156301990152,
+   "cells_used": 64.0
+  },
+  "gph_sbm5_n300/em_rank": {
+   "mmd": [
+    0.16141697167938593,
+    0.08052907996398759,
+    0.3289629420752228,
+    0.2515086905338063
+   ],
+   "starts": {
+    "fiedler": 142,
+    "degree": 106,
+    "angular": 72
+   },
+   "ll_used": -0.22844451065175236,
+   "cells_used": 64.0
+  },
+  "gph_sbm5_n300/em_map": {
+   "mmd": [
+    0.5938049657472242,
+    0.18364225366096137,
+    0.4802549219791393,
+    0.581391363775669
+   ],
+   "starts": {
+    "fiedler": 142,
+    "degree": 106,
+    "angular": 72
+   },
+   "ll_used": -0.13497541344258934,
+   "cells_used": 37.034375
+  },
+  "gph_sbm5_n300/em_jitter": {
+   "mmd": [
+    0.3932380527538001,
+    0.16516153911113127,
+    0.38939214531811117,
+    0.5166100431818201
+   ],
+   "starts": {
+    "fiedler": 142,
+    "degree": 106,
+    "angular": 72
+   },
+   "ll_used": -0.13497541344258934,
+   "cells_used": 37.034375
+  },
+  "gph_ring_n300/fiedler": {
+   "mmd": [
+    0.19393111124980428,
+    0.008659084243775794,
+    0.24132370607908396,
+    0.40985410893013247
+   ],
+   "starts": {
+    "fiedler": 228,
+    "degree": 73,
+    "angular": 19
+   },
+   "ll_used": -0.1858945909421891,
+   "cells_used": 64.0
+  },
+  "gph_ring_n300/em_rank": {
+   "mmd": [
+    0.052419899134262635,
+    0.014070922694509625,
+    0.25458711684569546,
+    0.12548421659638684
+   ],
+   "starts": {
+    "fiedler": 228,
+    "degree": 73,
+    "angular": 19
+   },
+   "ll_used": -0.18809457924216985,
+   "cells_used": 64.0
+  },
+  "gph_ring_n300/em_map": {
+   "mmd": [
+    0.12007523115823134,
+    0.0522609605273213,
+    0.3322380390680205,
+    0.1859713810309085
+   ],
+   "starts": {
+    "fiedler": 228,
+    "degree": 73,
+    "angular": 19
+   },
+   "ll_used": -0.13338843490928412,
+   "cells_used": 47.51875
+  },
+  "gph_ring_n300/em_jitter": {
+   "mmd": [
+    0.053808558369648464,
+    0.0246786413112845,
+    0.28043513845470314,
+    0.12096927532583375
+   ],
+   "starts": {
+    "fiedler": 228,
+    "degree": 73,
+    "angular": 19
+   },
+   "ll_used": -0.13338843490928412,
+   "cells_used": 47.51875
+  },
+  "gph_smooth_decay_n300/fiedler": {
+   "mmd": [
+    0.0814421500068108,
+    0.00892432226699964,
+    0.16683220302417662,
+    0.17449147940620313
+   ],
+   "starts": {
+    "fiedler": 319,
+    "degree": 0,
+    "angular": 1
+   },
+   "ll_used": -0.14785581426694988,
+   "cells_used": 64.0
+  },
+  "gph_smooth_decay_n300/em_rank": {
+   "mmd": [
+    0.019943310283605298,
+    0.02265429248503974,
+    0.1430916032090262,
+    0.08731756857749065
+   ],
+   "starts": {
+    "fiedler": 319,
+    "degree": 0,
+    "angular": 1
+   },
+   "ll_used": -0.1353735291864723,
+   "cells_used": 64.0
+  },
+  "gph_smooth_decay_n300/em_map": {
+   "mmd": [
+    0.01816221054411078,
+    0.016020623171918703,
+    0.15234155801976357,
+    0.09546636209251443
+   ],
+   "starts": {
+    "fiedler": 319,
+    "degree": 0,
+    "angular": 1
+   },
+   "ll_used": -0.12749634061474352,
+   "cells_used": 62.115625
+  },
+  "gph_smooth_decay_n300/em_jitter": {
+   "mmd": [
+    0.060688550633198265,
+    0.06106423210554359,
+    0.24233897645250266,
+    0.18140362645756425
+   ],
+   "starts": {
+    "fiedler": 319,
+    "degree": 0,
+    "angular": 1
+   },
+   "ll_used": -0.12749634061474352,
+   "cells_used": 62.115625
+  },
+  "gph_powerlaw_n300/fiedler": {
+   "mmd": [
+    0.2975721537513887,
+    0.010530397045635898,
+    0.16241586375534037,
+    0.734226109175943
+   ],
+   "starts": {
+    "fiedler": 268,
+    "degree": 36,
+    "angular": 16
+   },
+   "ll_used": -0.1564417265355587,
+   "cells_used": 64.0
+  },
+  "gph_powerlaw_n300/em_rank": {
+   "mmd": [
+    0.15519653502861536,
+    0.01689820802987585,
+    0.20272017871101652,
+    0.03888996021098197
+   ],
+   "starts": {
+    "fiedler": 268,
+    "degree": 36,
+    "angular": 16
+   },
+   "ll_used": -0.13393857141491025,
+   "cells_used": 64.0
+  },
+  "gph_powerlaw_n300/em_map": {
+   "mmd": [
+    0.36658527108771716,
+    0.02566254116834865,
+    0.1899154045242821,
+    0.09145426804615431
+   ],
+   "starts": {
+    "fiedler": 268,
+    "degree": 36,
+    "angular": 16
+   },
+   "ll_used": -0.13030526842921972,
+   "cells_used": 60.63125
+  },
+  "gph_powerlaw_n300/em_jitter": {
+   "mmd": [
+    0.3697848670776025,
+    0.029644154579398174,
+    0.17528828398832402,
+    0.08647400883766587
+   ],
+   "starts": {
+    "fiedler": 268,
+    "degree": 36,
+    "angular": 16
+   },
+   "ll_used": -0.13030526842921972,
+   "cells_used": 60.63125
+  },
+  "dd/fiedler": {
+   "mmd": [
+    0.06702067970410201,
+    0.26059131318220496,
+    0.07143950351509024,
+    0.11013388235998549
+   ],
+   "starts": {
+    "fiedler": 3322,
+    "degree": 62,
+    "angular": 736
+   },
+   "ll_used": -0.18269014598223046,
+   "cells_used": 63.53058252427185
+  },
+  "dd/em_rank": {
+   "mmd": [
+    0.12167129557326439,
+    0.2875612105971916,
+    0.11943546149558042,
+    0.11611941790613145
+   ],
+   "starts": {
+    "fiedler": 3322,
+    "degree": 62,
+    "angular": 736
+   },
+   "ll_used": -0.1353647733694937,
+   "cells_used": 63.53058252427185
+  },
+  "dd/em_map": {
+   "mmd": [
+    0.08631696922102186,
+    0.43029551691936446,
+    0.128680380302235,
+    0.12943510393278573
+   ],
+   "starts": {
+    "fiedler": 3322,
+    "degree": 62,
+    "angular": 736
+   },
+   "ll_used": -0.07574126884901841,
+   "cells_used": 56.94077669902913
+  },
+  "dd/em_jitter": {
+   "mmd": [
+    0.15330842130615743,
+    0.3317120411588893,
+    0.1065920489091127,
+    0.11321592530919997
+   ],
+   "starts": {
+    "fiedler": 3322,
+    "degree": 62,
+    "angular": 736
+   },
+   "ll_used": -0.07574126884901841,
+   "cells_used": 56.94077669902913
+  }
+ },
+ "seeds": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "datasets": [
+  "gph_sbm5_n300",
+  "gph_ring_n300",
+  "gph_smooth_decay_n300",
+  "gph_powerlaw_n300",
+  "dd"
+ ],
+ "splits": {
+  "gph_sbm5_n300_s5": {
+   "dataset": "gph_sbm5_n300",
+   "seed": 5,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((5, zlib.crc32('sbm5'))) = (5, 2508005097)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((5, zlib.crc32('gph_sbm5_n300'))) = (5, 2710099865)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.975000000000005
+  },
+  "gph_sbm5_n300_s6": {
+   "dataset": "gph_sbm5_n300",
+   "seed": 6,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((6, zlib.crc32('sbm5'))) = (6, 2508005097)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((6, zlib.crc32('gph_sbm5_n300'))) = (6, 2710099865)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.956041666666666
+  },
+  "gph_sbm5_n300_s7": {
+   "dataset": "gph_sbm5_n300",
+   "seed": 7,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((7, zlib.crc32('sbm5'))) = (7, 2508005097)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((7, zlib.crc32('gph_sbm5_n300'))) = (7, 2710099865)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.972604166666665
+  },
+  "gph_sbm5_n300_s8": {
+   "dataset": "gph_sbm5_n300",
+   "seed": 8,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((8, zlib.crc32('sbm5'))) = (8, 2508005097)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((8, zlib.crc32('gph_sbm5_n300'))) = (8, 2710099865)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.98916666666667
+  },
+  "gph_sbm5_n300_s9": {
+   "dataset": "gph_sbm5_n300",
+   "seed": 9,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((9, zlib.crc32('sbm5'))) = (9, 2508005097)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((9, zlib.crc32('gph_sbm5_n300'))) = (9, 2710099865)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.965937499999997
+  },
+  "gph_ring_n300_s5": {
+   "dataset": "gph_ring_n300",
+   "seed": 5,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((5, zlib.crc32('ring'))) = (5, 2413622646)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((5, zlib.crc32('gph_ring_n300'))) = (5, 2604100845)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.942604166666664
+  },
+  "gph_ring_n300_s6": {
+   "dataset": "gph_ring_n300",
+   "seed": 6,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((6, zlib.crc32('ring'))) = (6, 2413622646)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((6, zlib.crc32('gph_ring_n300'))) = (6, 2604100845)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.967083333333335
+  },
+  "gph_ring_n300_s7": {
+   "dataset": "gph_ring_n300",
+   "seed": 7,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((7, zlib.crc32('ring'))) = (7, 2413622646)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((7, zlib.crc32('gph_ring_n300'))) = (7, 2604100845)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.02302083333333
+  },
+  "gph_ring_n300_s8": {
+   "dataset": "gph_ring_n300",
+   "seed": 8,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((8, zlib.crc32('ring'))) = (8, 2413622646)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((8, zlib.crc32('gph_ring_n300'))) = (8, 2604100845)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.990937499999996
+  },
+  "gph_ring_n300_s9": {
+   "dataset": "gph_ring_n300",
+   "seed": 9,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((9, zlib.crc32('ring'))) = (9, 2413622646)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((9, zlib.crc32('gph_ring_n300'))) = (9, 2604100845)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.013854166666667
+  },
+  "gph_smooth_decay_n300_s5": {
+   "dataset": "gph_smooth_decay_n300",
+   "seed": 5,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((5, zlib.crc32('smooth_decay'))) = (5, 34097325)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((5, zlib.crc32('gph_smooth_decay_n300'))) = (5, 3749962936)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.979270833333333
+  },
+  "gph_smooth_decay_n300_s6": {
+   "dataset": "gph_smooth_decay_n300",
+   "seed": 6,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((6, zlib.crc32('smooth_decay'))) = (6, 34097325)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((6, zlib.crc32('gph_smooth_decay_n300'))) = (6, 3749962936)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.052916666666672
+  },
+  "gph_smooth_decay_n300_s7": {
+   "dataset": "gph_smooth_decay_n300",
+   "seed": 7,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((7, zlib.crc32('smooth_decay'))) = (7, 34097325)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((7, zlib.crc32('gph_smooth_decay_n300'))) = (7, 3749962936)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.024062500000001
+  },
+  "gph_smooth_decay_n300_s8": {
+   "dataset": "gph_smooth_decay_n300",
+   "seed": 8,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((8, zlib.crc32('smooth_decay'))) = (8, 34097325)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((8, zlib.crc32('gph_smooth_decay_n300'))) = (8, 3749962936)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.019166666666665
+  },
+  "gph_smooth_decay_n300_s9": {
+   "dataset": "gph_smooth_decay_n300",
+   "seed": 9,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((9, zlib.crc32('smooth_decay'))) = (9, 34097325)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((9, zlib.crc32('gph_smooth_decay_n300'))) = (9, 3749962936)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.960312500000002
+  },
+  "gph_powerlaw_n300_s5": {
+   "dataset": "gph_powerlaw_n300",
+   "seed": 5,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((5, zlib.crc32('powerlaw'))) = (5, 3238351771)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((5, zlib.crc32('gph_powerlaw_n300'))) = (5, 1707882852)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.01822916666667
+  },
+  "gph_powerlaw_n300_s6": {
+   "dataset": "gph_powerlaw_n300",
+   "seed": 6,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((6, zlib.crc32('powerlaw'))) = (6, 3238351771)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((6, zlib.crc32('gph_powerlaw_n300'))) = (6, 1707882852)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.024895833333332
+  },
+  "gph_powerlaw_n300_s7": {
+   "dataset": "gph_powerlaw_n300",
+   "seed": 7,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((7, zlib.crc32('powerlaw'))) = (7, 3238351771)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((7, zlib.crc32('gph_powerlaw_n300'))) = (7, 1707882852)",
+   "mean_nodes": 300.0,
+   "mean_degree": 10.02375
+  },
+  "gph_powerlaw_n300_s8": {
+   "dataset": "gph_powerlaw_n300",
+   "seed": 8,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((8, zlib.crc32('powerlaw'))) = (8, 3238351771)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((8, zlib.crc32('gph_powerlaw_n300'))) = (8, 1707882852)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.978958333333335
+  },
+  "gph_powerlaw_n300_s9": {
+   "dataset": "gph_powerlaw_n300",
+   "seed": 9,
+   "sizes": {
+    "train": 64,
+    "val": 8,
+    "test": 16
+   },
+   "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+   "draw_generator": "np.random.default_rng((9, zlib.crc32('powerlaw'))) = (9, 3238351771)",
+   "shuffle_and_relabel_generator": "np.random.default_rng((9, zlib.crc32('gph_powerlaw_n300'))) = (9, 1707882852)",
+   "mean_nodes": 300.0,
+   "mean_degree": 9.996041666666665
+  },
+  "dd_s5": {
+   "dataset": "dd",
+   "seed": 5,
+   "sizes": {
+    "train": 824,
+    "val": 118,
+    "test": 236
+   },
+   "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+   "draw_generator": null,
+   "shuffle_and_relabel_generator": "np.random.default_rng((5, zlib.crc32('dd'))) = (5, 177674525)",
+   "mean_nodes": 284.6468446601942,
+   "mean_degree": 4.96693331190741
+  },
+  "dd_s6": {
+   "dataset": "dd",
+   "seed": 6,
+   "sizes": {
+    "train": 824,
+    "val": 118,
+    "test": 236
+   },
+   "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+   "draw_generator": null,
+   "shuffle_and_relabel_generator": "np.random.default_rng((6, zlib.crc32('dd'))) = (6, 177674525)",
+   "mean_nodes": 285.58252427184465,
+   "mean_degree": 4.984705437092266
+  },
+  "dd_s7": {
+   "dataset": "dd",
+   "seed": 7,
+   "sizes": {
+    "train": 824,
+    "val": 118,
+    "test": 236
+   },
+   "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+   "draw_generator": null,
+   "shuffle_and_relabel_generator": "np.random.default_rng((7, zlib.crc32('dd'))) = (7, 177674525)",
+   "mean_nodes": 296.49150485436894,
+   "mean_degree": 4.987555602941604
+  },
+  "dd_s8": {
+   "dataset": "dd",
+   "seed": 8,
+   "sizes": {
+    "train": 824,
+    "val": 118,
+    "test": 236
+   },
+   "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+   "draw_generator": null,
+   "shuffle_and_relabel_generator": "np.random.default_rng((8, zlib.crc32('dd'))) = (8, 177674525)",
+   "mean_nodes": 288.6031553398058,
+   "mean_degree": 4.984391634735087
+  },
+  "dd_s9": {
+   "dataset": "dd",
+   "seed": 9,
+   "sizes": {
+    "train": 824,
+    "val": 118,
+    "test": 236
+   },
+   "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+   "draw_generator": null,
+   "shuffle_and_relabel_generator": "np.random.default_rng((9, zlib.crc32('dd'))) = (9, 177674525)",
+   "mean_nodes": 286.2985436893204,
+   "mean_degree": 4.965711597376638
+  }
+ }
+}

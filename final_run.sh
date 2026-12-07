@@ -28,14 +28,14 @@ gpu)
   }
   run_queue() {   # $1: GPU; reads "dataset arm seed" lines
     xargs -P 3 -L 1 bash -c 'cd ~/repos/paras && LD_PRELOAD=/array/dahlenw/miniconda3/envs/digress/lib/libgomp.so.1 CUDA_VISIBLE_DEVICES='"$1"' \
-      ARM=$1 SEED=$2 '"$PY"' '"$HERE"'/final_h3_paras.py $0 > '"$HERE"'/results/final_h3/logs/$0_$1_s$2.log 2>&1'
+      ARM=$1 SEED=$2 '"$PY"' '"$HERE"'/src/final_h3_paras.py $0 > '"$HERE"'/results/final_h3/logs/$0_$1_s$2.log 2>&1'
   }
   job_list | awk 'NR % 2 == 1' | run_queue 0 &
   job_list | awk 'NR % 2 == 0' | run_queue 1 &
   wait
   ;;
 report)
-  cd "$HERE" && "$PY" final_h3_report.py | tee results/final_h3/report.txt
+  cd "$HERE" && "$PY" src/final_h3_report.py | tee results/final_h3/report.txt
   ;;
 *) echo "usage: $0 cpu|gpu|report"; exit 1 ;;
 esac
