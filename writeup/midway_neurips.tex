@@ -1,0 +1,446 @@
+% CS 6362 midway report, NeurIPS preprint style. Build: pdflatex, bibtex, pdflatex x2 (or latexmk -pdf), with
+% neurips_2025.sty in this folder (from the NeurIPS style zip). Output to submit: midway_dahle.pdf.
+% Without the style file it falls back to plain article with 1in margins, so the content can still be checked.
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\IfFileExists{neurips_2025.sty}{\usepackage[preprint]{neurips_2025}}{\usepackage[margin=1in]{geometry}\usepackage{natbib}}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsfonts,amsmath,amssymb,amsthm,bm,nicefrac,microtype,xcolor,graphicx,enumitem}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\cut}{\square}
+\newtheorem{proposition}{Proposition}
+\newcommand{\planned}{\textsf{\small[planned]}}
+
+\title{Can Likelihood or the Cut Norm Recover Graphon Node Positions?\\
+  \large CS 6362 Midway Report}
+\author{Noah Dahle\\ Vanderbilt University\\ \texttt{noah.dahle@vanderbilt.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Graphon-based graph generators need a latent position for every node of every training graph, and in practice take it
+from a degree or spectral (Fiedler) ordering. On graphons whose degree function is constant, those orderings carry
+little or no positional information. I ask whether positions inferred by a likelihood (mean-field EM) or by a cut-norm
+objective do better, and whether better positions improve a downstream generator. In pre-registered tests on four
+synthetic families, soft EM with likelihood-based start selection beats every ordering and hard EM on both
+equal-degree families (H1), and a cut-norm refinement makes positions worse on every family (H2). A short argument
+explains why: at $n=300$ and average degree 10 the cut norm's noise floor at the true positions exceeds what fitted
+positions reach. In a pre-registered downstream test, EM's MAP cells did not change generation quality (pooled log MMD
+ratio $-0.16$ $[-0.45,+0.12]$), while EM's ordering, evenly spaced, improved it ($-0.41$ $[-0.65,-0.17]$; a secondary,
+unverdicted arm).
+\end{abstract}
+
+\section{Problem formulation and motivation}
+\label{sec:problem}
+\textbf{Motivation.} A graphon $W:[0,1]^2\to[0,1]$ generates a graph by drawing $t_i\sim\mathrm U[0,1]$ and
+$A_{ij}\sim\mathrm{Bernoulli}(W(t_i,t_j))$~\cite{lovasz2006,borgs2008}. My graphon-prior diffusion generator (PARAS,
+my own prior work) fits $W$ from graph moments and trains a denoiser whose input features read $W$ at each node's
+position. During training those positions come from the Fiedler rank~\cite{fiedler1973,atkins1998}, as in
+sorting-based estimators that use degree~\cite{chan2014,sogan2026jgs}. When the degree function
+$d(t)=\int_0^1W(t,s)\,ds$ is constant (equal-sized blocks, a ring), degree carries no positional information, and
+\S\ref{sec:theory} shows the Fiedler vector folds the ring. The question is whether inference does better, and which
+objective it should use.
+
+\textbf{Formal setup.} Discretize $[0,1]$ into $M=256$ cells; $W\in[0,1]^{M\times M}$ is symmetric. Node $i$ of graph $g$
+has a posterior $\bm r_i\in\Delta_M$ over cells, stacked as $R_g\in\mathbb R^{n\times M}$. For graphs
+$A_1,\dots,A_K$ from one graphon, the likelihood objective is the evidence lower bound
+\begin{equation}
+  \mathcal L(W,R)=\sum_{g}\Big[\sum_{i<j}\sum_{a,b} r_{ia}r_{jb}\big(A_{ij}\log W_{ab}+(1-A_{ij})\log(1-W_{ab})\big)
+  -\sum_i \mathrm{KL}(\bm r_i\,\|\,\mathrm U_M)\Big],
+  \label{eq:elbo}
+\end{equation}
+the variational EM of the stochastic block model with $M$ classes~\cite{daudin2008}. The cut-norm objective
+(\S\ref{sec:changes}) replaces the likelihood for a graph with $W$ fixed by
+\begin{equation}
+  \min_{R_g}\ \frac{1}{\rho\,|O_g|}\big\|R_g^\top A_gR_g-W\circ(R_g^\top O_gR_g)\big\|_\cut,\qquad
+  \|U\|_\cut=\max_{S,T\subseteq[M]}\Big|\sum_{a\in S,b\in T}U_{ab}\Big|,
+  \label{eq:cut}
+\end{equation}
+where $O_g$ masks observed pairs and $\rho$ is the density. Positions are scored by
+$e(R)=\|\hat P-P\|_F/\|P\|_F$ over $i\neq j$, with $P_{ij}=W^\star(t_i,t_j)$ and $\hat P_{ij}=\bm r_i^\top W\bm r_j$.
+This edge-probability error is invariant to the symmetries of $W$ (rotating a ring, permuting equal blocks), which
+position-wise errors are not. Point positions use bilinear weights on their two neighbouring cells, so the truth scores
+exactly $e=0$.
+
+\textbf{Hypotheses.} H1 and H2 are from the proposal; their test protocols were fixed and committed on 2026-10-28,
+before the runs. H3 was fixed on 2026-11-13.
+\begin{itemize}[leftmargin=2.4em]
+  \item[\textbf{H1}] On the equal-degree families (five-block, ring), at the true $W$, soft EM has lower $e$ than degree
+    rank, the spectral ranks (Fiedler, angular) and hard EM. It holds if the paired 95\% interval of
+    $e_{\text{soft}}-e_{\text{best competitor}}$ over 3 seeds is below zero on both families.
+  \item[\textbf{H2}] The cut-norm E step~\eqref{eq:cut}, warm-started from soft EM, does not lower $e$ on any of the
+    four families. It is refuted if any interval of $e_{\text{cut}}-e_{\text{soft}}$ is below zero.
+  \item[\textbf{H3}] With PARAS unchanged and only the training graphs' positions replaced by EM's MAP cells under the
+    fitted $W$, generated graphs are closer to the test set. The score is
+    $D=\frac14\sum_{s}\log\big(\max(\mathrm{MMD}^{\text{EM}}_s,10^{-3})/\max(\mathrm{MMD}^{\text{Fiedler}}_s,10^{-3})\big)$
+    over the degree, clustering, orbit and spectral MMDs~\cite{gretton2012,you2018}. The verdict is ``help'' if the
+    interval pooled over 25 runs is below 0 and no dataset's interval is above 0; ``hurt'' if the pooled interval is
+    above 0; otherwise ``no detectable difference''.
+\end{itemize}
+
+\textbf{What changed since the proposal, and why.}\label{sec:changes}
+\begin{itemize}
+  \item \emph{Cut-norm objective.} The proposal's pooled form $\|\hat W(R)-W\|_\cut$ is degenerate
+    (Proposition~\ref{prop:degenerate}), so I use the per-graph form~\eqref{eq:cut}.
+  \item \emph{Starts.} The proposal fixed one initialization. Exploration showed that the start decides the ring
+    result, so a fixed start would test the start, not the objective. EM now runs from the Fiedler (eigenvector 2 of
+    $N=D^{-1/2}AD^{-1/2}$, not of $D-A$), degree and an added \emph{angular} start (the angle in the plane of
+    eigenvectors 2--3 of the same $N$). Each graph keeps the run
+    with the highest~\eqref{eq:elbo}; this uses no truth.
+  \item \emph{Score.} $e$ uses bilinear weights for point positions, which removes a 0.06--0.09 floor that one-hot cells
+    left on the sharp-edged families.
+  \item \emph{Node-order leak (2026-11-01).} The synthetic samplers put node $i$ at $t_i=(i+0.5)/n$, and the degree
+    rank broke ties by node label, which leaked the truth. Every graph is now relabelled by its own random permutation,
+    with a test that fails on the leaked version. All confirmatory runs were redone, and only post-fix numbers are
+    reported.
+  \item \emph{Real data.} Facebook drops the ego node, which is adjacent to every node by construction. DD protein
+    graphs were tried for H1 and dropped (\S\ref{sec:explore}). The downstream test (H3) was added, as the proposal
+    planned.
+  \item \emph{Downstream amendment (2026-11-13).} The first 100 PARAS runs used the script's default (no density
+    rescale), not the paper's setting. All 100 were rerun with the paper's setting under a dated amendment committed
+    before the rerun. The first run's result is reported, not discarded.
+\end{itemize}
+
+\textbf{Related work.} \emph{Graphon estimation.} Histogram and sorting estimators~\cite{wolfe2013,olhede2014,chan2014}
+order nodes by degree, which needs a strictly monotone $d(t)$. Matrix-completion
+estimators~\cite{chatterjee2015,zhang2017} estimate $P$ without positions, and minimax rates are known in $\ell_2$
+and in cut distance~\cite{gao2015,klopp2019}. Sogan and Rebafka~\cite{sogan2026jgs} sort nodes jointly across many
+networks by degree; they then show that degree fails on constant-degree graphons and propose rooted motif
+signatures~\cite{sogan2026motif}.
+
+\emph{Positions by EM.} The anchor paper, Sischka and Kauermann~\cite{sischka2022}, fits a B-spline graphon by MCMC-EM
+and reads out positions as ranks of posterior means, judging recovery by eye. With cells read as classes, my E step is
+SBM variational EM~\cite{daudin2008}, whose consistency is known~\cite{celisse2012}; latent space
+models~\cite{hoff2002} are the parametric analogue.
+
+\emph{Orderings and alignment.} Spectral seriation~\cite{fiedler1973,atkins1998} and Gromov--Wasserstein
+alignment~\cite{peyre2016,xu2021} are the ordering baselines.
+
+\emph{Cut norm.} The cut norm~\cite{frieze1999} is NP-hard to compute. Alon and Naor's SDP~\cite{alon2006}, solved by
+Burer--Monteiro~\cite{burer2003}, certifies it.
+
+\emph{Generators.} Graph generators~\cite{you2018,vignac2023} are scored by MMD on graph statistics~\cite{gretton2012}.
+
+\emph{What is new here.} The algorithm is not new; the questions are. Which objective should positions optimize? Do
+inferred positions beat orderings when scored numerically against the truth? Do they matter downstream?
+
+\section{Mathematical and theoretical understanding}
+\label{sec:theory}
+\textbf{E and M steps.} With $W$ and $\{\bm r_j\}_{j\neq i}$ fixed, \eqref{eq:elbo} is concave in $\bm r_i$ on the simplex,
+with stationary point
+\begin{equation}
+  \begin{aligned}
+  r_{ia}&\propto\exp\Big(\sum_{j\neq i}\sum_b r_{jb}\big[A_{ij}\log W_{ab}+(1-A_{ij})\log(1-W_{ab})\big]\Big),\\
+  \text{i.e.}\quad S&=(AR)\,\big(\log W-\log(1-W)\big)^{\!\top}+(OR)\log(1-W)^{\!\top},\qquad R\leftarrow\operatorname{softmax}(S).
+  \end{aligned}
+  \label{eq:estep}
+\end{equation}
+I update all nodes in parallel and damp each update, $R\leftarrow\frac12R+\frac12\operatorname{softmax}(S)$, for 40
+passes. Setting $\partial\mathcal L/\partial W_{ab}=0$ gives the M step, expected edges over expected pairs pooled over
+graphs:
+\begin{equation}
+  \hat W_{ab}(R)=\frac{\sum_g(R_g^\top A_gR_g)_{ab}}{\sum_g\big(c_{g,a}c_{g,b}-(R_g^\top R_g)_{ab}\big)},\qquad
+  \bm c_g=R_g^\top\mathbf 1.
+  \label{eq:mstep}
+\end{equation}
+In practice a few pseudo-counts are added (shrinkage). \emph{Hard EM} replaces $\operatorname{softmax}$ by an argmax.
+
+\begin{proposition}\label{prop:degenerate}
+The proposal's pooled objective $\min_{R,W}\|\hat W(R)-W\|_\cut$, with $\hat W(R)$ as in~\eqref{eq:mstep}, cannot
+select positions: for every $R$ the minimum over $W$ is $0$, attained at the unshrunk M step $W=\hat W(R)$.
+\end{proposition}
+\emph{Proof.} The proposal's $\hat W(R)$ is exactly~\eqref{eq:mstep}. With shrinkage the minimum is close to zero
+rather than exactly zero, so a cut-norm M step or penalty reduces to the likelihood M step.\qed
+
+\textbf{Why degree and Fiedler fail on the equal-degree families (prediction for H1).} If $d(t)$ is constant, then
+$\deg(i)\mid t_i\sim\mathrm{Bin}(n-1,d)$ for every $t_i$. The degree rank is then independent of $t$, a random
+permutation. For a ring, $W(t,s)=f(|t-s|_{\circ})$ is a circular convolution operator. Its eigenfunctions are
+$\cos 2\pi kt$ and $\sin 2\pi kt$, and the leading non-constant eigenvalue has multiplicity two. The Fiedler vector
+is therefore $\cos(2\pi t+\theta)$ for some $\theta$, a two-to-one map, so ranking by it \emph{folds} the circle. The
+angle $\operatorname{atan2}(\sin,\cos)$ of the two eigenvectors recovers $t$ up to rotation and reflection, which are
+symmetries of $W$ that $e$ does not see. For five equal blocks, the non-constant eigenvalue has multiplicity four, so
+a one-dimensional Fiedler vector separates the blocks only partly. The likelihood~\eqref{eq:estep} uses the whole
+adjacency row and separates blocks once $n(p_{\text{in}}-p_{\text{out}})^2/\bar p$ is large~\cite{celisse2012}. On
+symmetric graphons the posterior is multimodal, and the argmax picks a mode independently per node.
+\emph{Predictions:} degree rank is near random on five-block and ring, Fiedler rank fails on ring, and soft EM beats
+hard EM. On power law, where $d(t)$ is monotone, degree rank should be close to EM.
+
+\textbf{Why the cut norm should not help positions (prediction for H2).} At the true point positions, the residual in
+\eqref{eq:cut} is the cell-aggregated Bernoulli noise $A-P$. For fixed $S,T$, the sum $\sum_{a\in S,b\in T}$ is a sum of
+independent centred terms with variance at most about $2\bar p n^2$. Bernstein's inequality and a union bound over the
+$4^M$ pairs $(S,T)$ give, with high probability,
+\begin{equation}
+  \text{floor}(\text{truth})=\frac{\|\cdot\|_\cut}{\rho|O|}\ \lesssim\ 2\sqrt{\frac{M\ln 4}{n\,\bar d}},\qquad \bar d=n\bar p.
+  \label{eq:floor}
+\end{equation}
+This floor depends on the noise, not on $W$. Fitted positions can go below it by absorbing noise: a soft $\bm r_i$
+averages its row over cells, and a fit that uses few cells has fewer sets to maximize over. So at small $n\bar d$,
+minimizing~\eqref{eq:cut} from the likelihood solution should fit noise and \emph{raise} $e$. The floor falls like
+$1/\sqrt{n\bar d}$, so the cut norm should become informative on denser or larger graphs.
+
+\textbf{Where positions enter the generator (prediction for H3).} PARAS fits $W$ by moment matching, which never sees
+positions, sorts $W$ by its Fiedler vector, and generates at evenly spaced positions $u_k=k/(n-1)$. Training positions
+enter one place only: the denoiser's prior features $W(u_i,u_j)$ during training. The arms therefore share $W$ exactly
+and differ only in the training feature distribution. I expected no detectable difference, and wrote that expectation
+before the run.
+
+\section{Methodology and implementation}
+\label{sec:method}
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Data. All synthetic graphs are relabelled by a fresh random permutation before any method sees them.}
+\label{tab:data}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Dataset & Source & Size & Used for & Split / repetitions \\
+\midrule
+Five-block, ring, smooth, power law & my sampler & $n=300$ (100, 1000), $\bar d=10$ & H1, H2, scaling & 3 seeds $\times$ 10 fresh graphs \\
+Facebook ego nets & SNAP~\cite{leskovec2012} & 10 nets, 4{,}039 nodes & H1, H2 (AUC) & leave one net out, 3 masks \\
+College football & CFBD API & 6 seasons (2014--19) & H1 (exploratory) & leave one season out \\
+DD proteins & TU~\cite{dobson2003} & 1{,}178 graphs & H3; H1 dropped & PARAS split \\
+Synthetic splits & my sampler & 64 train / 16 test, $n=300$ & H3 & 5 seeds, fixed split \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Methods and baselines.}
+\begin{itemize}
+  \item \emph{Soft EM}: \eqref{eq:estep}, 40 damped passes, three starts, start kept by~\eqref{eq:elbo}.
+  \item \emph{Hard EM}: the same with argmax updates.
+  \item \emph{Orderings}: degree, Fiedler and angular rank; Gromov--Wasserstein (exploratory).
+  \item \emph{MCMC baseline}: the Sischka--Kauermann E step and readout~\cite{sischka2022}, as single-site Gibbs on
+    the grid at the true $W$.
+  \item \emph{Cut-norm E step}: 60 Adam steps on the softmax logits of $R_g$, each taking the subgradient at the worst
+    $(S,T)$, found by alternating ascent from 16 starts.
+  \item \emph{Learned $W$}: 8 rounds of~\eqref{eq:estep}--\eqref{eq:mstep} on $K=10$ training graphs, with separate test
+    graphs.
+\end{itemize}
+
+\textbf{Metrics.}
+\begin{itemize}
+  \item $e$ at the true $W$, or under each arm's own learned $W$.
+  \item Held-out-pair AUC on real graphs (10\% of pairs hidden).
+  \item Conference ARI on football.
+  \item The worst cut, checked against a fresh 16$\times$-start ascent and exact enumeration at 16 blocks, and
+    certified by an Alon--Naor SDP bracket (exploratory).
+  \item The four PARAS MMDs for H3.
+\end{itemize}
+
+\textbf{Controls.}
+\begin{itemize}
+  \item Paired comparisons: all arms see the same graphs, masks and seeds.
+  \item $t$ intervals at 95\%: 2 dof for 3 seeds; 9 dof over Facebook nets; 4 dof per dataset and 24 dof pooled for H3.
+  \item No tuning on the truth.
+  \item Every protocol is dated in the repository README and committed before its run. Amendments are dated, and
+    results they supersede are kept.
+\end{itemize}
+
+\textbf{What I implemented and what I reused.}
+\begin{itemize}
+  \item \emph{Implemented in this project's repository:} EM, hard EM, the cut-norm E step, exact enumeration, the SDP
+    certificate, the Gibbs baseline (written from the paper's description; no public code was used), the angular and
+    GW orderings, all scores and the analysis.
+  \item \emph{Reused from my own earlier codebases:} samplers, splits and the degree and Fiedler ranks
+    (\texttt{graphdiff}), and PARAS. PARAS is unchanged: the downstream driver replaces one function in memory so that
+    it places the training graphs, then runs PARAS's own experiment script.
+  \item \emph{Libraries:} NumPy, SciPy, PyTorch, NetworkX, POT~\cite{flamary2021}, matplotlib.
+\end{itemize}
+
+\textbf{Compute.} CPU (8 threads) for everything except H3. H3 was 100 PARAS runs on two RTX 6000 Ada GPUs, in two
+modes.
+
+\textbf{Reproducibility.} Each result is one command and one JSON file, for example
+\texttt{./run.sh confirm.py gph\_ring\_n300},
+\texttt{K\_TRAIN=20 ./run.sh confirm\_learned.py gph\_sbm5\_n300}, and
+\texttt{ARM=em\_map SEED=0 python downstream\_paras.py gph\_ring\_n300} followed by
+\texttt{python downstream\_report.py}.
+
+\section{Experimental results and critical analysis (completed work)}
+\label{sec:results}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/key_figure_postfix.pdf}
+  \caption{Left: $e$ at the true $W$ ($n=300$, 10 graphs per seed), mean over 3 seeds with 95\% $t$ intervals. Right:
+  worst cut against $e$ per seed; arrows go from soft EM to the cut-norm E step started from it. The true positions
+  have $e=0$ and the largest worst cut on every family.}
+  \label{fig:key}
+\end{figure}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Confirmatory H1 and H2 at the true $W$ (post-fix; 3 seeds $\times$ 10 graphs, $n=300$). Brackets are paired
+95\% $t$ intervals. H1 is decided on five-block and ring; smooth and power law are descriptive (in parentheses).}
+\label{tab:h1h2}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Family & Soft EM & Best competitor & H1: soft $-$ best & Cut-norm step & H2: cut $-$ soft & Worst cut: soft $\to$ cut (truth)\\
+\midrule
+five-block & 0.229 & hard EM 0.362 & $\mathbf{-0.133}$ [$-0.171,-0.095$] & 0.388 & $+0.159$ [$+0.150,+0.169$] & 0.033 $\to$ 0.017 (0.143)\\
+ring & 0.435 & angular 0.550 & $\mathbf{-0.115}$ [$-0.122,-0.108$] & 0.470 & $+0.035$ [$+0.029,+0.042$] & 0.046 $\to$ 0.012 (0.144)\\
+smooth & 0.406 & hard EM 0.502 & ($-0.096$ [$-0.104,-0.088$]) & 0.423 & $+0.017$ [$+0.013,+0.021$] & 0.031 $\to$ 0.007 (0.145)\\
+power law & 0.312 & degree 0.326 & ($-0.014$ [$-0.027,-0.002$]) & 0.319 & $+0.007$ [$+0.002,+0.013$] & 0.016 $\to$ 0.007 (0.144)\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{H1 holds, but only with start selection} (Table~\ref{tab:h1h2}, Fig.~\ref{fig:key}).
+\begin{itemize}
+  \item Degree rank is near random on five-block and ring ($e\approx1.1$), and the Fiedler rank is poor on ring
+    (0.91), as \S\ref{sec:theory} predicts.
+  \item From the Fiedler start alone, H1 fails. On ring, soft EM minus angular is $+0.135$ $[+0.072,+0.197]$: mean
+    field does not undo the fold. On five-block the interval spans zero.
+  \item The start rule picks angular on all 30 ring graphs. On five-block it mixes starts, and the mix (0.229) beats
+    every single start ($\ge0.322$).
+\end{itemize}
+
+\textbf{H2 is not refuted.}
+\begin{itemize}
+  \item The cut-norm step raises $e$ on every family, with every interval above zero, while it lowers the worst cut to
+    far below the truth's.
+  \item The drop in the worst cut is real: a fresh ascent with 16$\times$ the starts and an unseen seed agrees, and so
+    does exact enumeration at 16 blocks.
+  \item Even exactly, the truth's worst cut exceeds soft EM's by $+0.015$ to $+0.038$ (all intervals above zero). The
+    objective ranks the truth below the fit, as~\eqref{eq:floor} predicts. The measured floor of 0.14 is under the
+    bound's value of $\approx0.7$ at $M=256$, $n=300$, $\bar d=10$.
+\end{itemize}
+
+\textbf{Learned $W$, MCMC and Facebook.}
+\begin{itemize}
+  \item \emph{Learned $W$.} The proposal's main risk, that learned-$W$ EM fails on ring and power law, did not occur.
+    With the start rule, the likelihood loop reaches $e$ = 0.282 / 0.448 / 0.415 / 0.314 on five-block / ring /
+    smooth / power law, against 0.229 / 0.435 / 0.406 / 0.312 at the true $W$. Its $W$ is within cut distance
+    0.04--0.11 of the truth, against 0.15--0.32 for a constant graphon. Putting the cut-norm step in the loop adds
+    $+0.38$, $+0.15$, $+0.11$ and $+0.10$ to $e$ (all intervals above zero) and pulls $W$ back toward the constant
+    graphon.
+  \item \emph{MCMC.} The ring failure from Fiedler is a mean-field local optimum: Gibbs from the same start reaches
+    0.450 against 0.685. Mean field with start selection is within 0.015 of Gibbs on every family, at about 1/600 of
+    the compute. The Sischka--Kauermann readout (rank of posterior means) is what loses, by $+0.29$ on ring and $+0.11$
+    on five-block: on symmetric graphons a posterior mean averages equivalent positions.
+  \item \emph{Facebook.} Under a $W$ fitted on the other 9 nets, H2 holds again: cut minus soft is $-0.004$ AUC
+    $[-0.009,+0.001]$. H1 is not significant: soft EM minus hard EM is $+0.013$ $[-0.001,+0.026]$, positive on 9/10
+    nets. Soft EM (AUC 0.929) beats the degree-product predictor by $+0.140$ $[+0.095,+0.185]$, so the fitted $W$
+    transfers between nets.
+\end{itemize}
+
+\textbf{Scaling.} At the true $W$, from $n=100$ to $1000$, soft EM's $e$ falls about $3\times$ ($10\times$ on
+five-block), and H1 holds at every $n$. The cut-norm excess shrinks only partly (ring: $+0.036$, $+0.035$, $+0.026$),
+so H2 is not refuted at any $n$. With $W$ learned, the likelihood loop saturates by $K=5$ graphs on three families. At
+$K=1$ it fails on five-block, where its $W$ is at the constant graphon.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/downstream.pdf}
+  \caption{H3: $D$ per dataset and pooled (negative favors EM positions), mean over 5 seeds with paired 95\% $t$
+  intervals; small dots are single seeds. Blue: MAP cells (primary). Orange: EM's order at even spacing (secondary, no
+  verdict attached).}
+  \label{fig:downstream}
+\end{figure}
+
+\textbf{H3, downstream: no detectable difference} (Fig.~\ref{fig:downstream}).
+\begin{itemize}
+  \item \emph{Primary arm (MAP cells).} Pooled $D=-0.16$ $[-0.45,+0.12]$, and 12 of 25 runs favor EM. Ring leans
+    toward EM ($-0.91$ $[-1.98,+0.16]$, 5/5 runs). Five-block and DD lean the other way ($+0.25$, $+0.29$).
+  \item \emph{The arms share $W$ exactly} (maximum $|\Delta W|=0$ in every pair).
+  \item \emph{Better fit is not better generation.} Under the fitted $W$, EM's placements fit the training graphs far
+    better than Fiedler's, in log-likelihood per pair (ring $-0.133$ vs.\ $-0.182$; DD $-0.077$ vs.\ $-0.194$). On
+    every dataset, Fiedler's fit is \emph{worse} than a constant graphon's.
+  \item \emph{Secondary arm (EM's order at even spacing).} It improves generation: pooled $-0.41$ $[-0.65,-0.17]$,
+    19/25 runs, sign test $p=0.015$. Its intervals are below zero on ring ($-0.98$) and power law ($-0.65$), mostly
+    through spectral MMD (ring 0.80 $\to$ 0.19; power law 0.84 $\to$ 0.09).
+  \item \emph{The first run (no rescale)} gave the same picture: MAP cells $-0.31$ $[-0.68,+0.06]$; even-spaced order
+    $-0.86$ $[-1.33,-0.39]$.
+  \item \emph{An explanation, untested and post hoc.} MAP placement crowds nodes into 44--62 of the 64 cells, but
+    generation uses even positions. The denoiser therefore trains on a feature distribution it never sees at
+    generation. The even-spaced order keeps the generation distribution and only fixes the order.
+\end{itemize}
+
+\textbf{Exploratory runs (not pre-registered; designed after the confirmatory results).}\label{sec:explore}
+\begin{itemize}
+  \item \emph{DD, dropped as an H1 test.} Residue order gives a band-graphon truth. But the truth is not a fixed point
+    of EM under its own $W$: soft EM started at the truth drifts to $|\rho|$ 0.46--0.60. So H1 would be scored against
+    a truth the likelihood does not prefer.
+  \item \emph{College football.} Here the stability check passes first: conferences are a stable point on 9/9 season
+    $\times M$ cases. H1 then holds on $e$, ARI and AUC under learned and oracle $W$ at every $M$. Leaving one season
+    out, all 6 folds favor soft EM (sign $p=0.031$). At $M=64$, soft EM's conference ARI is 0.90, $+0.51$ over the best
+    ordering.
+  \item \emph{Certified cut bracket.} Alon--Naor SDP with an upper/lower ratio of 1.04--1.23. It certifies, on every
+    test graph and every family, that soft EM's positions have a smaller cut norm than the truth. The H2 mechanism is
+    therefore not an artefact of a loose lower bound.
+  \item \emph{Cut norm vs.\ degree.} Truth below a random relabelling is certified from $\bar d=20$ at $n=300$, or from
+    $n=600$ at $\bar d=10$. This is consistent with~\eqref{eq:floor}: the floor tracks edges per cell.
+  \item \emph{GW ordering.} It improves on its Fiedler start, but loses to soft EM on $e$ in all four families (by
+    $+0.034$ to $+0.050$).
+\end{itemize}
+
+\textbf{Limitations and failure cases.}
+\begin{itemize}
+  \item Three seeds give 2-dof intervals. They are wide where seeds disagree (e.g.\ the five-block Fiedler start).
+  \item Mean field depends on its start. Without the angular start it fails on ring, and the start set was chosen
+    after exploration.
+  \item On power law, H2's verdict depends on the metric: an older pair-error score improves under the cut step while
+    $e$ worsens.
+  \item The H3 seeds share one data split, so the pooled interval treats the 25 runs as more independent than they are.
+  \item H3's mode error was mine. It was disclosed and rerun under an amendment.
+  \item The node-order leak affected every pre-11-01 synthetic number. Those are superseded.
+  \item Facebook ties in degree rank are broken by SNAP ID, which is arbitrary but not random.
+\end{itemize}
+
+\section{Plan for the final submission (planned work, not yet done)}
+\begin{enumerate}
+  \item \planned\ \emph{Confirm the even-spaced EM order as a primary hypothesis.} Fix the protocol and commit it
+    first, then run 5 fresh seeds (5--9) $\times$ 5 datasets, em\_rank against Fiedler, about 45 GPU-minutes. This is
+    needed because its current support comes from a secondary arm.
+  \item \planned\ \emph{Test the crowding explanation without changing PARAS.} Add an arm that draws the denoiser's
+    training positions from the MAP cells' empirical distribution but keeps Fiedler's order, and an arm that jitters
+    MAP cells to even spacing within their cells.
+  \item \planned\ \emph{Cross-fitted cut norm.} Choose positions on one half of the pairs and evaluate the cut on the
+    other, which removes the noise absorption behind~\eqref{eq:floor}. On the 10\% held-out pairs the truth's node-set cut
+    is already the lowest on every family (all 32 differences negative, 24 intervals below zero), but by 0.002--0.02
+    against a floor of 0.56: too few held-out edges to decide.
+  \item \planned\ \emph{More seeds} (3 $\to$ 5) for the H1/H2 headline table, if time allows. It would be reported as
+    a replication; the confirmatory verdicts stand as is.
+  \item \planned\ \emph{Final write-up}: football and the downstream figure in the main text, and a unified results
+    table.
+\end{enumerate}
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references_midway}
+}
+
+\appendix
+\section{Use of a large language model}
+\label{app:llm}
+
+\textbf{Model.} Claude (Anthropic), model Claude Opus 5.5, used through Claude Code, an agent with shell access to my
+machine.
+
+\textbf{What it did.}
+\begin{itemize}
+  \item Wrote most of the code in this project's repository, at my direction.
+  \item Ran the experiments.
+  \item Drafted the protocols, the README results sections and parts of this report.
+  \item Proposed several experimental steps, which I approved or redirected.
+\end{itemize}
+
+\textbf{My own work.}
+\begin{itemize}
+  \item The research question, hypotheses H1 and H2, and the proposal.
+  \item The prior codebases (\texttt{graphdiff}, PARAS) and the motivating generator.
+  \item The choice of datasets, including DD and football.
+  \item The requests for the certified cut bound, the GW baseline and the downstream test.
+  \item Approving every pre-registered protocol before its run.
+  \item Reviewing and checking the results, and the final interpretation.
+\end{itemize}
+
+\textbf{Prompts.} The prompts given in this project's two Claude Code sessions (2026-10-28 to 2026-11-16) are listed
+verbatim below, cut at 700 characters; the full text is in \texttt{writeup/llm\_prompts.md}. Earlier sessions (proposal
+stage, in the \texttt{graphdiff} repository) are \textcolor{red}{[to be added]}.
+
+\input{llm_prompts.tex}
+
+\end{document}

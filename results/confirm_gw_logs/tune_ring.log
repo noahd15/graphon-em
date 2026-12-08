@@ -1,4 +1,0 @@
-gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
-eps_rel 0.3: GW (true W) from fiedler: rank corr 0.742, e_W 0.720 (8.0 s)  GW (true W), best start: rank corr 0.860, e_W 0.673 (33.9 s)  GW alternating from fiedler: rank corr 0.642, e_W 0.778 (109.2 s)
-eps_rel 1.0: GW (true W) from fiedler: rank corr 0.676, e_W 0.736 (0.7 s)  GW (true W), best start: rank corr 0.810, e_W 0.712 (1.2 s)  GW alternating from fiedler: rank corr 0.665, e_W 0.773 (2.0 s)
-eps_rel 3.0: GW (true W) from fiedler: rank corr 0.587, e_W 0.771 (0.0 s)  GW (true W), best start: rank corr 0.595, e_W 0.766 (0.4 s)  GW alternating from fiedler: rank corr 0.132, e_W 0.849 (0.2 s)

@@ -1,0 +1,56 @@
+
+=== em_rank against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_rank) ===
+gph_sbm5_n300            n 5  D +0.044 [-0.325, +0.414]  1/5 favour em_rank  per stat degre +0.30 clust +0.02 orbit -0.09 spect -0.05  max|dW| 0.0e+00
+gph_ring_n300            n 5  D -0.536 [-1.874, +0.801]  4/5 favour em_rank  per stat degre -1.47 clust +0.44 orbit +0.03 spect -1.16  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D -0.451 [-1.763, +0.860]  4/5 favour em_rank  per stat degre -1.47 clust +0.61 orbit -0.11 spect -0.84  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -0.783 [-1.857, +0.291]  4/5 favour em_rank  per stat degre -0.81 clust +0.64 orbit +0.22 spect -3.19  max|dW| 0.0e+00
+dd                       n 5  D +0.367 [-0.068, +0.801]  1/5 favour em_rank  per stat degre +0.70 clust +0.08 orbit +0.63 spect +0.06  max|dW| 0.0e+00
+pooled                   n 25  D -0.272 [-0.622, +0.078]  14/25 favour em_rank (sign p 0.690)
+
+=== em_map against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_map) ===
+gph_sbm5_n300            n 5  D +0.882 [+0.631, +1.133]  0/5 favour em_map  per stat degre +1.39 clust +1.10 orbit +0.33 spect +0.70  max|dW| 0.0e+00
+gph_ring_n300            n 5  D +0.194 [-1.282, +1.670]  2/5 favour em_map  per stat degre -0.66 clust +1.87 orbit +0.36 spect -0.80  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D -0.540 [-1.665, +0.585]  3/5 favour em_map  per stat degre -1.73 clust +0.40 orbit -0.12 spect -0.71  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -0.410 [-1.531, +0.710]  3/5 favour em_map  per stat degre +0.24 clust +0.42 orbit +0.16 spect -2.46  max|dW| 0.0e+00
+dd                       n 5  D +0.433 [-0.012, +0.878]  0/5 favour em_map  per stat degre +0.38 clust +0.49 orbit +0.70 spect +0.17  max|dW| 0.0e+00
+pooled                   n 25  D +0.112 [-0.264, +0.487]  8/25 favour em_map (sign p 0.108)
+
+=== em_jitter against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_jitter) ===
+gph_sbm5_n300            n 5  D +0.538 [+0.184, +0.891]  0/5 favour em_jitter  per stat degre +0.71 clust +0.85 orbit +0.12 spect +0.46  max|dW| 0.0e+00
+gph_ring_n300            n 5  D -0.197 [-0.665, +0.270]  4/5 favour em_jitter  per stat degre -1.31 clust +1.40 orbit +0.25 spect -1.12  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D +0.189 [-1.532, +1.910]  3/5 favour em_jitter  per stat degre -0.95 clust +1.57 orbit +0.30 spect -0.16  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -0.263 [-1.202, +0.676]  3/5 favour em_jitter  per stat degre +0.26 clust +0.86 orbit +0.06 spect -2.24  max|dW| 0.0e+00
+dd                       n 5  D +0.366 [-0.246, +0.977]  0/5 favour em_jitter  per stat degre +0.85 clust +0.22 orbit +0.36 spect +0.03  max|dW| 0.0e+00
+pooled                   n 25  D +0.126 [-0.192, +0.445]  10/25 favour em_jitter (sign p 0.424)
+
+H3 PRIMARY (em_rank against fiedler): does not win
+CROWDING: not supported (em_jitter pooled [-0.192, +0.445], em_map pooled [-0.264, +0.487])
+
+=== training graphs placed from the degree start (EM arms; the fiedler arm runs the same E step for its diagnostics) ===
+gph_sbm5_n300            fiedler 106/320  em_rank 106/320  em_map 106/320  em_jitter 106/320   | midway (unrelabelled) em_rank 131/320  em_map 131/320
+gph_ring_n300            fiedler 73/320  em_rank 73/320  em_map 73/320  em_jitter 73/320   | midway (unrelabelled) em_rank 52/320  em_map 52/320
+gph_smooth_decay_n300    fiedler 0/320  em_rank 0/320  em_map 0/320  em_jitter 0/320   | midway (unrelabelled) em_rank 0/320  em_map 0/320
+gph_powerlaw_n300        fiedler 36/320  em_rank 36/320  em_map 36/320  em_jitter 36/320   | midway (unrelabelled) em_rank 7/320  em_map 7/320
+dd                       fiedler 62/4120  em_rank 62/4120  em_map 62/4120  em_jitter 62/4120   | midway (unrelabelled) em_rank 56/4120  em_map 56/4120
+
+=== mean MMD over seeds [degree, clustering, orbit, spectral]; training placements (seed-averaged) ===
+gph_sbm5_n300            fiedler   n 5  MMD 0.125 0.089 0.352 0.243   ll/pair used -0.2253  cells used 64.0  starts {'fiedler': 142, 'degree': 106, 'angular': 72}
+gph_sbm5_n300            em_rank   n 5  MMD 0.161 0.081 0.329 0.252   ll/pair used -0.2284  cells used 64.0  starts {'fiedler': 142, 'degree': 106, 'angular': 72}
+gph_sbm5_n300            em_map    n 5  MMD 0.594 0.184 0.480 0.581   ll/pair used -0.1350  cells used 37.0  starts {'fiedler': 142, 'degree': 106, 'angular': 72}
+gph_sbm5_n300            em_jitter n 5  MMD 0.393 0.165 0.389 0.517   ll/pair used -0.1350  cells used 37.0  starts {'fiedler': 142, 'degree': 106, 'angular': 72}
+gph_ring_n300            fiedler   n 5  MMD 0.194 0.009 0.241 0.410   ll/pair used -0.1859  cells used 64.0  starts {'fiedler': 228, 'degree': 73, 'angular': 19}
+gph_ring_n300            em_rank   n 5  MMD 0.052 0.014 0.255 0.125   ll/pair used -0.1881  cells used 64.0  starts {'fiedler': 228, 'degree': 73, 'angular': 19}
+gph_ring_n300            em_map    n 5  MMD 0.120 0.052 0.332 0.186   ll/pair used -0.1334  cells used 47.5  starts {'fiedler': 228, 'degree': 73, 'angular': 19}
+gph_ring_n300            em_jitter n 5  MMD 0.054 0.025 0.280 0.121   ll/pair used -0.1334  cells used 47.5  starts {'fiedler': 228, 'degree': 73, 'angular': 19}
+gph_smooth_decay_n300    fiedler   n 5  MMD 0.081 0.009 0.167 0.174   ll/pair used -0.1479  cells used 64.0  starts {'fiedler': 319, 'degree': 0, 'angular': 1}
+gph_smooth_decay_n300    em_rank   n 5  MMD 0.020 0.023 0.143 0.087   ll/pair used -0.1354  cells used 64.0  starts {'fiedler': 319, 'degree': 0, 'angular': 1}
+gph_smooth_decay_n300    em_map    n 5  MMD 0.018 0.016 0.152 0.095   ll/pair used -0.1275  cells used 62.1  starts {'fiedler': 319, 'degree': 0, 'angular': 1}
+gph_smooth_decay_n300    em_jitter n 5  MMD 0.061 0.061 0.242 0.181   ll/pair used -0.1275  cells used 62.1  starts {'fiedler': 319, 'degree': 0, 'angular': 1}
+gph_powerlaw_n300        fiedler   n 5  MMD 0.298 0.011 0.162 0.734   ll/pair used -0.1564  cells used 64.0  starts {'fiedler': 268, 'degree': 36, 'angular': 16}
+gph_powerlaw_n300        em_rank   n 5  MMD 0.155 0.017 0.203 0.039   ll/pair used -0.1339  cells used 64.0  starts {'fiedler': 268, 'degree': 36, 'angular': 16}
+gph_powerlaw_n300        em_map    n 5  MMD 0.367 0.026 0.190 0.091   ll/pair used -0.1303  cells used 60.6  starts {'fiedler': 268, 'degree': 36, 'angular': 16}
+gph_powerlaw_n300        em_jitter n 5  MMD 0.370 0.030 0.175 0.086   ll/pair used -0.1303  cells used 60.6  starts {'fiedler': 268, 'degree': 36, 'angular': 16}
+dd                       fiedler   n 5  MMD 0.067 0.261 0.071 0.110   ll/pair used -0.1827  cells used 63.5  starts {'fiedler': 3322, 'degree': 62, 'angular': 736}
+dd                       em_rank   n 5  MMD 0.122 0.288 0.119 0.116   ll/pair used -0.1354  cells used 63.5  starts {'fiedler': 3322, 'degree': 62, 'angular': 736}
+dd                       em_map    n 5  MMD 0.086 0.430 0.129 0.129   ll/pair used -0.0757  cells used 56.9  starts {'fiedler': 3322, 'degree': 62, 'angular': 736}
+dd                       em_jitter n 5  MMD 0.153 0.332 0.107 0.113   ll/pair used -0.0757  cells used 56.9  starts {'fiedler': 3322, 'degree': 62, 'angular': 736}

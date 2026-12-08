@@ -1,2 +1,9 @@
 __pycache__/
-data/football/raw/
+data
+results/final_h3/splits
+results/final_fig/*.pkl
+external
+results/exploratory_gran/work/
+results/exploratory_gran/gen
+results/exploratory_gran/logs
+results/final_h3_more/splits

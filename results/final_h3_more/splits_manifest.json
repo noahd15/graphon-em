@@ -1,0 +1,1402 @@
+{
+ "gph_sbm5_n300_s10": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 10,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((10, zlib.crc32('sbm5'))) = (10, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((10, zlib.crc32('gph_sbm5_n300'))) = (10, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.01125
+ },
+ "gph_sbm5_n300_s11": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 11,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((11, zlib.crc32('sbm5'))) = (11, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((11, zlib.crc32('gph_sbm5_n300'))) = (11, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.966354166666667
+ },
+ "gph_sbm5_n300_s12": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 12,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((12, zlib.crc32('sbm5'))) = (12, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((12, zlib.crc32('gph_sbm5_n300'))) = (12, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.066458333333337
+ },
+ "gph_sbm5_n300_s13": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 13,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((13, zlib.crc32('sbm5'))) = (13, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((13, zlib.crc32('gph_sbm5_n300'))) = (13, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.972812499999998
+ },
+ "gph_sbm5_n300_s14": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 14,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((14, zlib.crc32('sbm5'))) = (14, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((14, zlib.crc32('gph_sbm5_n300'))) = (14, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.004062499999996
+ },
+ "gph_sbm5_n300_s15": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 15,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((15, zlib.crc32('sbm5'))) = (15, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((15, zlib.crc32('gph_sbm5_n300'))) = (15, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.013854166666665
+ },
+ "gph_sbm5_n300_s16": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 16,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((16, zlib.crc32('sbm5'))) = (16, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((16, zlib.crc32('gph_sbm5_n300'))) = (16, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.994062500000004
+ },
+ "gph_sbm5_n300_s17": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 17,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((17, zlib.crc32('sbm5'))) = (17, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((17, zlib.crc32('gph_sbm5_n300'))) = (17, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.035208333333335
+ },
+ "gph_sbm5_n300_s18": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 18,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((18, zlib.crc32('sbm5'))) = (18, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((18, zlib.crc32('gph_sbm5_n300'))) = (18, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.984166666666667
+ },
+ "gph_sbm5_n300_s19": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 19,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((19, zlib.crc32('sbm5'))) = (19, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((19, zlib.crc32('gph_sbm5_n300'))) = (19, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.012187500000001
+ },
+ "gph_sbm5_n300_s20": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 20,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((20, zlib.crc32('sbm5'))) = (20, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((20, zlib.crc32('gph_sbm5_n300'))) = (20, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.016458333333329
+ },
+ "gph_sbm5_n300_s21": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 21,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((21, zlib.crc32('sbm5'))) = (21, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((21, zlib.crc32('gph_sbm5_n300'))) = (21, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.028854166666665
+ },
+ "gph_sbm5_n300_s22": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 22,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((22, zlib.crc32('sbm5'))) = (22, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((22, zlib.crc32('gph_sbm5_n300'))) = (22, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.015624999999998
+ },
+ "gph_sbm5_n300_s23": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 23,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((23, zlib.crc32('sbm5'))) = (23, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((23, zlib.crc32('gph_sbm5_n300'))) = (23, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.966145833333334
+ },
+ "gph_sbm5_n300_s24": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 24,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((24, zlib.crc32('sbm5'))) = (24, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((24, zlib.crc32('gph_sbm5_n300'))) = (24, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.032604166666664
+ },
+ "gph_sbm5_n300_s25": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 25,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((25, zlib.crc32('sbm5'))) = (25, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((25, zlib.crc32('gph_sbm5_n300'))) = (25, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.061041666666668
+ },
+ "gph_sbm5_n300_s26": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 26,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((26, zlib.crc32('sbm5'))) = (26, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((26, zlib.crc32('gph_sbm5_n300'))) = (26, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.958125
+ },
+ "gph_sbm5_n300_s27": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 27,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((27, zlib.crc32('sbm5'))) = (27, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((27, zlib.crc32('gph_sbm5_n300'))) = (27, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.97760416666667
+ },
+ "gph_sbm5_n300_s28": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 28,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((28, zlib.crc32('sbm5'))) = (28, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((28, zlib.crc32('gph_sbm5_n300'))) = (28, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.009375
+ },
+ "gph_sbm5_n300_s29": {
+  "dataset": "gph_sbm5_n300",
+  "seed": 29,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((29, zlib.crc32('sbm5'))) = (29, 2508005097)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((29, zlib.crc32('gph_sbm5_n300'))) = (29, 2710099865)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.019166666666669
+ },
+ "gph_ring_n300_s10": {
+  "dataset": "gph_ring_n300",
+  "seed": 10,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((10, zlib.crc32('ring'))) = (10, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((10, zlib.crc32('gph_ring_n300'))) = (10, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.055520833333336
+ },
+ "gph_ring_n300_s11": {
+  "dataset": "gph_ring_n300",
+  "seed": 11,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((11, zlib.crc32('ring'))) = (11, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((11, zlib.crc32('gph_ring_n300'))) = (11, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.93885416666667
+ },
+ "gph_ring_n300_s12": {
+  "dataset": "gph_ring_n300",
+  "seed": 12,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((12, zlib.crc32('ring'))) = (12, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((12, zlib.crc32('gph_ring_n300'))) = (12, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.027812499999998
+ },
+ "gph_ring_n300_s13": {
+  "dataset": "gph_ring_n300",
+  "seed": 13,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((13, zlib.crc32('ring'))) = (13, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((13, zlib.crc32('gph_ring_n300'))) = (13, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.056145833333334
+ },
+ "gph_ring_n300_s14": {
+  "dataset": "gph_ring_n300",
+  "seed": 14,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((14, zlib.crc32('ring'))) = (14, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((14, zlib.crc32('gph_ring_n300'))) = (14, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.9775
+ },
+ "gph_ring_n300_s15": {
+  "dataset": "gph_ring_n300",
+  "seed": 15,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((15, zlib.crc32('ring'))) = (15, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((15, zlib.crc32('gph_ring_n300'))) = (15, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.003749999999998
+ },
+ "gph_ring_n300_s16": {
+  "dataset": "gph_ring_n300",
+  "seed": 16,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((16, zlib.crc32('ring'))) = (16, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((16, zlib.crc32('gph_ring_n300'))) = (16, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.996354166666665
+ },
+ "gph_ring_n300_s17": {
+  "dataset": "gph_ring_n300",
+  "seed": 17,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((17, zlib.crc32('ring'))) = (17, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((17, zlib.crc32('gph_ring_n300'))) = (17, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.027708333333335
+ },
+ "gph_ring_n300_s18": {
+  "dataset": "gph_ring_n300",
+  "seed": 18,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((18, zlib.crc32('ring'))) = (18, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((18, zlib.crc32('gph_ring_n300'))) = (18, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.032916666666669
+ },
+ "gph_ring_n300_s19": {
+  "dataset": "gph_ring_n300",
+  "seed": 19,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((19, zlib.crc32('ring'))) = (19, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((19, zlib.crc32('gph_ring_n300'))) = (19, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.044166666666671
+ },
+ "gph_ring_n300_s20": {
+  "dataset": "gph_ring_n300",
+  "seed": 20,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((20, zlib.crc32('ring'))) = (20, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((20, zlib.crc32('gph_ring_n300'))) = (20, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.000520833333336
+ },
+ "gph_ring_n300_s21": {
+  "dataset": "gph_ring_n300",
+  "seed": 21,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((21, zlib.crc32('ring'))) = (21, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((21, zlib.crc32('gph_ring_n300'))) = (21, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.956979166666661
+ },
+ "gph_ring_n300_s22": {
+  "dataset": "gph_ring_n300",
+  "seed": 22,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((22, zlib.crc32('ring'))) = (22, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((22, zlib.crc32('gph_ring_n300'))) = (22, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.007083333333334
+ },
+ "gph_ring_n300_s23": {
+  "dataset": "gph_ring_n300",
+  "seed": 23,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((23, zlib.crc32('ring'))) = (23, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((23, zlib.crc32('gph_ring_n300'))) = (23, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.993749999999999
+ },
+ "gph_ring_n300_s24": {
+  "dataset": "gph_ring_n300",
+  "seed": 24,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((24, zlib.crc32('ring'))) = (24, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((24, zlib.crc32('gph_ring_n300'))) = (24, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.970416666666669
+ },
+ "gph_ring_n300_s25": {
+  "dataset": "gph_ring_n300",
+  "seed": 25,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((25, zlib.crc32('ring'))) = (25, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((25, zlib.crc32('gph_ring_n300'))) = (25, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.01041666666667
+ },
+ "gph_ring_n300_s26": {
+  "dataset": "gph_ring_n300",
+  "seed": 26,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((26, zlib.crc32('ring'))) = (26, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((26, zlib.crc32('gph_ring_n300'))) = (26, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.015833333333335
+ },
+ "gph_ring_n300_s27": {
+  "dataset": "gph_ring_n300",
+  "seed": 27,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((27, zlib.crc32('ring'))) = (27, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((27, zlib.crc32('gph_ring_n300'))) = (27, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.021562499999995
+ },
+ "gph_ring_n300_s28": {
+  "dataset": "gph_ring_n300",
+  "seed": 28,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((28, zlib.crc32('ring'))) = (28, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((28, zlib.crc32('gph_ring_n300'))) = (28, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.979999999999999
+ },
+ "gph_ring_n300_s29": {
+  "dataset": "gph_ring_n300",
+  "seed": 29,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((29, zlib.crc32('ring'))) = (29, 2413622646)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((29, zlib.crc32('gph_ring_n300'))) = (29, 2604100845)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.997291666666667
+ },
+ "gph_smooth_decay_n300_s10": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 10,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((10, zlib.crc32('smooth_decay'))) = (10, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((10, zlib.crc32('gph_smooth_decay_n300'))) = (10, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.016145833333333
+ },
+ "gph_smooth_decay_n300_s11": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 11,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((11, zlib.crc32('smooth_decay'))) = (11, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((11, zlib.crc32('gph_smooth_decay_n300'))) = (11, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.015729166666667
+ },
+ "gph_smooth_decay_n300_s12": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 12,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((12, zlib.crc32('smooth_decay'))) = (12, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((12, zlib.crc32('gph_smooth_decay_n300'))) = (12, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.017395833333335
+ },
+ "gph_smooth_decay_n300_s13": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 13,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((13, zlib.crc32('smooth_decay'))) = (13, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((13, zlib.crc32('gph_smooth_decay_n300'))) = (13, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.0234375
+ },
+ "gph_smooth_decay_n300_s14": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 14,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((14, zlib.crc32('smooth_decay'))) = (14, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((14, zlib.crc32('gph_smooth_decay_n300'))) = (14, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.034270833333329
+ },
+ "gph_smooth_decay_n300_s15": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 15,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((15, zlib.crc32('smooth_decay'))) = (15, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((15, zlib.crc32('gph_smooth_decay_n300'))) = (15, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.007916666666667
+ },
+ "gph_smooth_decay_n300_s16": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 16,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((16, zlib.crc32('smooth_decay'))) = (16, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((16, zlib.crc32('gph_smooth_decay_n300'))) = (16, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.012187499999998
+ },
+ "gph_smooth_decay_n300_s17": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 17,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((17, zlib.crc32('smooth_decay'))) = (17, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((17, zlib.crc32('gph_smooth_decay_n300'))) = (17, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.945937500000003
+ },
+ "gph_smooth_decay_n300_s18": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 18,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((18, zlib.crc32('smooth_decay'))) = (18, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((18, zlib.crc32('gph_smooth_decay_n300'))) = (18, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.969583333333336
+ },
+ "gph_smooth_decay_n300_s19": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 19,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((19, zlib.crc32('smooth_decay'))) = (19, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((19, zlib.crc32('gph_smooth_decay_n300'))) = (19, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.015416666666663
+ },
+ "gph_smooth_decay_n300_s20": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 20,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((20, zlib.crc32('smooth_decay'))) = (20, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((20, zlib.crc32('gph_smooth_decay_n300'))) = (20, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.052187500000002
+ },
+ "gph_smooth_decay_n300_s21": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 21,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((21, zlib.crc32('smooth_decay'))) = (21, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((21, zlib.crc32('gph_smooth_decay_n300'))) = (21, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.964374999999997
+ },
+ "gph_smooth_decay_n300_s22": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 22,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((22, zlib.crc32('smooth_decay'))) = (22, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((22, zlib.crc32('gph_smooth_decay_n300'))) = (22, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.969375000000001
+ },
+ "gph_smooth_decay_n300_s23": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 23,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((23, zlib.crc32('smooth_decay'))) = (23, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((23, zlib.crc32('gph_smooth_decay_n300'))) = (23, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.998854166666664
+ },
+ "gph_smooth_decay_n300_s24": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 24,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((24, zlib.crc32('smooth_decay'))) = (24, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((24, zlib.crc32('gph_smooth_decay_n300'))) = (24, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.053541666666664
+ },
+ "gph_smooth_decay_n300_s25": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 25,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((25, zlib.crc32('smooth_decay'))) = (25, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((25, zlib.crc32('gph_smooth_decay_n300'))) = (25, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.99375
+ },
+ "gph_smooth_decay_n300_s26": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 26,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((26, zlib.crc32('smooth_decay'))) = (26, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((26, zlib.crc32('gph_smooth_decay_n300'))) = (26, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.967916666666667
+ },
+ "gph_smooth_decay_n300_s27": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 27,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((27, zlib.crc32('smooth_decay'))) = (27, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((27, zlib.crc32('gph_smooth_decay_n300'))) = (27, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.028229166666668
+ },
+ "gph_smooth_decay_n300_s28": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 28,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((28, zlib.crc32('smooth_decay'))) = (28, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((28, zlib.crc32('gph_smooth_decay_n300'))) = (28, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.968020833333334
+ },
+ "gph_smooth_decay_n300_s29": {
+  "dataset": "gph_smooth_decay_n300",
+  "seed": 29,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((29, zlib.crc32('smooth_decay'))) = (29, 34097325)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((29, zlib.crc32('gph_smooth_decay_n300'))) = (29, 3749962936)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.969270833333336
+ },
+ "gph_powerlaw_n300_s10": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 10,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((10, zlib.crc32('powerlaw'))) = (10, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((10, zlib.crc32('gph_powerlaw_n300'))) = (10, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.993958333333333
+ },
+ "gph_powerlaw_n300_s11": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 11,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((11, zlib.crc32('powerlaw'))) = (11, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((11, zlib.crc32('gph_powerlaw_n300'))) = (11, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.991145833333333
+ },
+ "gph_powerlaw_n300_s12": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 12,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((12, zlib.crc32('powerlaw'))) = (12, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((12, zlib.crc32('gph_powerlaw_n300'))) = (12, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.943020833333334
+ },
+ "gph_powerlaw_n300_s13": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 13,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((13, zlib.crc32('powerlaw'))) = (13, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((13, zlib.crc32('gph_powerlaw_n300'))) = (13, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.977604166666666
+ },
+ "gph_powerlaw_n300_s14": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 14,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((14, zlib.crc32('powerlaw'))) = (14, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((14, zlib.crc32('gph_powerlaw_n300'))) = (14, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.989374999999999
+ },
+ "gph_powerlaw_n300_s15": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 15,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((15, zlib.crc32('powerlaw'))) = (15, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((15, zlib.crc32('gph_powerlaw_n300'))) = (15, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.047916666666666
+ },
+ "gph_powerlaw_n300_s16": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 16,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((16, zlib.crc32('powerlaw'))) = (16, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((16, zlib.crc32('gph_powerlaw_n300'))) = (16, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.990520833333335
+ },
+ "gph_powerlaw_n300_s17": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 17,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((17, zlib.crc32('powerlaw'))) = (17, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((17, zlib.crc32('gph_powerlaw_n300'))) = (17, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.015729166666667
+ },
+ "gph_powerlaw_n300_s18": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 18,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((18, zlib.crc32('powerlaw'))) = (18, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((18, zlib.crc32('gph_powerlaw_n300'))) = (18, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.0221875
+ },
+ "gph_powerlaw_n300_s19": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 19,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((19, zlib.crc32('powerlaw'))) = (19, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((19, zlib.crc32('gph_powerlaw_n300'))) = (19, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.991562499999999
+ },
+ "gph_powerlaw_n300_s20": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 20,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((20, zlib.crc32('powerlaw'))) = (20, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((20, zlib.crc32('gph_powerlaw_n300'))) = (20, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.034375
+ },
+ "gph_powerlaw_n300_s21": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 21,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((21, zlib.crc32('powerlaw'))) = (21, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((21, zlib.crc32('gph_powerlaw_n300'))) = (21, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.997604166666667
+ },
+ "gph_powerlaw_n300_s22": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 22,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((22, zlib.crc32('powerlaw'))) = (22, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((22, zlib.crc32('gph_powerlaw_n300'))) = (22, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.994791666666666
+ },
+ "gph_powerlaw_n300_s23": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 23,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((23, zlib.crc32('powerlaw'))) = (23, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((23, zlib.crc32('gph_powerlaw_n300'))) = (23, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.991354166666666
+ },
+ "gph_powerlaw_n300_s24": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 24,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((24, zlib.crc32('powerlaw'))) = (24, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((24, zlib.crc32('gph_powerlaw_n300'))) = (24, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.019062499999999
+ },
+ "gph_powerlaw_n300_s25": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 25,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((25, zlib.crc32('powerlaw'))) = (25, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((25, zlib.crc32('gph_powerlaw_n300'))) = (25, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.025520833333335
+ },
+ "gph_powerlaw_n300_s26": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 26,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((26, zlib.crc32('powerlaw'))) = (26, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((26, zlib.crc32('gph_powerlaw_n300'))) = (26, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.987708333333332
+ },
+ "gph_powerlaw_n300_s27": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 27,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((27, zlib.crc32('powerlaw'))) = (27, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((27, zlib.crc32('gph_powerlaw_n300'))) = (27, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 9.9971875
+ },
+ "gph_powerlaw_n300_s28": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 28,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((28, zlib.crc32('powerlaw'))) = (28, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((28, zlib.crc32('gph_powerlaw_n300'))) = (28, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.0028125
+ },
+ "gph_powerlaw_n300_s29": {
+  "dataset": "gph_powerlaw_n300",
+  "seed": 29,
+  "sizes": {
+   "train": 64,
+   "val": 8,
+   "test": 16
+  },
+  "source": "fresh draws, confirm.py's sampler (graphdiff's split sampler), n 300, average degree 10",
+  "draw_generator": "np.random.default_rng((29, zlib.crc32('powerlaw'))) = (29, 3238351771)",
+  "shuffle_and_relabel_generator": "np.random.default_rng((29, zlib.crc32('gph_powerlaw_n300'))) = (29, 1707882852)",
+  "mean_nodes": 300.0,
+  "mean_degree": 10.0346875
+ },
+ "dd_s10": {
+  "dataset": "dd",
+  "seed": 10,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((10, zlib.crc32('dd'))) = (10, 177674525)",
+  "mean_nodes": 280.996359223301,
+  "mean_degree": 4.971085265370644
+ },
+ "dd_s11": {
+  "dataset": "dd",
+  "seed": 11,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((11, zlib.crc32('dd'))) = (11, 177674525)",
+  "mean_nodes": 291.94417475728153,
+  "mean_degree": 4.990495441358059
+ },
+ "dd_s12": {
+  "dataset": "dd",
+  "seed": 12,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((12, zlib.crc32('dd'))) = (12, 177674525)",
+  "mean_nodes": 281.3046116504854,
+  "mean_degree": 4.989697189366413
+ },
+ "dd_s13": {
+  "dataset": "dd",
+  "seed": 13,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((13, zlib.crc32('dd'))) = (13, 177674525)",
+  "mean_nodes": 273.1492718446602,
+  "mean_degree": 4.980024608885845
+ },
+ "dd_s14": {
+  "dataset": "dd",
+  "seed": 14,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((14, zlib.crc32('dd'))) = (14, 177674525)",
+  "mean_nodes": 288.2839805825243,
+  "mean_degree": 4.977649554647886
+ },
+ "dd_s15": {
+  "dataset": "dd",
+  "seed": 15,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((15, zlib.crc32('dd'))) = (15, 177674525)",
+  "mean_nodes": 286.753640776699,
+  "mean_degree": 4.988571045283648
+ },
+ "dd_s16": {
+  "dataset": "dd",
+  "seed": 16,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((16, zlib.crc32('dd'))) = (16, 177674525)",
+  "mean_nodes": 280.91747572815535,
+  "mean_degree": 4.972087708043783
+ },
+ "dd_s17": {
+  "dataset": "dd",
+  "seed": 17,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((17, zlib.crc32('dd'))) = (17, 177674525)",
+  "mean_nodes": 291.5716019417476,
+  "mean_degree": 4.979983843063363
+ },
+ "dd_s18": {
+  "dataset": "dd",
+  "seed": 18,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((18, zlib.crc32('dd'))) = (18, 177674525)",
+  "mean_nodes": 286.4660194174757,
+  "mean_degree": 4.980715831602553
+ },
+ "dd_s19": {
+  "dataset": "dd",
+  "seed": 19,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((19, zlib.crc32('dd'))) = (19, 177674525)",
+  "mean_nodes": 277.2742718446602,
+  "mean_degree": 4.97576899352695
+ },
+ "dd_s20": {
+  "dataset": "dd",
+  "seed": 20,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((20, zlib.crc32('dd'))) = (20, 177674525)",
+  "mean_nodes": 281.3592233009709,
+  "mean_degree": 4.9872333782382094
+ },
+ "dd_s21": {
+  "dataset": "dd",
+  "seed": 21,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((21, zlib.crc32('dd'))) = (21, 177674525)",
+  "mean_nodes": 285.8895631067961,
+  "mean_degree": 4.985526372283518
+ },
+ "dd_s22": {
+  "dataset": "dd",
+  "seed": 22,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((22, zlib.crc32('dd'))) = (22, 177674525)",
+  "mean_nodes": 281.8919902912621,
+  "mean_degree": 5.001990050605115
+ },
+ "dd_s23": {
+  "dataset": "dd",
+  "seed": 23,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((23, zlib.crc32('dd'))) = (23, 177674525)",
+  "mean_nodes": 276.6043689320388,
+  "mean_degree": 4.982660725256693
+ },
+ "dd_s24": {
+  "dataset": "dd",
+  "seed": 24,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((24, zlib.crc32('dd'))) = (24, 177674525)",
+  "mean_nodes": 292.2002427184466,
+  "mean_degree": 4.971777134312197
+ },
+ "dd_s25": {
+  "dataset": "dd",
+  "seed": 25,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((25, zlib.crc32('dd'))) = (25, 177674525)",
+  "mean_nodes": 289.96844660194176,
+  "mean_degree": 4.9749649213312175
+ },
+ "dd_s26": {
+  "dataset": "dd",
+  "seed": 26,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((26, zlib.crc32('dd'))) = (26, 177674525)",
+  "mean_nodes": 292.95873786407765,
+  "mean_degree": 4.973764398609297
+ },
+ "dd_s27": {
+  "dataset": "dd",
+  "seed": 27,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((27, zlib.crc32('dd'))) = (27, 177674525)",
+  "mean_nodes": 283.5521844660194,
+  "mean_degree": 4.983397729110197
+ },
+ "dd_s28": {
+  "dataset": "dd",
+  "seed": 28,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((28, zlib.crc32('dd'))) = (28, 177674525)",
+  "mean_nodes": 293.40533980582524,
+  "mean_degree": 4.973246585091565
+ },
+ "dd_s29": {
+  "dataset": "dd",
+  "seed": 29,
+  "sizes": {
+   "train": 824,
+   "val": 118,
+   "test": 236
+  },
+  "source": "dd_split3.pkl pooled (train + val + test), shuffled and cut",
+  "draw_generator": null,
+  "shuffle_and_relabel_generator": "np.random.default_rng((29, zlib.crc32('dd'))) = (29, 177674525)",
+  "mean_nodes": 284.66626213592235,
+  "mean_degree": 4.971084578721076
+ }
+}

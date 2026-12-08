@@ -1,6 +1,0 @@
-gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
-gph_ring_n300: 16 test graphs, 3 hold-out seeds; true W ring, density 0.0334; anneal beta0 0.1 over 80 passes
-true W fixed
-  annealed soft EM from Fiedler, re-spread pair error 0.453 ± 0.025  (seeds 0.455 0.442 0.463)   rank corr 0.731   masked bits/edge  6.140   [7 s]
-  annealed soft EM from degree, re-spread pair error 0.393 ± 0.017  (seeds 0.379 0.402 0.399)   rank corr 0.796   masked bits/edge  6.006   [12 s]
-  annealed soft EM from angular, re-spread pair error 0.379 ± 0.010  (seeds 0.376 0.389 0.372)   rank corr 0.801   masked bits/edge  5.983   [19 s]

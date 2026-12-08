@@ -1,0 +1,41 @@
+
+######## PRIMARY: seeds 10-29 (20 per dataset) ########
+
+=== em_rank against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_rank) ===
+gph_sbm5_n300            n 20  D -0.154 [-0.433, +0.124]  11/20 favour em_rank  per stat degre -0.11 clust -0.21 orbit -0.20 spect -0.09  max|dW| 0.0e+00
+gph_ring_n300            n 20  D -0.688 [-1.018, -0.359]  17/20 favour em_rank  per stat degre -1.88 clust +1.30 orbit -0.62 spect -1.56  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 20  D -1.101 [-1.349, -0.854]  20/20 favour em_rank  per stat degre -1.98 clust -0.30 orbit -0.29 spect -1.83  max|dW| 0.0e+00
+gph_powerlaw_n300        n 20  D -0.870 [-1.115, -0.624]  19/20 favour em_rank  per stat degre -1.31 clust -0.30 orbit -0.05 spect -1.82  max|dW| 0.0e+00
+dd                       n 20  D +0.296 [+0.089, +0.503]  7/20 favour em_rank  per stat degre +0.62 clust +0.09 orbit +0.37 spect +0.10  max|dW| 0.0e+00
+pooled                   n 100  D -0.503 [-0.653, -0.354]  74/100 favour em_rank (sign p 0.000)
+H3 (PRIMARY, em_rank against fiedler): does not win; pooled D -0.503 [-0.653, -0.354], 74/100 favour em_rank
+
+######## SECONDARY, with item 4's seeds: seeds 5-29 (25 per dataset) ########
+
+=== em_rank against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_rank) ===
+gph_sbm5_n300            n 25  D -0.115 [-0.341, +0.112]  12/25 favour em_rank  per stat degre -0.03 clust -0.17 orbit -0.18 spect -0.09  max|dW| 0.0e+00
+gph_ring_n300            n 25  D -0.658 [-0.975, -0.341]  21/25 favour em_rank  per stat degre -1.80 clust +1.13 orbit -0.49 spect -1.48  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 25  D -0.971 [-1.257, -0.686]  24/25 favour em_rank  per stat degre -1.88 clust -0.12 orbit -0.26 spect -1.63  max|dW| 0.0e+00
+gph_powerlaw_n300        n 25  D -0.852 [-1.094, -0.610]  23/25 favour em_rank  per stat degre -1.21 clust -0.11 orbit +0.00 spect -2.09  max|dW| 0.0e+00
+dd                       n 25  D +0.310 [+0.137, +0.483]  8/25 favour em_rank  per stat degre +0.64 clust +0.09 orbit +0.42 spect +0.09  max|dW| 0.0e+00
+pooled                   n 125  D -0.457 [-0.594, -0.320]  88/125 favour em_rank (sign p 0.000)
+H3 (SECONDARY, with item 4's seeds, em_rank against fiedler): does not win; pooled D -0.457 [-0.594, -0.320], 88/125 favour em_rank
+
+=== mean MMD over seeds [degree, clustering, orbit, spectral]; training placements (seed-averaged) ===
+gph_sbm5_n300            fiedler   n 20  MMD 0.248 0.085 0.354 0.341   ll/pair used -0.2278  cells used 64.0  starts {'fiedler': 534, 'degree': 547, 'angular': 199}
+gph_sbm5_n300            em_rank   n 20  MMD 0.210 0.079 0.310 0.320   ll/pair used -0.2315  cells used 64.0  starts {'fiedler': 534, 'degree': 547, 'angular': 199}
+gph_ring_n300            fiedler   n 20  MMD 0.443 0.007 0.320 0.776   ll/pair used -0.1841  cells used 64.0  starts {'fiedler': 925, 'degree': 252, 'angular': 103}
+gph_ring_n300            em_rank   n 20  MMD 0.079 0.026 0.178 0.164   ll/pair used -0.1860  cells used 64.0  starts {'fiedler': 925, 'degree': 252, 'angular': 103}
+gph_smooth_decay_n300    fiedler   n 20  MMD 0.112 0.004 0.179 0.239   ll/pair used -0.1440  cells used 64.0  starts {'fiedler': 1266, 'degree': 2, 'angular': 12}
+gph_smooth_decay_n300    em_rank   n 20  MMD 0.016 0.002 0.137 0.034   ll/pair used -0.1339  cells used 64.0  starts {'fiedler': 1266, 'degree': 2, 'angular': 12}
+gph_powerlaw_n300        fiedler   n 20  MMD 0.324 0.017 0.167 0.864   ll/pair used -0.1555  cells used 64.0  starts {'fiedler': 1181, 'degree': 60, 'angular': 39}
+gph_powerlaw_n300        em_rank   n 20  MMD 0.100 0.009 0.161 0.179   ll/pair used -0.1310  cells used 64.0  starts {'fiedler': 1181, 'degree': 60, 'angular': 39}
+dd                       fiedler   n 20  MMD 0.081 0.270 0.093 0.112   ll/pair used -0.2115  cells used 63.5  starts {'fiedler': 11964, 'degree': 251, 'angular': 4265}
+dd                       em_rank   n 20  MMD 0.152 0.279 0.121 0.123   ll/pair used -0.1479  cells used 63.5  starts {'fiedler': 11964, 'degree': 251, 'angular': 4265}
+
+=== training graphs placed from the degree start (EM arms; the fiedler arm runs the same E step for its diagnostics) ===
+gph_sbm5_n300            fiedler 547/1280  em_rank 547/1280   | midway (unrelabelled) em_rank 131/320  em_map 131/320
+gph_ring_n300            fiedler 252/1280  em_rank 252/1280   | midway (unrelabelled) em_rank 52/320  em_map 52/320
+gph_smooth_decay_n300    fiedler 2/1280  em_rank 2/1280   | midway (unrelabelled) em_rank 0/320  em_map 0/320
+gph_powerlaw_n300        fiedler 60/1280  em_rank 60/1280   | midway (unrelabelled) em_rank 7/320  em_map 7/320
+dd                       fiedler 251/16480  em_rank 251/16480   | midway (unrelabelled) em_rank 56/4120  em_map 56/4120

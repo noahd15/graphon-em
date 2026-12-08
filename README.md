@@ -5,18 +5,38 @@ graphdiff paper repo on purpose: it uses graphdiff as a library (synthetic graph
 Fiedler rankings, the sort-and-smooth estimator) and reads a few of its recorded fits, but nothing here changes the paper's
 code, defaults, or queues, and it runs on CPU only.
 
+## Layout
+
+    src/               every script (experiments, figures, reports); they find each other through src/ and write to
+                       results/ and writeup/figures/ at the repo root
+    tests/             checks of the data shuffles, the node-order fix, the GW ordering and the SDP cut bound
+    results/           results JSON and report files (results/final_summary.md: the final report's tables)
+    writeup/           the midway report (midway_neurips.tex, .pdf), its bib, style and LLM-prompt appendix, and figures/
+    data/              football data (raw API pulls are gitignored)
+    run.sh             the CPU wrapper (below)
+    final_run.sh       the final-report runs: cpu (items 1-3), gpu (item 4), report
+    PROTOCOL_final.md  the final-report protocol, committed before the runs
+
 ## Setup
 
 The graphdiff checkout is expected at `../graphdiff` (override with `GRAPHDIFF=/path`). Everything runs through the wrapper,
-which puts both repos on `PYTHONPATH`, uses the digress conda interpreter, and nices the process:
+which puts graphdiff and `src/` on `PYTHONPATH`, uses the digress conda interpreter, and nices the process. A bare
+script name is looked up in `src/`:
 
     ./run.sh em_positions.py gph_sbm5_n300            # families: smooth_decay, powerlaw, sbm5, ring (n 300 splits)
-    ./run.sh em_spacing.py gph_powerlaw_n300 sortsmooth
-    ./run.sh em_order_probe.py facebook
+    ./run.sh confirm.py gph_sbm5_n300                 # H1/H2 confirmatory run
     ./run.sh cutnorm.py                               # self-check
+    ./run.sh tests/test_relabel.py                    # a test, by its path from the repo root
+    python3 src/final_summary.py                      # the final report's tables -> results/final_summary.md
 
-Environment knobs: `ROUNDS` (EM rounds for the learned-W arms, 4), `QUICK=k` (first k graphs), `CHAINS` and `START` for
-em_spacing (see its docstring). Outputs go to `results/` as JSON plus a `_<name>.log` per run.
+Environment knobs: `ROUNDS` (EM rounds for the learned-W arms, 4), `QUICK=k` (first k graphs). Outputs go to `results/`
+as JSON. The runs' console logs are not part of the submission: every result cited here is in a JSON or report file.
+
+**Archived for the submission (2026-12-07).** Scripts and results that neither the midway report nor the final items
+use were moved out of the repo, along with the run logs, the proposal and its figures, and LaTeX build files. The
+committed ones are in git history, last at commit 9c8ca54. These are `e_prelim.py`, `compare_prefix.py`, `em_spacing.py`,
+`em_order_probe.py`, `figure_key.py`, `figure_scaling.py`, `results/prefix_4d8069c/`, their results, `writeup/proposal.tex`
+and `writeup/method.tex`. The item 4 data splits (`results/final_h3/splits/`) are rebuilt exactly by `final_h3_splits.py`.
 
 ## The question
 
@@ -33,21 +53,19 @@ supplying the alignment map.
   are the pairwise edge-probability error against the truth (invariant to the symmetries of W), rank correlation, and bits
   per hidden edge (10% of each test graph's pairs are hidden from the E step). Learned-W arms run EM rounds from the
   Fiedler positions with W in absolute edge-probability units (no per-graph density scale: that leaves a gauge freedom).
-- `e_prelim.py`: e (the proposal's score) for `em_positions.py`'s true-W arms on the same graphs, masks and seed, with
-  their pair error alongside; the numbers slide 10 and the proposal's preliminary results quote (`results/_e_prelim.log`;
-  `FIX=0` replays the pre-fix labels, `results/_e_prelim_prefix.log`).
-- `compare_prefix.py`: old against new for the node-order amendment (2026-11-01). Every interval, verdict and start
-  pick the confirmatory runs wrote, from `results/prefix_4d8069c/` against `results/`, and the paired new − old of e
-  and of every other recorded measure of the degree-touched arms (`results/_compare_prefix.log`).
 - `cutnorm.py`: cut norm of a grid function. Exact on a grid of at most 20 cells (max over 2^k sets S, the best T is a
   sign test); coarsening gives an exact lower bound and, with the L1 remainder, an upper bound; alternating ascent from
   random starts on the fine grid gives a lower bound that is tight in practice. `cut_distance` applies a given alignment
   (so it is an upper bound on δ□).
-- `em_spacing.py`: the earlier question, learning the position density π instead of even spacing (Facebook and the
-  synthetic families). Finding: learned spacing repairs a misfit W rather than recovering position structure; π collapses
-  to a few atoms (TV to uniform 0.78 to 0.98), which is the block-model rearrangement of W, not new information.
-- `em_order_probe.py`: the 2026-10-01 probe that started the project (Facebook, n ≤ 6000): EM under even spacing does not
-  beat the Fiedler rank on held-out edges (top-4E recall flat at 0.244), free positions do (about 0.40).
+- Archived (git history, last at commit 9c8ca54):
+  - `e_prelim.py`: e for `em_positions.py`'s true-W arms, before and after the node-order fix; the numbers the proposal
+    quotes.
+  - `compare_prefix.py`: old against new for the node-order amendment (2026-11-01); its table is kept below.
+  - `em_spacing.py`: the earlier question, learning the position density π instead of even spacing. Finding: learned
+    spacing repairs a misfit W rather than recovering position structure; π collapses to a few atoms (TV to uniform
+    0.78 to 0.98), which is the block-model rearrangement of W, not new information.
+  - `em_order_probe.py`: the 2026-10-01 probe that started the project (Facebook, n ≤ 6000): EM under even spacing does
+    not beat the Fiedler rank on held-out edges (top-4E recall flat at 0.244), free positions do (about 0.40).
 - `dd_data.py`, `confirm_dd.py`, `figure_dd.py`, `test_dd_shuffle.py`: TU DD protein graphs as an H1 test; dropped,
   because the truth is not a fixed point of soft EM under its own W (exploratory section below).
 - `football_data.py`, `football_valid.py`, `confirm_football.py`, `figure_football.py`, `test_football_shuffle.py`:
@@ -63,7 +81,7 @@ supplying the alignment map.
 
 ## Confirmatory protocol for H1 and H2 (fixed 2026-10-28, committed before the run)
 
-`confirm.py`, W fixed to the truth, four families. Where it departs from `writeup/proposal.tex`, the departure and its reason:
+`confirm.py`, W fixed to the truth, four families. Where it departs from the proposal, the departure and its reason:
 
 - **Seeds.** Seed s ∈ {0, 1, 2} draws K = 10 fresh graphs of n = 300 from the true W with graphdiff's split sampler
   (average degree 10) and the 10% hold-out mask. All arms see the same graphs and masks. (em_explore.py's seeds only
@@ -71,8 +89,10 @@ supplying the alignment map.
 - **Score.** e(R) = ‖P̂ − P‖_F / ‖P‖_F as in the proposal: over i ≠ j, pooled over the seed's 10 graphs, with
   P̂ᵢⱼ = rᵢᵀ W rⱼ. Point positions (rank orderings) enter as bilinear weights on their two bracketing cells, so that
   P̂ = W(uᵢ, uⱼ) and the true positions score exactly 0. The old pair error is reported next to it.
-- **Likelihood solution ("soft EM").** Damped mean field, 40 passes, run from the Fiedler, degree, and angular (2nd/3rd
-  eigenvector angle) starts. Each graph keeps the run with the highest objective (1) on its observed pairs, so the truth
+- **Likelihood solution ("soft EM").** Damped mean field, 40 passes, run from the Fiedler, degree, and angular starts.
+  Both spectral starts use the normalised adjacency N = D^-1/2 A D^-1/2, not the Laplacian D − A: Fiedler sorts by
+  eigenvector 2 of N (eigenvalues descending, per connected component), and angular sorts by the angle of eigenvectors
+  2 and 3 of N. Each graph keeps the run with the highest objective (1) on its observed pairs, so the truth
   is never used. Hard EM uses the same rule. *Departure:* the proposal fixed a single initialization. em_explore.py then
   showed that the start decides ring (soft EM from Fiedler 0.55 vs. from the truth 0.24), so a fixed start would test the
   start, not the objective. The literal Fiedler-start comparison is reported as `H1_fiedler_start`.
@@ -796,22 +816,23 @@ the same as before the fix.
     same after the fix, that is noted. If it changes, the round-0 rule stays as preregistered (above, "Start") for the
     confirmatory runs and the disagreement is reported as a limitation. The other `em_explore.py` runs are
     exploratory, stay pre-fix, and support no claim.
-  - The pre-fix results are frozen in `results/prefix_4d8069c/` (every file under `results/` at commit 4d8069c,
-    plus `e_prelim_prefix.*`), and stay in git history. The reruns write to the original file names.
+  - The pre-fix results were frozen in `results/prefix_4d8069c/` (every file under `results/` at commit 4d8069c,
+    plus `e_prelim_prefix.*`); archived for the submission, in git history, last at commit 9c8ca54. The reruns write
+    to the original file names.
   - The results sections above are replaced by the new numbers. Old against new is reported side by side, from
     `results/prefix_4d8069c/`, for every H1 interval and every H2 interval, on every family each is decided on.
   - A verdict that changes is reported as changed, not re-explained.
-  - Already rerun under the fix: `em_positions.py` on all four families (`results/_em_positions_*.log`), and e for its
-    true-W arms before and after (`e_prelim.py`, `results/_e_prelim{,_prefix}.log`), which the proposal now quotes.
+  - Already rerun under the fix: `em_positions.py` on all four families (`results/em_positions_*.json`), and e for its
+    true-W arms before and after (`e_prelim.py`, archived), which the proposal now quotes.
     Only degree rank moves beyond seed noise (powerlaw e 0.292 → 0.320). The pair-error table below is kept as the
     dated pre-fix record.
 
 ### Old against new (amendment 2026-11-01)
 
-`compare_prefix.py` reads `results/prefix_4d8069c/` (pre-fix) and `results/` (post-fix) and writes
-`results/compare_prefix.json` and `results/_compare_prefix.log`. Same graphs, masks and seeds, so old and new are
-paired. Mean [95% interval] over 3 seeds. H1 is decided on sbm5 and ring; smooth_decay and powerlaw are descriptive
-(in parentheses). H2 is decided on all four.
+`compare_prefix.py` read `results/prefix_4d8069c/` (pre-fix) and `results/` (post-fix) and wrote
+`results/compare_prefix.json` and `results/_compare_prefix.log` (all archived, in git history, last at commit
+9c8ca54). Same graphs, masks and seeds, so old and new are paired. Mean [95% interval] over 3 seeds. H1 is decided on
+sbm5 and ring; smooth_decay and powerlaw are descriptive (in parentheses). H2 is decided on all four.
 
 | Family | n | H1 old | H1 new | H2 old | H2 new |
 |---|---|---|---|---|---|
@@ -849,7 +870,7 @@ H2 with learned W (`confirm_learned.py`), old → new:
   1 Fiedler-start comparison (sbm5, n = 1000), 1 descriptive Gibbs comparison (powerlaw, selected Gibbs − soft EM),
   15 truth − arm cut sub-intervals (3 point cut, 7 interval cut, 5 node cut, 2 of those 5 on the descriptive node
   check), and 9 selection tests (2 interval cut, 7 node cut). Each is reported in its section above; all 34 are
-  listed in `results/_compare_prefix.log`, with the paired new − old of every touched arm's measures.
+  listed in `results/_compare_prefix.log` (archived), with the paired new − old of every touched arm's measures.
 - **Start picks.** Learned-W EM picked the same start on every seed, family and K_TRAIN except one: smooth_decay at
   K_TRAIN = 1, where the first seed's pick moved from angular to Fiedler (old angular, Fiedler, Fiedler; new Fiedler
   ×3). The per-graph counts of which start was kept changed in 8 of the 12 `confirm.py` runs (ring and smooth_decay at
@@ -878,7 +899,7 @@ No confirmatory result, synthetic result or writeup text was changed by any of t
   protocol's start pick reaches a higher objective (1) than the run started at the truth on 98–100% of test graphs,
   in every bucket and at every M. Every EM arm also scores e above uniform r: oracle-W soft EM e 1.01–1.15 against
   0.83–0.95. So H1 on DD would compare methods against a truth that the likelihood itself does not prefer. The H1
-  intervals are in `results/_confirm_dd*.log`: they hold on e and AUC and fail on |ρ| in every bucket. They are not
+  intervals are in `results/confirm_dd*.json` (`tests` in each bucket): they hold on e and AUC and fail on |ρ| in every bucket. They are not
   evidence for or against H1.
 - **What it changed.** Football (below) runs this check first, as step 3, before any H1 comparison.
 
@@ -1056,13 +1077,338 @@ project.
   10.2), with MMDs 2–7× above the old graphdiff rows on the same splits.
   - **Re-run.** All 100 runs again with `global` (the driver's `MODE`, now default `global`, tag `_global`). Arms, data,
     seeds, score, intervals and pass rule are unchanged, and the verdict is read from this re-run.
-  - **The first run is kept as a recorded no-rescale result** (`MODE=off python3 downstream_report.py`; logs in
-    `results/downstream/logs_off/`). Under no rescale, em_map against fiedler: pooled D −0.31 [−0.68, +0.06], 15/25,
+  - **The first run is kept as a recorded no-rescale result** (`MODE=off python3 src/downstream_report.py`; output in
+    `results/downstream/report_off.txt`). Under no rescale, em_map against fiedler: pooled D −0.31 [−0.68, +0.06], 15/25,
     no detectable difference. em_rank: −0.86 [−1.33, −0.39], 21/25. The degree reference arm had the lowest MMDs on most
     datasets and statistics.
   - **Looked at before this amendment** (so it is not blind): the no-rescale results above. A post-hoc check found that
     reversing the Fiedler positions does not fix their poor fit to W (better on about half the graphs; on powerlaw the
     orientation was already right).
+
+- **Result (re-run with `global`, 2026-11-13; `results/downstream/report_global.txt`).** 100/100 runs completed. Every
+  pair of arms shares the same W (max |ΔW| = 0), and the placement log-likelihoods match the first run exactly. The
+  Fiedler arm's MMDs are now in the range of the old graphdiff rows (ring degree MMD 0.375 against 0.27–0.59).
+  - **Primary, em_map against fiedler: no detectable difference.** Pooled D −0.16 [−0.45, +0.12], 12/25 runs favour EM
+    (sign p 1.0). Per dataset:
+    - ring −0.91 [−1.98, +0.16], 5/5;
+    - smooth_decay −0.33, 3/5;
+    - powerlaw −0.10, 2/5;
+    - sbm5 +0.25, 1/5;
+    - DD +0.29, 1/5.
+
+    No interval is clear of zero. This matches the expectation stated before the run. MAP cells help ring's degree and
+    spectral MMD (0.375 → 0.062 and 0.800 → 0.146) but worsen clustering on sbm5 (0.071 → 0.183), powerlaw and DD.
+  - **Secondary, em_rank against fiedler (no verdict attached): favours EM.** Pooled D −0.41 [−0.65, −0.17], 19/25
+    (sign p 0.015). The intervals are clear of zero on ring (−0.98, 5/5) and powerlaw (−0.65, 5/5). DD is level (+0.13,
+    2/5). The gain is mostly spectral MMD: ring 0.800 → 0.193, powerlaw 0.842 → 0.088. The same arm also favoured EM in
+    the no-rescale run (−0.86, 21/25), so the effect holds in both modes. Caveats:
+    - it was one of two EM arms and carried no verdict;
+    - its no-rescale result was seen before the amendment.
+
+    Read it as exploratory.
+  - **Reading.** EM's order, placed evenly the way generated graphs are, improves the generator where the Fiedler rank
+    misorders the training graphs (ring's fold, powerlaw), and does nothing on DD. EM's MAP cells do not help, even though
+    they fit the training graphs best (the placement table above). One untested explanation: MAP placement crowds nodes
+    into 44–62 of 64 cells, but generation uses even positions, so the denoiser trains on a position distribution it
+    never sees at generation.
+
+## Final-report experiments (protocol fixed 2026-12-06, committed before the runs)
+
+The protocol is `PROTOCOL_final.md` (commit 9c8ca54), with the decision rules as Noah set them. Nothing above this
+section changed.
+
+- **Scripts.** `final_heldout.py` (item 1), `final_hardem.py` (item 2), `final_grid.py` (item 3), `final_h3_splits.py`,
+  `final_h3_paras.py` and `final_h3_report.py` (item 4), and `figure_pipeline.py` (item 5).
+- **Running.** `final_run.sh cpu|gpu|report` launches the runs, and `final_summary.py` writes every table and the
+  decision table to `results/final_summary.md`.
+- **Seeds and pairing.** Items 1–3 draw fresh graphs on seeds 5–9 (10 per seed). The intervals are paired 95% t
+  intervals over the 5 seeds (4 dof).
+- **Checks before the runs.** Each script executes `confirm.py`'s code rather than copying it. On `confirm.py`'s seed 0,
+  the item 2 and item 3 scripts reproduce every arm's e to 1e-9.
+
+### Item 1. Held-out refinement: the mechanism behind H2
+
+`final_heldout.py`; results in `results/final_heldout_<family>_n<n>_df<DF>.json`.
+
+- **Setup.** At the true W, 20% of each graph's pairs are held out. Soft EM keeps its start by objective (1) on the
+  training pairs, and the cut-norm E step then runs from that solution on the training pairs only.
+- **Grid.** 4 families × n 100 / 300 / 1000 × density factor 0.25 / 0.5 / 1, which makes 36 settings with average
+  degree 0.83 to 33.4.
+- **Conditions.**
+  - (a) The training worst cut falls: on an independent 256-start ascent, the interval of after − before lies below zero.
+  - (b) The held-out error rises: e over the held-out pairs, with its interval of after − before above zero.
+  - Noise fitting is supported only if both hold.
+
+**Result: noise fitting is supported in all 36 settings.** Both conditions hold everywhere, and no held-out error
+interval lies below zero. The full table, with every interval and the held-out log-likelihood, is in
+`results/final_summary.md`. Held-out error, after − before, at DF 0.25 / 0.5 / 1 (every interval above zero):
+
+| Family | n 100 | n 300 | n 1000 |
+|---|---|---|---|
+| sbm5 | +0.098 / +0.104 / +0.108 | +0.064 / +0.091 / +0.151 | +0.077 / +0.106 / +0.036 |
+| ring | +0.063 / +0.038 / +0.037 | +0.023 / +0.028 / +0.033 | +0.022 / +0.022 / +0.025 |
+| smooth_decay | +0.049 / +0.057 / +0.033 | +0.020 / +0.016 / +0.016 | +0.012 / +0.010 / +0.009 |
+| powerlaw | +0.015 / +0.013 / +0.015 | +0.008 / +0.011 / +0.009 | +0.008 / +0.006 / +0.004 |
+
+- **The step lowers the training worst cut everywhere, and raises the error on pairs it never saw everywhere.** At n 300,
+  DF 1 it takes the training worst cut from 0.034 to 0.018 on sbm5 and from 0.050 to 0.013 on ring. Over the same
+  steps, the held-out error rises by +0.151 [+0.106, +0.195] and +0.033 [+0.028, +0.039].
+- **Agreement with the midway H2 result.** These numbers match the midway H2 differences, which were over all pairs with a
+  10% mask on seeds 0–2: sbm5 +0.159, ring +0.035, smooth_decay +0.017, powerlaw +0.007.
+- **The held-out log-likelihood falls too,** in 33 of 36 settings with the interval below zero. In the other three its
+  interval spans zero: powerlaw n 100, DF 0.5 and 1, and smooth_decay n 100, DF 0.25.
+- **The excess shrinks with n on ring, smooth_decay and powerlaw, but not consistently with density.** On ring at n 300
+  it rises from +0.023 to +0.033 as DF goes from 0.25 to 1. It stays positive at n 1000 with average degree 33. sbm5 is
+  not monotone in either: its largest excess is at n 300, DF 1 (+0.151).
+
+### Item 2. Hard EM protocol: H1 rerun on fresh seeds
+
+`final_hardem.py`; results in `results/final_hardem_gph_{sbm5,ring}_n300.json`.
+
+- **The protocol, stated explicitly.** `confirm.py` (2026-10-28) already gave hard EM the same three starts as soft EM
+  (Fiedler, degree, angular). It kept one per graph by objective (1) at hard EM's one-hot R, which equals the
+  complete-data log-likelihood minus a constant (n log M).
+  - Before this run, on `confirm.py`'s seed 0 for sbm5 and ring, the complete-data rule and objective (1) picked the same
+    start on 20/20 graphs.
+  - In the run itself they agree on 50/50 graphs per family.
+- **Scope.** This item is the H1 rerun on fresh seeds 5–9 with the same rule. It has no new decision rule.
+
+| Family | Soft EM e, new / midway | Hard EM (selected), new / midway | Best competitor (new) | H1 new | H1 midway |
+|---|---|---|---|---|---|
+| sbm5 | 0.247 / 0.229 | 0.368 / 0.362 | hard EM 0.368 | **−0.121 [−0.175, −0.068]** | −0.133 [−0.171, −0.095] |
+| ring | 0.442 / 0.435 | 0.571 / 0.567 | angular rank 0.551 | **−0.109 [−0.117, −0.101]** | −0.115 [−0.122, −0.108] |
+
+- **H1 holds again on both families.** It replicates on new graphs with 5 seeds, and the new intervals overlap the
+  midway ones.
+- **Separating the soft-vs-hard gap from start search (new / midway):**
+  - (a) Soft vs. hard EM, both with start selection: sbm5 −0.121 [−0.175, −0.068] / −0.133 [−0.171, −0.095];
+    ring −0.129 [−0.136, −0.122] / −0.133 [−0.154, −0.112]. Soft beats hard even when both search over starts.
+  - (b) Soft EM with selection vs. soft EM from Fiedler only: sbm5 −0.089 [−0.161, −0.018] / −0.103 [−0.260, +0.054];
+    ring −0.241 [−0.267, −0.216] / −0.250 [−0.310, −0.190].
+
+  Both parts matter. Start search is the larger one on ring, where the Fiedler start folds the ring. The soft-vs-hard
+  part is the larger one on sbm5. On sbm5, interval (b) now lies below zero; with 3 seeds it spanned zero.
+- **Start picks.** On ring, soft and hard EM keep the angular start on all 50 graphs. On sbm5, soft EM keeps angular 29,
+  Fiedler 19 and degree 2; hard EM keeps angular 29 and Fiedler 21.
+
+### Item 3. Grid sensitivity (descriptive)
+
+`final_grid.py`; results in `results/final_grid_gph_<family>_n300_M<M>.json`.
+
+- **Setup.** n 300, true W on an M-cell grid, M ∈ {16, 32, 64, 128, 256}.
+- **Scores.** e is against the 256-cell P, so at small M it includes W_M's discretisation. The secondary e_M is against
+  W_M at the true positions, which isolates placement.
+- **Prediction (Noah).** The cut-norm excess shrinks as M decreases.
+
+| Family | Soft EM e, M 256 → 16 | H1 (soft − best), M 256 → 16 | Cut − soft (H2), M 256 / 128 / 64 / 32 / 16 |
+|---|---|---|---|
+| sbm5 | 0.247 → 0.319 | −0.121 → −0.156 (all below 0) | +0.147 / +0.153 / +0.209 / +0.337 / +0.475 |
+| ring | 0.442 → 0.502 | −0.109 → −0.033 (all below 0) | +0.033 / +0.036 / +0.042 / +0.076 / +0.107 |
+| smooth_decay | 0.406 → 0.455 | (−0.093 → −0.142) | +0.017 / +0.020 / +0.031 / +0.073 / +0.144 |
+| powerlaw | 0.311 → 0.319 | (−0.014 → −0.019) | +0.010 / +0.010 / +0.010 / +0.012 / +0.019 |
+
+- **The prediction is not borne out: the excess grows as M decreases, on every family, under both e and e_M.** Under
+  e_M, sbm5 goes from +0.147 to +0.273 and ring from +0.033 to +0.122. Every cut − soft interval lies above zero at
+  every M.
+- **The likely reason.** A coarser grid lowers the number of sets the cut ranges over, but each cell then pools more
+  nodes. Moving mass between a few large cells shifts P̂ for many pairs at once, so the same drop in the worst cut costs
+  more error. This was not tested.
+- **H1 holds at every M on sbm5 and ring** (descriptively), though on ring its margin shrinks at small M (−0.033 at
+  M 16). Soft EM's e is flat from M 256 to 64 on every family.
+- **At M = 256 the numbers match the midway table** (seeds 0–2): soft EM sbm5 0.229, ring 0.435; H2 +0.159 and +0.035.
+
+### Item 4. H3 confirmatory (GPU)
+
+`final_h3_splits.py`, `final_h3_paras.py` and `final_h3_report.py` (via `./final_run.sh gpu` and `./final_run.sh report`).
+PARAS is unchanged at e9b9eab. There are 4 arms × 5 datasets × seeds 5–9, so 100 runs, all completed. Every seed has its
+own split: fresh synthetic draws and a fresh DD split, with the generator seeds in `results/final_h3/splits_manifest.json`.
+Every graph is relabelled. Results are in `results/final_h3/report.json` and `report.txt`.
+
+D is the mean log MMD ratio against fiedler over degree, clustering, orbit and spectral; negative favours the arm.
+Each cell gives the paired 95% t interval over 5 seeds and the number of seeds that favour the arm.
+
+| Arm vs fiedler | sbm5 | ring | smooth_decay | powerlaw | DD | Pooled (25) |
+|---|---|---|---|---|---|---|
+| **em_rank** (primary) | +0.04 [−0.33, +0.41], 1/5 | −0.54 [−1.87, +0.80], 4/5 | −0.45 [−1.76, +0.86], 4/5 | −0.78 [−1.86, +0.29], 4/5 | +0.37 [−0.07, +0.80], 1/5 | **−0.27 [−0.62, +0.08]**, 14/25 |
+| em_map | +0.88 [+0.63, +1.13], 0/5 | +0.19 [−1.28, +1.67], 2/5 | −0.54 [−1.67, +0.58], 3/5 | −0.41 [−1.53, +0.71], 3/5 | +0.43 [−0.01, +0.88], 0/5 | +0.11 [−0.26, +0.49], 8/25 |
+| em_jitter | +0.54 [+0.18, +0.89], 0/5 | −0.20 [−0.66, +0.27], 4/5 | +0.19 [−1.53, +1.91], 3/5 | −0.26 [−1.20, +0.68], 3/5 | +0.37 [−0.25, +0.98], 0/5 | +0.13 [−0.19, +0.44], 10/25 |
+
+- **Primary: the even-spaced EM order does not win.** Its pooled interval, −0.27 [−0.62, +0.08], spans 0. No dataset's
+  interval lies above 0, but DD comes close (+0.37 [−0.07, +0.80]).
+  - em_rank favours EM on 4/5 seeds on ring, smooth_decay and powerlaw.
+  - It goes against EM on sbm5 and DD (1/5 each).
+- **Crowding is not supported.** Jittered MAP's pooled interval (+0.13 [−0.19, +0.44]) does not lie below 0.
+  - On sbm5 both MAP arms are worse than fiedler, with intervals above 0: em_map +0.88 and em_jitter +0.54. There MAP
+    places the training graphs on 37 of the 64 cells.
+  - Spreading the nodes within their cells (jitter) recovers part of that loss but not all of it.
+- **Against the midway run** (seeds 0–4, one shared split, unrelabelled, global rescale):
+  - em_rank was −0.41 [−0.65, −0.17] (19/25); now it is −0.27 [−0.62, +0.08] (14/25).
+  - em_map was −0.16 [−0.45, +0.12] (12/25); now it is +0.11 [−0.26, +0.49] (8/25).
+  - The midway em_rank advantage, which had no verdict attached there, is not confirmed. The new run has an independent
+    split per seed and is relabelled.
+- **Training graphs placed from the degree start** (the start kept by objective (1)):
+
+  | Dataset | Every arm, this run (relabelled) | Midway em_rank / em_map (unrelabelled) |
+  |---|---|---|
+  | sbm5 | 106/320 | 131/320 |
+  | ring | 73/320 | 52/320 |
+  | smooth_decay | 0/320 | 0/320 |
+  | powerlaw | 36/320 | 7/320 |
+  | DD | 62/4120 | 56/4120 |
+
+  - The count is the same in every arm. All four arms run the same E step on the same training graphs; the fiedler arm
+    runs it only for its diagnostics.
+  - After relabelling, the degree start still wins on a similar share of graphs, so it is chosen on its objective value.
+    It is not chosen only through the label tie-break.
+  - The two runs use different graphs, so the counts are not a paired comparison.
+- **Checks.** max |ΔW| between arms is 0 in every run: the fitted W does not depend on the arm. Raw MMDs, placement
+  log-likelihoods, start picks and cells used are in `report.txt`.
+- **Limitation of the midway H3 run (reported here, as the protocol requires; the midway results are unchanged).**
+  - Its stored splits kept node i at its true position (synthetic data) or at its chain index (DD).
+  - PARAS's `degree_rank` breaks ties by label, so EM's degree start could read the true order.
+  - That start was kept on 131/320 sbm5, 52/320 ring and 56/4120 DD training graphs (7/320 powerlaw, 0/320 smooth_decay).
+  - All 25 midway runs also shared one split per dataset, so its pooled interval understates the variance between
+    splits.
+
+### Item 5. Pipeline figure
+
+`figure_pipeline.py` writes `writeup/figures/pipeline.pdf` (5.5 in, 8 pt) and `writeup/figures/pipeline.png` (16:9).
+
+- **Data.** One ring graph, n 100, average degree 10, from a figure-only split (`results/final_fig/`, 64 / 8 / 16 graphs).
+- **Panels.**
+  - The observed graph in a random layout.
+  - The Fiedler ordering on a circle (e 0.89), which folds the ring.
+  - Soft-EM positions on a circle (e 0.35), boxed as where position inference enters, replacing the Fiedler ordering.
+  - A graph generated by PARAS trained on that split with the em_rank arm (one run, seed 0;
+    `results/final_fig/gph_ring_n100_*`).
+- **The middle panel uses soft EM under the true W (protocol fallback; the caption must say so).** PARAS sorts its fitted W
+  by its Fiedler vector, so on ring that W is itself folded. Positions under it cannot be drawn as an unfolded circle.
+  So in H3 on ring, EM's order helps by matching the training graphs to a folded W, not by unfolding the ring.
+
+## EXPLORATORY: does EM's node order help GRAN? (2026-12-07; not pre-registered, no decision rule)
+
+**Status.** Exploratory: the question, arms, budget and score were set the day of the run, there is no decision rule,
+and nothing here is confirmatory.
+
+- **Undertrained.** 3,000 optimizer steps per run: 750 epochs on sbm5 and ring, 75 epochs on DD. That is far short of GRAN's own schedule.
+- **DD is filtered to 100–500 nodes**, GRAN's own DD filter, applied to train and test in every arm. That leaves 641–652 of 824 training graphs and 176–188 of 236 test graphs per seed. **The DD numbers here are not comparable to item 4's DD row.**
+- **EM's order comes from PARAS's fitted W** (the `W_hat` stored by item 4's em_rank run for the same dataset and seed). On ring that W is a band with no wrap-around: the corners are 0. It is the folded W described under item 5.
+
+Script `src/exploratory_gran.py`, results `results/exploratory_gran/`. Text report: `report.txt`, written by `python src/exploratory_gran.py report`.
+
+**Generator.** GRAN (Liao et al. 2019), official repo cloned to `external/GRAN` (commit fc9c04a, gitignored). GRAN's code is unmodified.
+- The driver adds one compatibility shim for current networkx: `nx.to_numpy_matrix` is defined from `to_numpy_array`.
+- It runs its own training loop mirroring `GranRunner.train`/`test`, which avoids tensorboardX and old networkx/py2 calls.
+- Hyperparameters come from GRAN's `config/gran_DD.yaml` for every dataset:
+  - batch 16, Adam lr 1e-4, hidden 512, 7 layers, 20 Bernoulli mixtures, block size 1, stride 1, 2 subgraphs per graph;
+  - one canonical order;
+  - `max_num_nodes` = the largest training graph.
+- **Arms** are identical except for the node order of the training graphs:
+  - **default:** GRAN's `node_order: DFS`.
+  - **fiedler:** sort by the Fiedler rank used in item 4.
+  - **em:** item 4's em_rank order. Soft EM under W_hat (`em_fit` from `downstream_paras.py`, 3 starts, pick by log-likelihood), then `lexsort((mean, MAP cell))`. Checked to reproduce item 4's start, log-likelihood and MAP cells exactly on ring seed 5, graphs 0–3.
+  - For fiedler and em the driver passes the graph in that order and sets GRAN's `node_order` to a name GRAN does not recognise. GRAN then uses the graph's own node order.
+- **Data.** `final_h3_splits.py`'s relabelled splits for gph_sbm5_n300, gph_ring_n300 and dd, seeds 5, 6, 7.
+  - Every graph is rebuilt with nodes and edges inserted in sorted-label order before any ordering. Otherwise networkx's adjacency insertion order still carries the pre-relabelling order, and GRAN's DFS reads it.
+- **Ring cut.** EM's order on a ring is circular, so it is cut at the point with the fewest edges crossing the seam, and the cut is recorded per graph in each em result's `orders` field.
+  - On all 192 ring training graphs (64 × 3 seeds) the best cut was at 0, i.e. EM's own linear order. 4.8 edges cross on average.
+  - This is what a W without wrap-around predicts.
+- **Score.** The same evaluator as item 4: PARAS's `compute_standard_mmd` (degree, clustering, orbit, spectral). The number of generated graphs equals the number of test graphs, and generated sizes are drawn from the training size distribution.
+  - D = mean over the four stats of log(MMD_em / MMD_other), with each MMD floored at 1e-3 as in `final_h3_report.py`. Negative favours em.
+  - Paired 95% t intervals over seeds.
+- **Isolated nodes.** GRAN drops all-zero rows from generated graphs. The same convention is applied to the test graphs before scoring.
+  - This removed 1 test node in total: ring seed 6, the same test set in all three arms. None on DD or sbm5.
+- **Training loss** is logged every 100 steps per run (`train.loss_per_100_steps`).
+- **Disclosures.**
+  - Short timing-only runs (`TIMING=1`, nothing written) were used to set the budget before launch.
+  - Four runs (dd em s6, sbm5 fiedler s5, sbm5 default s6, sbm5 fiedler s7) crashed with CUDA out-of-memory when too many runs shared one GPU. They were rerun unchanged (same seed and config) on a free GPU. The crash logs are kept as `logs/*.oom_crash.log`.
+
+**Result.** D, em against each other arm (negative favours em):
+
+| Dataset | em vs DFS (default) | favours em | em vs Fiedler | favours em |
+|---|---|---|---|---|
+| sbm5 n300 | −0.09 [−1.02, +0.84] | 1/3 | +0.03 [−0.49, +0.55] | 1/3 |
+| ring n300 | **−1.02 [−1.83, −0.20]** | 3/3 | +0.07 [−2.79, +2.92] | 2/3 |
+| DD (100–500 nodes) | −0.11 [−1.63, +1.41] | 1/3 | −0.10 [−1.30, +1.11] | 2/3 |
+| pooled (n 9) | −0.40 [−0.87, +0.06] | 5/9 | +0.00 [−0.49, +0.49] | 5/9 |
+
+Per-stat mean log ratios, in the order degree, clustering, orbit, spectral:
+
+| Dataset | em vs DFS | em vs Fiedler |
+|---|---|---|
+| sbm5 | +1.63, −1.46, −0.20, −0.33 | +0.61, −0.38, −0.35, +0.26 |
+| ring | −2.30, −0.72, −0.41, −0.64 | −0.70, +0.58, +0.15, +0.24 |
+| DD | −0.46, +0.11, −0.23, +0.15 | +0.71, −0.06, −0.87, −0.17 |
+
+- **Ring vs DFS.** The one interval that excludes 0 is ring against DFS. There DFS-trained GRAN gets the degree distribution badly wrong (degree MMD 0.52, against 0.05 for em and 0.11 for Fiedler).
+  - Em is no better than Fiedler on ring. So this is a spectral-order-vs-DFS effect, not something EM adds.
+- **Em vs Fiedler** is indistinguishable everywhere: pooled D +0.00 [−0.49, +0.49].
+- **Training loss.** DFS reaches a lower training loss than both spectral orders on every dataset at 3,000 steps:
+  - sbm5: 0.122 vs 0.147–0.148;
+  - ring: 0.123 vs 0.149;
+  - DD: 0.071 vs 0.078 (em) and 0.088 (fiedler).
+  - The fiedler and em loss curves track each other on sbm5 and ring. On DD em trains faster than fiedler from step ~1,000.
+  - Lower loss under one order does not mean better samples: loss is the likelihood of that order's sequence.
+
+## H3 rerun with 20 fresh seeds (protocol fixed 2026-12-07, committed before the run)
+
+`PROTOCOL_h3_more.md` (commit 851cf87). This is item 4's H3 test, unchanged except for the seeds and arms:
+- 20 fresh seeds (10–29) per dataset instead of 5, and two arms (fiedler, em_rank), so 200 PARAS runs.
+- It was decided after item 4's result was known. Item 4 stays the confirmatory result.
+
+Results are in `results/final_h3_more/`; the report is in `report.txt` and `report.json` there (`./h3_more_run.sh report`).
+
+**Result.** D = mean log MMD ratio, em_rank against fiedler (negative favours em_rank), paired 95% t:
+
+| Dataset | Seeds 10–29 (primary) | Favours em | Seeds 5–29 (secondary) | Favours em |
+|---|---|---|---|---|
+| sbm5 | −0.15 [−0.43, +0.12] | 11/20 | −0.12 [−0.34, +0.11] | 12/25 |
+| ring | **−0.69 [−1.02, −0.36]** | 17/20 | **−0.66 [−0.98, −0.34]** | 21/25 |
+| smooth_decay | **−1.10 [−1.35, −0.85]** | 20/20 | **−0.97 [−1.26, −0.69]** | 24/25 |
+| powerlaw | **−0.87 [−1.12, −0.62]** | 19/20 | **−0.85 [−1.09, −0.61]** | 23/25 |
+| DD | **+0.30 [+0.09, +0.50]** | 7/20 | **+0.31 [+0.14, +0.48]** | 8/25 |
+| pooled | **−0.50 [−0.65, −0.35]** | 74/100 | **−0.46 [−0.59, −0.32]** | 88/125 |
+
+- **H3 rule (item 4's): does not win, on both the primary and the secondary.** The pooled interval lies below zero (about
+  40% lower MMD on the geometric mean), but DD's interval lies above zero, and the rule requires that no dataset's
+  interval do so.
+- **Where EM helps:** on ring, smooth_decay and powerlaw EM's order clearly gives better graphs, mostly through the degree
+  and spectral MMDs. On ring the clustering MMD goes the other way: per-stat log ratio +1.30.
+- **Where it doesn't:** on sbm5 there is no detectable difference. On DD EM's order is reliably worse: degree +0.62,
+  orbit +0.37.
+- **Checks:** max |ΔW| between the arms is 0 in every run. Degree starts were kept on 547/1280 sbm5, 252/1280 ring,
+  2/1280 smooth_decay, 60/1280 powerlaw and 251/16480 DD training graphs. All graphs are relabelled, so the degree start
+  carries no label information.
+
+**Disclosures (runs that did not finish on the first try; every rerun was unchanged: same seed, split and settings).**
+- **Killed:** 6 DD runs (seeds 22–24, both arms) were killed mid-scoring at 15:31, with no error. This was when the
+  session that launched them was torn down. They were rerun from scratch; the partial logs are kept as
+  `logs/*.killed.log`. The launcher was then started detached (`setsid nohup`), and its job list now skips runs whose
+  result exists.
+- **Disk full:** 18 powerlaw runs failed at 18:56 when the machine's root disk filled up from other users' files, so
+  they could not write. They were rerun after space was freed (`logs/*.diskfull.log`).
+  - One of them (fiedler s18) had left an empty PARAS output file, so its first rerun stopped at PARAS's
+    overwrite guard (`logs/*.stale.log`). The empty file was set aside and the run repeated.
+- **Launcher fix:** one empty-queue job (GNU `xargs` runs its command once with no input) stopped at the argument check
+  and wrote nothing. The launcher now uses `xargs -r`.
+- **Timeline: the protocol was committed before any run** (2026-12-07, local time UTC−6). All of these are local records
+  on this machine: there is no third-party timestamp, because 851cf87 was first pushed after the runs.
+  - 13:34:39–13:36:45: splits for seeds 10–29 built (data only; `stat` on the split pickles and `splits_manifest.json`).
+  - 13:36:50: the report wrapper was checked on item 4's seeds 5–9 only, while the new folder was still empty. It
+    reproduced item 4's −0.272 [−0.622, +0.078].
+  - **13:36:57: commit 851cf87** (protocol, report script, driver and splits script). Checks: `git log -1 --format=%ci 851cf87`,
+    `git reflog --date=iso`, and the change time of the commit's object file under `.git/objects/85/`.
+  - **13:36:58: launch.** The first run logs (`logs/dd_*_s10.log`, `dd_*_s11.log`) were created then: `stat -c %w`.
+  - 13:59:41: first result file.
+  - **Unchanged since the commit:** `git diff 851cf87 --` on `PROTOCOL_h3_more.md`, `src/final_h3_more_report.py`,
+    `src/final_h3_paras.py`, `src/final_h3_splits.py`, `src/final_h3_report.py` and `src/downstream_paras.py` is empty. The
+    only later change is to the launcher `h3_more_run.sh`: it skips runs whose result exists, and uses `xargs -r`.
+  - **What was fixed before the run, and what was not.** The seeds, arms, score, intervals, rule and the
+    primary/secondary split were fixed before any of the 200 runs. The decision to run the extension, and to use 20
+    seeds and two arms, was made after item 4's result was known.
+- **Storage:** gitignored data (splits, `data/`, `external/`, generated-graph pickles, GRAN logs) now lives under
+  `/array/dahlenw/graphon-em/` at the same relative paths. Each path in the repo is a symlink to it, and tracked files are
+  unchanged.
 
 ## Results so far (2026-10-02)
 
@@ -1099,5 +1445,5 @@ the likelihood or as the M-step objective, not an E-step replacement.
 
 The EM alignment is the per-graph matching (pooling the coupling over graphs is flat under W's symmetries); it matches
 identity on sbm5 and smooth_decay and beats degree sorting on all four. Learned π moves these by under 0.01 except
-powerlaw (0.299). Full records in `results/em_positions_*.json` under `W_recovery_*`. Write-up: `writeup/method.tex`
-(method and the comparison with Sischka & Kauermann 2022, arXiv 1903.06936, the closest prior work).
+powerlaw (0.299). Full records in `results/em_positions_*.json` under `W_recovery_*`. Write-up: `writeup/method.tex` (archived, in git history, last at commit 9c8ca54;
+method and the comparison with Sischka & Kauermann 2022, arXiv 1903.06936, the closest prior work).

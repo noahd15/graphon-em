@@ -1,0 +1,31 @@
+[density] per-graph draw from 64 size-fit residuals, std 0.027
+  [momentnet] ep 500: motif 0.0244 degree 0.0068 eig 0.0363
+  [momentnet] ep 1000: motif 0.3407 degree 0.0203 eig 0.0346
+  [momentnet] ep 1500: motif 0.0085 degree 0.0011 eig 0.0331
+  [momentnet] ep 2000: motif 0.0084 degree 0.0029 eig 0.0328
+  [momentnet] ep 2500: motif 0.0641 degree 0.0073 eig 0.0419
+  [momentnet] ep 3000: motif 0.0077 degree 0.0014 eig 0.0421
+[estimator] momentnet: W mean 0.0335 max 0.2956 recovery {'degree_sorted': 0.12591515481472015, 'spectral': 0.02030537649989128}
+[estimator] eig target [-0.44 -0.24 0.06 -0.06] fit [-0.14 -0.03 0.03 -0.01] loss 0.034 effrank 2.3
+[final_h3] fiedler: placed 64 training graphs in 4.1s; starts {'fiedler': 59, 'degree': 3, 'angular': 2}; mean ll/pair used -0.15570 fiedler -0.15570 constant -0.14676; MAP cells used 60.6/64
+  step 1000: loss 0.2036
+  step 2000: loss 0.1551
+  step 3000: loss 0.1494
+  step 4000: loss 0.1449
+  step 5000: loss 0.1450
+  step 6000: loss 0.1491
+  [standard_eval] orbit MMD unavailable (OSError: [Errno 28] No space left on device); reporting null. Other metrics are unaffected.
+Traceback (most recent call last):
+  File "/isis/home/dahlenw/repos/graphon-em/src/final_h3_paras.py", line 94, in <module>
+    ns = runpy.run_path(str(PARAS / "scripts/run_experiment.py"), run_name="__main__")
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/isis/home/dahlenw/repos/paras/scripts/run_experiment.py", line 276, in <module>
+    json.dump(out, open(OUT, "w"), indent=1)
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/json/__init__.py", line 180, in dump
+    fp.write(chunk)
+OSError: [Errno 28] No space left on device

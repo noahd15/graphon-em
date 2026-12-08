@@ -1,0 +1,270 @@
+{
+ "per_seed": [
+  {
+   "fiedler rank": 0.5688879655519242,
+   "soft EM from fiedler": 0.4063329075534486,
+   "hard EM from fiedler": 0.5020881406240761,
+   "degree rank": 0.9901857133099835,
+   "soft EM from degree": 0.5462847858626586,
+   "hard EM from degree": 0.8025261863477928,
+   "angular rank": 0.6882545371430207,
+   "soft EM from angular": 0.6441399520173676,
+   "hard EM from angular": 0.6983527057356089,
+   "soft EM": 0.4063329075534486,
+   "hard EM": 0.5020881406240761,
+   "cut-norm E step": 0.42955313959192715,
+   "cut-norm E step, argmax": 0.5145406152931101,
+   "true positions (floor)": 0.03819864483316003
+  },
+  {
+   "fiedler rank": 0.5817504010582601,
+   "soft EM from fiedler": 0.4099505551786293,
+   "hard EM from fiedler": 0.5109984169154552,
+   "degree rank": 0.982894201289011,
+   "soft EM from degree": 0.6422028192094859,
+   "hard EM from degree": 0.865208383995041,
+   "angular rank": 0.7137730800672949,
+   "soft EM from angular": 0.6298387748189082,
+   "hard EM from angular": 0.7174861338903438,
+   "soft EM": 0.4099505551786293,
+   "hard EM": 0.5109984169154552,
+   "cut-norm E step": 0.44150146984958993,
+   "cut-norm E step, argmax": 0.5269280434470313,
+   "true positions (floor)": 0.03819864483316003
+  },
+  {
+   "fiedler rank": 0.5793337953051569,
+   "soft EM from fiedler": 0.4074674980966077,
+   "hard EM from fiedler": 0.5085646590875535,
+   "degree rank": 0.9807659786892325,
+   "soft EM from degree": 0.5697602995622686,
+   "hard EM from degree": 0.8417510553193187,
+   "angular rank": 0.6873066698287054,
+   "soft EM from angular": 0.6395148403768247,
+   "hard EM from angular": 0.6951437214371949,
+   "soft EM": 0.4074674980966077,
+   "hard EM": 0.5085646590875535,
+   "cut-norm E step": 0.43805417228079563,
+   "cut-norm E step, argmax": 0.5259949163439404,
+   "true positions (floor)": 0.03819864483316003
+  },
+  {
+   "fiedler rank": 0.579567596704961,
+   "soft EM from fiedler": 0.404463382408099,
+   "hard EM from fiedler": 0.5048423000456445,
+   "degree rank": 0.979548316935429,
+   "soft EM from degree": 0.5409748331123495,
+   "hard EM from degree": 0.833040770826546,
+   "angular rank": 0.7064412755276158,
+   "soft EM from angular": 0.5863288932517063,
+   "hard EM from angular": 0.6948539761313771,
+   "soft EM": 0.404463382408099,
+   "hard EM": 0.5048423000456445,
+   "cut-norm E step": 0.44092236737239254,
+   "cut-norm E step, argmax": 0.5296954039420395,
+   "true positions (floor)": 0.03819864483316003
+  },
+  {
+   "fiedler rank": 0.5756482592217236,
+   "soft EM from fiedler": 0.41410030609603776,
+   "hard EM from fiedler": 0.5070337178248001,
+   "degree rank": 0.9782474663251091,
+   "soft EM from degree": 0.5528771677150008,
+   "hard EM from degree": 0.8457494920794746,
+   "angular rank": 0.6991018061255716,
+   "soft EM from angular": 0.6215626618135556,
+   "hard EM from angular": 0.6976165559346116,
+   "soft EM": 0.41410030609603776,
+   "hard EM": 0.5070337178248001,
+   "cut-norm E step": 0.4496499546309328,
+   "cut-norm E step, argmax": 0.5349672052555473,
+   "true positions (floor)": 0.03819864483316003
+  }
+ ],
+ "per_seed_eM": [
+  {
+   "fiedler rank": 0.5547363886531533,
+   "soft EM from fiedler": 0.40065258219047956,
+   "hard EM from fiedler": 0.4912169067749329,
+   "degree rank": 0.9691812837725888,
+   "soft EM from degree": 0.5360231850903254,
+   "hard EM from degree": 0.7801837605937438,
+   "angular rank": 0.6729110413860541,
+   "soft EM from angular": 0.631289314853489,
+   "hard EM from angular": 0.6806569160433215,
+   "soft EM": 0.40065258219047956,
+   "hard EM": 0.4912169067749329,
+   "cut-norm E step": 0.42344250678738593,
+   "cut-norm E step, argmax": 0.5028866649969657,
+   "true positions (floor)": 5.343643156358481e-08
+  },
+  {
+   "fiedler rank": 0.5673731344024461,
+   "soft EM from fiedler": 0.40402654146524636,
+   "hard EM from fiedler": 0.4997965384278912,
+   "degree rank": 0.9620482013777478,
+   "soft EM from degree": 0.6292853647352854,
+   "hard EM from degree": 0.8423230204471891,
+   "angular rank": 0.6978956149497746,
+   "soft EM from angular": 0.6174430418953607,
+   "hard EM from angular": 0.6993684338642345,
+   "soft EM": 0.40402654146524636,
+   "hard EM": 0.4997965384278912,
+   "cut-norm E step": 0.43492268620984514,
+   "cut-norm E step, argmax": 0.5146580457778501,
+   "true positions (floor)": 5.343643156358481e-08
+  },
+  {
+   "fiedler rank": 0.5650168305129862,
+   "soft EM from fiedler": 0.4015451743817452,
+   "hard EM from fiedler": 0.49753717114574475,
+   "degree rank": 0.9599617564184594,
+   "soft EM from degree": 0.5582894265112606,
+   "hard EM from degree": 0.8191274394176343,
+   "angular rank": 0.6719917991496145,
+   "soft EM from angular": 0.6267709115186514,
+   "hard EM from angular": 0.6773512708329984,
+   "soft EM": 0.4015451743817452,
+   "hard EM": 0.49753717114574475,
+   "cut-norm E step": 0.4314070654581213,
+   "cut-norm E step, argmax": 0.513747565704435,
+   "true positions (floor)": 5.343643156358481e-08
+  },
+  {
+   "fiedler rank": 0.5652272860584427,
+   "soft EM from fiedler": 0.3986937198732062,
+   "hard EM from fiedler": 0.4938072491173938,
+   "degree rank": 0.9587757940729063,
+   "soft EM from degree": 0.5304148858955231,
+   "hard EM from degree": 0.8108858411459542,
+   "angular rank": 0.6907064162341071,
+   "soft EM from angular": 0.5751670473154341,
+   "hard EM from angular": 0.6768182919979646,
+   "soft EM": 0.3986937198732062,
+   "hard EM": 0.4938072491173938,
+   "cut-norm E step": 0.43455395400286323,
+   "cut-norm E step, argmax": 0.5174639468154681,
+   "true positions (floor)": 5.343643156358481e-08
+  },
+  {
+   "fiedler rank": 0.5613607876350597,
+   "soft EM from fiedler": 0.4081072269936586,
+   "hard EM from fiedler": 0.4959520999834502,
+   "degree rank": 0.9575042207456173,
+   "soft EM from degree": 0.5421262434149295,
+   "hard EM from degree": 0.8231463565634519,
+   "angular rank": 0.6835440541939123,
+   "soft EM from angular": 0.6093163435338893,
+   "hard EM from angular": 0.6800107355070877,
+   "soft EM": 0.4081072269936586,
+   "hard EM": 0.4959520999834502,
+   "cut-norm E step": 0.4430882749700218,
+   "cut-norm E step, argmax": 0.522849014157703,
+   "true positions (floor)": 5.343643156358481e-08
+  }
+ ],
+ "tests": {
+  "H1": {
+   "a": "soft EM",
+   "b": "hard EM",
+   "mean": -0.09824251703294143,
+   "lo": -0.10284490251573716,
+   "hi": -0.0936401315501457,
+   "per_seed": [
+    -0.09575523307062755,
+    -0.10104786173682595,
+    -0.10109716099094584,
+    -0.10037891763754547,
+    -0.09293341172876235
+   ]
+  },
+  "H2": {
+   "a": "cut-norm E step",
+   "b": "soft EM",
+   "mean": 0.031473290878563154,
+   "lo": 0.02495074432702998,
+   "hi": 0.03799583743009633,
+   "per_seed": [
+    0.02322023203847856,
+    0.03155091467096066,
+    0.030586674184187923,
+    0.03645898496429356,
+    0.03554964853489506
+   ]
+  },
+  "H2_argmax": {
+   "a": "cut-norm E step, argmax",
+   "b": "soft EM",
+   "mean": 0.11796230698976924,
+   "lo": 0.11016531871030955,
+   "hi": 0.12575929526922894,
+   "per_seed": [
+    0.10820770773966154,
+    0.11697748826840199,
+    0.11852741824733265,
+    0.12523202153394053,
+    0.12086689915950954
+   ]
+  },
+  "H1_eM": {
+   "a": "soft EM",
+   "b": "hard EM",
+   "mean": -0.0930569441090154,
+   "lo": -0.09760148394674907,
+   "hi": -0.08851240427128172,
+   "per_seed": [
+    -0.09056432458445335,
+    -0.09576999696264482,
+    -0.09599199676399955,
+    -0.09511352924418764,
+    -0.0878448729897916
+   ]
+  },
+  "H2_eM": {
+   "a": "cut-norm E step",
+   "b": "soft EM",
+   "mean": 0.030877848504780304,
+   "lo": 0.024422765003775902,
+   "hi": 0.037332932005784705,
+   "per_seed": [
+    0.022789924596906375,
+    0.030896144744598786,
+    0.0298618910763761,
+    0.035860234129657054,
+    0.0349810479763632
+   ]
+  }
+ },
+ "best_competitor": "hard EM",
+ "best_competitor_eM": "hard EM",
+ "start_picks": {
+  "soft": {
+   "fiedler": 50
+  },
+  "hard": {
+   "fiedler": 50
+  }
+ },
+ "worst_cut": {
+  "soft_before": 0.04400890963998043,
+  "soft_after": 0.008216216863534102,
+  "truth": 0.09241569959057327
+ },
+ "config": {
+  "dataset": "gph_smooth_decay_n300",
+  "M": 64,
+  "seeds": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "K": 10,
+  "n": 300,
+  "cut_k": 64,
+  "cut_steps": 60,
+  "iters": 40,
+  "hold": 0.1
+ }
+}

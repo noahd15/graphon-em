@@ -1,0 +1,48 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.3
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+
+=== em_map against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_map) ===
+gph_sbm5_n300            n 5  D -0.342 [-1.542, +0.858]  2/5 favour em_map  per stat degre -1.11 clust +1.07 orbit -0.63 spect -0.71  max|dW| 0.0e+00
+gph_ring_n300            n 5  D -0.188 [-0.646, +0.271]  4/5 favour em_map  per stat degre -0.31 clust +0.02 orbit -0.37 spect -0.08  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D +0.063 [-1.175, +1.300]  2/5 favour em_map  per stat degre -0.13 clust +0.55 orbit -0.28 spect +0.12  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -1.111 [-2.084, -0.138]  5/5 favour em_map  per stat degre -1.30 clust -1.70 orbit -0.28 spect -1.16  max|dW| 0.0e+00
+dd                       n 5  D +0.019 [-1.258, +1.296]  2/5 favour em_map  per stat degre -0.44 clust +0.03 orbit +0.47 spect +0.01  max|dW| 0.0e+00
+pooled                   n 25  D -0.312 [-0.684, +0.060]  15/25 favour em_map (sign p 0.424)
+PRIMARY VERDICT: no detectable difference
+
+=== em_rank against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_rank) ===
+gph_sbm5_n300            n 5  D -0.229 [-0.589, +0.132]  5/5 favour em_rank  per stat degre -0.45 clust +0.19 orbit -0.20 spect -0.46  max|dW| 0.0e+00
+gph_ring_n300            n 5  D -1.459 [-2.649, -0.269]  5/5 favour em_rank  per stat degre -1.78 clust -2.33 orbit -0.64 spect -1.08  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D -0.518 [-2.460, +1.423]  3/5 favour em_rank  per stat degre -0.80 clust -0.49 orbit -0.23 spect -0.55  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -1.924 [-3.143, -0.704]  5/5 favour em_rank  per stat degre -2.43 clust -2.91 orbit -0.17 spect -2.19  max|dW| 0.0e+00
+dd                       n 5  D -0.174 [-0.886, +0.538]  3/5 favour em_rank  per stat degre -0.36 clust -0.02 orbit -0.30 spect -0.01  max|dW| 0.0e+00
+pooled                   n 25  D -0.861 [-1.333, -0.389]  21/25 favour em_rank (sign p 0.001)
+
+=== mean MMD over seeds [degree, clustering, orbit, spectral] ===
+gph_sbm5_n300            fiedler  n 5 1.687 0.037 0.721 1.617
+gph_sbm5_n300            em_map   n 5 0.815 0.378 0.401 0.996
+gph_sbm5_n300            em_rank  n 5 1.212 0.065 0.594 1.200
+gph_sbm5_n300            degree   n 5 0.471 0.004 0.400 1.242
+gph_ring_n300            fiedler  n 5 1.819 0.060 0.709 1.590
+gph_ring_n300            em_map   n 5 1.369 0.070 0.486 1.489
+gph_ring_n300            em_rank  n 5 0.581 0.007 0.435 0.869
+gph_ring_n300            degree   n 5 0.496 0.012 0.399 0.806
+gph_smooth_decay_n300    fiedler  n 5 0.905 0.013 0.425 0.909
+gph_smooth_decay_n300    em_map   n 5 0.571 0.013 0.311 0.764
+gph_smooth_decay_n300    em_rank  n 5 0.462 0.006 0.347 0.633
+gph_smooth_decay_n300    degree   n 5 0.360 0.003 0.278 0.610
+gph_powerlaw_n300        fiedler  n 5 1.516 0.123 0.245 0.945
+gph_powerlaw_n300        em_map   n 5 0.432 0.027 0.180 0.430
+gph_powerlaw_n300        em_rank  n 5 0.186 0.007 0.203 0.247
+gph_powerlaw_n300        degree   n 5 0.192 0.015 0.181 0.192
+dd                       fiedler  n 5 0.607 0.472 0.358 0.129
+dd                       em_map   n 5 0.357 0.390 0.352 0.130
+dd                       em_rank  n 5 0.482 0.443 0.281 0.126
+dd                       degree   n 5 0.173 0.304 0.252 0.117
+
+=== training placements: mean log-likelihood per pair under the fitted W (seed-averaged) ===
+gph_sbm5_n300            em_map -0.1377  fiedler -0.2117  degree -0.2349  const -0.1462  MAP cells used 43.5
+gph_ring_n300            em_map -0.1334  fiedler -0.1824  degree -0.3530  const -0.1464  MAP cells used 49.0
+gph_smooth_decay_n300    em_map -0.1269  fiedler -0.1504  degree -0.2759  const -0.1466  MAP cells used 62.3
+gph_powerlaw_n300        em_map -0.1302  fiedler -0.1560  degree -0.1311  const -0.1465  MAP cells used 60.8
+dd                       em_map -0.0772  fiedler -0.1941  degree -0.5326  const -0.1195  MAP cells used 57.1

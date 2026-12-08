@@ -1,0 +1,46 @@
+
+=== em_map against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_map) ===
+gph_sbm5_n300            n 5  D +0.245 [-0.274, +0.764]  1/5 favour em_map  per stat degre -0.32 clust +1.24 orbit +0.09 spect -0.03  max|dW| 0.0e+00
+gph_ring_n300            n 5  D -0.912 [-1.979, +0.155]  5/5 favour em_map  per stat degre -1.71 clust +0.02 orbit -0.31 spect -1.65  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D -0.334 [-0.801, +0.133]  3/5 favour em_map  per stat degre -1.18 clust +0.29 orbit -0.19 spect -0.27  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -0.098 [-0.736, +0.540]  2/5 favour em_map  per stat degre +0.25 clust +1.02 orbit +0.18 spect -1.84  max|dW| 0.0e+00
+dd                       n 5  D +0.290 [-0.386, +0.966]  1/5 favour em_map  per stat degre +0.28 clust +0.40 orbit +0.38 spect +0.09  max|dW| 0.0e+00
+pooled                   n 25  D -0.162 [-0.445, +0.121]  12/25 favour em_map (sign p 1.000)
+PRIMARY VERDICT: no detectable difference
+
+=== em_rank against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em_rank) ===
+gph_sbm5_n300            n 5  D -0.212 [-0.880, +0.455]  3/5 favour em_rank  per stat degre -0.39 clust +0.08 orbit -0.13 spect -0.41  max|dW| 0.0e+00
+gph_ring_n300            n 5  D -0.978 [-1.874, -0.081]  5/5 favour em_rank  per stat degre -1.59 clust -0.05 orbit -0.89 spect -1.38  max|dW| 0.0e+00
+gph_smooth_decay_n300    n 5  D -0.353 [-0.833, +0.127]  4/5 favour em_rank  per stat degre -0.68 clust +0.07 orbit -0.07 spect -0.72  max|dW| 0.0e+00
+gph_powerlaw_n300        n 5  D -0.647 [-1.021, -0.274]  5/5 favour em_rank  per stat degre -0.80 clust +0.77 orbit +0.06 spect -2.63  max|dW| 0.0e+00
+dd                       n 5  D +0.131 [-0.160, +0.423]  2/5 favour em_rank  per stat degre +0.44 clust -0.10 orbit +0.18 spect -0.00  max|dW| 0.0e+00
+pooled                   n 25  D -0.412 [-0.650, -0.174]  19/25 favour em_rank (sign p 0.015)
+
+=== mean MMD over seeds [degree, clustering, orbit, spectral] ===
+gph_sbm5_n300            fiedler  n 5 0.237 0.071 0.399 0.391
+gph_sbm5_n300            em_map   n 5 0.440 0.183 0.403 0.526
+gph_sbm5_n300            em_rank  n 5 0.287 0.058 0.350 0.331
+gph_sbm5_n300            degree   n 5 0.236 0.006 0.156 0.895
+gph_ring_n300            fiedler  n 5 0.375 0.006 0.374 0.800
+gph_ring_n300            em_map   n 5 0.062 0.009 0.256 0.146
+gph_ring_n300            em_rank  n 5 0.072 0.009 0.156 0.193
+gph_ring_n300            degree   n 5 0.182 0.014 0.205 0.594
+gph_smooth_decay_n300    fiedler  n 5 0.048 0.002 0.117 0.088
+gph_smooth_decay_n300    em_map   n 5 0.014 0.004 0.094 0.058
+gph_smooth_decay_n300    em_rank  n 5 0.021 0.004 0.106 0.036
+gph_smooth_decay_n300    degree   n 5 0.083 0.003 0.180 0.205
+gph_powerlaw_n300        fiedler  n 5 0.212 0.004 0.154 0.842
+gph_powerlaw_n300        em_map   n 5 0.277 0.019 0.185 0.156
+gph_powerlaw_n300        em_rank  n 5 0.118 0.013 0.165 0.088
+gph_powerlaw_n300        degree   n 5 0.095 0.012 0.166 0.069
+dd                       fiedler  n 5 0.133 0.278 0.079 0.126
+dd                       em_map   n 5 0.120 0.427 0.127 0.138
+dd                       em_rank  n 5 0.158 0.254 0.095 0.125
+dd                       degree   n 5 0.115 0.537 0.212 0.142
+
+=== training placements: mean log-likelihood per pair under the fitted W (seed-averaged) ===
+gph_sbm5_n300            em_map -0.1377  fiedler -0.2117  degree -0.2349  const -0.1462  MAP cells used 43.5
+gph_ring_n300            em_map -0.1334  fiedler -0.1824  degree -0.3530  const -0.1464  MAP cells used 49.0
+gph_smooth_decay_n300    em_map -0.1269  fiedler -0.1504  degree -0.2759  const -0.1466  MAP cells used 62.3
+gph_powerlaw_n300        em_map -0.1302  fiedler -0.1560  degree -0.1311  const -0.1465  MAP cells used 60.8
+dd                       em_map -0.0772  fiedler -0.1941  degree -0.5326  const -0.1195  MAP cells used 57.1

@@ -1,0 +1,21 @@
+[density] per-graph draw from 824 size-fit residuals, std 0.112
+  [momentnet] degree targets [0.9021, 0.7311, 0.5301, 0.3442, 0.2034] top-node share [0.0, 0.0001, 0.0003, 0.001, 0.0032]: 5 dropped (below 1 is infeasible; hub share cap None; magnitude guard 1e+07)
+  [momentnet] ep 500: motif 0.7717 degree 0.0000 eig 0.0050
+  [momentnet] ep 1000: motif 0.7239 degree 0.0000 eig 0.0006
+  [momentnet] ep 1500: motif 0.7030 degree 0.0000 eig 0.0008
+  [momentnet] ep 2000: motif 0.6913 degree 0.0000 eig 0.0002
+  [momentnet] ep 2500: motif 0.7078 degree 0.0000 eig 0.0001
+  [momentnet] ep 3000: motif 0.6901 degree 0.0000 eig 0.0000
+[estimator] momentnet: W mean 0.0279 max 0.3665 recovery None
+[estimator] eig target [0.95 0.92 0.90 0.88] fit [0.93 0.92 0.89 0.85] loss 0.000 effrank 23.6
+[final_h3] em_rank: placed 824 training graphs in 100.4s; starts {'fiedler': 660, 'degree': 19, 'angular': 145}; mean ll/pair used -0.12820 fiedler -0.17390 constant -0.12059; MAP cells used 57.1/64
+  step 1000: loss 0.3421
+  step 2000: loss 0.2829
+  step 3000: loss 0.2666
+  step 4000: loss 0.2613
+  step 5000: loss 0.2590
+  step 6000: loss 0.2502
+  [gen] graph 50/236 N=272 E=712 [20s]
+  [gen] graph 100/236 N=397 E=915 [40s]
+  [gen] graph 150/236 N=499 E=1224 [59s]
+  [gen] graph 200/236 N=155 E=449 [79s]

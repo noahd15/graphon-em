@@ -1,0 +1,19 @@
+[density] per-graph draw from 64 size-fit residuals, std 0.028
+  [momentnet] ep 500: motif 0.0167 degree 0.0081 eig 0.0359
+  [momentnet] ep 1000: motif 0.0121 degree 0.0063 eig 0.0369
+  [momentnet] ep 1500: motif 0.0058 degree 0.0078 eig 0.0393
+  [momentnet] ep 2000: motif 0.0353 degree 0.0046 eig 0.0402
+  [momentnet] ep 2500: motif 0.0098 degree 0.0016 eig 0.0400
+  [momentnet] ep 3000: motif 0.0043 degree 0.0016 eig 0.0403
+[estimator] momentnet: W mean 0.0335 max 0.2667 recovery {'degree_sorted': 0.15177421271800995, 'spectral': 0.01924978382885456}
+[estimator] eig target [-0.46 -0.17 0.11 -0.11] fit [-0.16 0.04 -0.03 -0.01] loss 0.040 effrank 2.3
+[final_h3] em_rank: placed 64 training graphs in 3.4s; starts {'fiedler': 60, 'degree': 3, 'angular': 1}; mean ll/pair used -0.13098 fiedler -0.15593 constant -0.14679; MAP cells used 60.9/64
+  step 1000: loss 0.2439
+  step 2000: loss 0.1942
+  step 3000: loss 0.1892
+  step 4000: loss 0.1854
+  step 5000: loss 0.1848
+  step 6000: loss 0.1855
+[clamp] global threw away 21 of 724590 target edges
+RESULT gph_powerlaw_n300_graphon_L2_global_momentnet_k4_draw_fiedler_s25_fin_emrank: clust 0.085 (test 0.075) deg 10.08 (test 10.09) mmd {'degree': 0.084, 'clustering': 0.012, 'orbit': 0.159, 'orbit_log': 0.199, 'spectral': 0.131} [378s]
+[final_h3] wrote /isis/home/dahlenw/repos/graphon-em/results/final_h3_more/gph_powerlaw_n300_graphon_L2_global_momentnet_k4_draw_fiedler_s25_fin_emrank.json and _positions.json
