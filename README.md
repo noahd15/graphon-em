@@ -89,8 +89,10 @@ supplying the alignment map.
 - **Score.** e(R) = ‖P̂ − P‖_F / ‖P‖_F as in the proposal: over i ≠ j, pooled over the seed's 10 graphs, with
   P̂ᵢⱼ = rᵢᵀ W rⱼ. Point positions (rank orderings) enter as bilinear weights on their two bracketing cells, so that
   P̂ = W(uᵢ, uⱼ) and the true positions score exactly 0. The old pair error is reported next to it.
-- **Likelihood solution ("soft EM").** Damped mean field, 40 passes, run from the Fiedler, degree, and angular (2nd/3rd
-  eigenvector angle) starts. Each graph keeps the run with the highest objective (1) on its observed pairs, so the truth
+- **Likelihood solution ("soft EM").** Damped mean field, 40 passes, run from the Fiedler, degree, and angular starts.
+  Both spectral starts use the normalised adjacency N = D^-1/2 A D^-1/2, not the Laplacian D − A: Fiedler sorts by
+  eigenvector 2 of N (eigenvalues descending, per connected component), and angular sorts by the angle of eigenvectors
+  2 and 3 of N. Each graph keeps the run with the highest objective (1) on its observed pairs, so the truth
   is never used. Hard EM uses the same rule. *Departure:* the proposal fixed a single initialization. em_explore.py then
   showed that the start decides ring (soft EM from Fiedler 0.55 vs. from the truth 0.24), so a fixed start would test the
   start, not the objective. The literal Fiedler-start comparison is reported as `H1_fiedler_start`.
@@ -1282,6 +1284,131 @@ Each cell gives the paired 95% t interval over 5 seeds and the number of seeds t
 - **The middle panel uses soft EM under the true W (protocol fallback; the caption must say so).** PARAS sorts its fitted W
   by its Fiedler vector, so on ring that W is itself folded. Positions under it cannot be drawn as an unfolded circle.
   So in H3 on ring, EM's order helps by matching the training graphs to a folded W, not by unfolding the ring.
+
+## EXPLORATORY: does EM's node order help GRAN? (2026-12-07; not pre-registered, no decision rule)
+
+**Status.** Exploratory: the question, arms, budget and score were set the day of the run, there is no decision rule,
+and nothing here is confirmatory.
+
+- **Undertrained.** 3,000 optimizer steps per run: 750 epochs on sbm5 and ring, 75 epochs on DD. That is far short of GRAN's own schedule.
+- **DD is filtered to 100–500 nodes**, GRAN's own DD filter, applied to train and test in every arm. That leaves 641–652 of 824 training graphs and 176–188 of 236 test graphs per seed. **The DD numbers here are not comparable to item 4's DD row.**
+- **EM's order comes from PARAS's fitted W** (the `W_hat` stored by item 4's em_rank run for the same dataset and seed). On ring that W is a band with no wrap-around: the corners are 0. It is the folded W described under item 5.
+
+Script `src/exploratory_gran.py`, results `results/exploratory_gran/`. Text report: `report.txt`, written by `python src/exploratory_gran.py report`.
+
+**Generator.** GRAN (Liao et al. 2019), official repo cloned to `external/GRAN` (commit fc9c04a, gitignored). GRAN's code is unmodified.
+- The driver adds one compatibility shim for current networkx: `nx.to_numpy_matrix` is defined from `to_numpy_array`.
+- It runs its own training loop mirroring `GranRunner.train`/`test`, which avoids tensorboardX and old networkx/py2 calls.
+- Hyperparameters come from GRAN's `config/gran_DD.yaml` for every dataset:
+  - batch 16, Adam lr 1e-4, hidden 512, 7 layers, 20 Bernoulli mixtures, block size 1, stride 1, 2 subgraphs per graph;
+  - one canonical order;
+  - `max_num_nodes` = the largest training graph.
+- **Arms** are identical except for the node order of the training graphs:
+  - **default:** GRAN's `node_order: DFS`.
+  - **fiedler:** sort by the Fiedler rank used in item 4.
+  - **em:** item 4's em_rank order. Soft EM under W_hat (`em_fit` from `downstream_paras.py`, 3 starts, pick by log-likelihood), then `lexsort((mean, MAP cell))`. Checked to reproduce item 4's start, log-likelihood and MAP cells exactly on ring seed 5, graphs 0–3.
+  - For fiedler and em the driver passes the graph in that order and sets GRAN's `node_order` to a name GRAN does not recognise. GRAN then uses the graph's own node order.
+- **Data.** `final_h3_splits.py`'s relabelled splits for gph_sbm5_n300, gph_ring_n300 and dd, seeds 5, 6, 7.
+  - Every graph is rebuilt with nodes and edges inserted in sorted-label order before any ordering. Otherwise networkx's adjacency insertion order still carries the pre-relabelling order, and GRAN's DFS reads it.
+- **Ring cut.** EM's order on a ring is circular, so it is cut at the point with the fewest edges crossing the seam, and the cut is recorded per graph in each em result's `orders` field.
+  - On all 192 ring training graphs (64 × 3 seeds) the best cut was at 0, i.e. EM's own linear order. 4.8 edges cross on average.
+  - This is what a W without wrap-around predicts.
+- **Score.** The same evaluator as item 4: PARAS's `compute_standard_mmd` (degree, clustering, orbit, spectral). The number of generated graphs equals the number of test graphs, and generated sizes are drawn from the training size distribution.
+  - D = mean over the four stats of log(MMD_em / MMD_other), with each MMD floored at 1e-3 as in `final_h3_report.py`. Negative favours em.
+  - Paired 95% t intervals over seeds.
+- **Isolated nodes.** GRAN drops all-zero rows from generated graphs. The same convention is applied to the test graphs before scoring.
+  - This removed 1 test node in total: ring seed 6, the same test set in all three arms. None on DD or sbm5.
+- **Training loss** is logged every 100 steps per run (`train.loss_per_100_steps`).
+- **Disclosures.**
+  - Short timing-only runs (`TIMING=1`, nothing written) were used to set the budget before launch.
+  - Four runs (dd em s6, sbm5 fiedler s5, sbm5 default s6, sbm5 fiedler s7) crashed with CUDA out-of-memory when too many runs shared one GPU. They were rerun unchanged (same seed and config) on a free GPU. The crash logs are kept as `logs/*.oom_crash.log`.
+
+**Result.** D, em against each other arm (negative favours em):
+
+| Dataset | em vs DFS (default) | favours em | em vs Fiedler | favours em |
+|---|---|---|---|---|
+| sbm5 n300 | −0.09 [−1.02, +0.84] | 1/3 | +0.03 [−0.49, +0.55] | 1/3 |
+| ring n300 | **−1.02 [−1.83, −0.20]** | 3/3 | +0.07 [−2.79, +2.92] | 2/3 |
+| DD (100–500 nodes) | −0.11 [−1.63, +1.41] | 1/3 | −0.10 [−1.30, +1.11] | 2/3 |
+| pooled (n 9) | −0.40 [−0.87, +0.06] | 5/9 | +0.00 [−0.49, +0.49] | 5/9 |
+
+Per-stat mean log ratios, in the order degree, clustering, orbit, spectral:
+
+| Dataset | em vs DFS | em vs Fiedler |
+|---|---|---|
+| sbm5 | +1.63, −1.46, −0.20, −0.33 | +0.61, −0.38, −0.35, +0.26 |
+| ring | −2.30, −0.72, −0.41, −0.64 | −0.70, +0.58, +0.15, +0.24 |
+| DD | −0.46, +0.11, −0.23, +0.15 | +0.71, −0.06, −0.87, −0.17 |
+
+- **Ring vs DFS.** The one interval that excludes 0 is ring against DFS. There DFS-trained GRAN gets the degree distribution badly wrong (degree MMD 0.52, against 0.05 for em and 0.11 for Fiedler).
+  - Em is no better than Fiedler on ring. So this is a spectral-order-vs-DFS effect, not something EM adds.
+- **Em vs Fiedler** is indistinguishable everywhere: pooled D +0.00 [−0.49, +0.49].
+- **Training loss.** DFS reaches a lower training loss than both spectral orders on every dataset at 3,000 steps:
+  - sbm5: 0.122 vs 0.147–0.148;
+  - ring: 0.123 vs 0.149;
+  - DD: 0.071 vs 0.078 (em) and 0.088 (fiedler).
+  - The fiedler and em loss curves track each other on sbm5 and ring. On DD em trains faster than fiedler from step ~1,000.
+  - Lower loss under one order does not mean better samples: loss is the likelihood of that order's sequence.
+
+## H3 rerun with 20 fresh seeds (protocol fixed 2026-12-07, committed before the run)
+
+`PROTOCOL_h3_more.md` (commit 851cf87). This is item 4's H3 test, unchanged except for the seeds and arms:
+- 20 fresh seeds (10–29) per dataset instead of 5, and two arms (fiedler, em_rank), so 200 PARAS runs.
+- It was decided after item 4's result was known. Item 4 stays the confirmatory result.
+
+Results are in `results/final_h3_more/`; the report is in `report.txt` and `report.json` there (`./h3_more_run.sh report`).
+
+**Result.** D = mean log MMD ratio, em_rank against fiedler (negative favours em_rank), paired 95% t:
+
+| Dataset | Seeds 10–29 (primary) | Favours em | Seeds 5–29 (secondary) | Favours em |
+|---|---|---|---|---|
+| sbm5 | −0.15 [−0.43, +0.12] | 11/20 | −0.12 [−0.34, +0.11] | 12/25 |
+| ring | **−0.69 [−1.02, −0.36]** | 17/20 | **−0.66 [−0.98, −0.34]** | 21/25 |
+| smooth_decay | **−1.10 [−1.35, −0.85]** | 20/20 | **−0.97 [−1.26, −0.69]** | 24/25 |
+| powerlaw | **−0.87 [−1.12, −0.62]** | 19/20 | **−0.85 [−1.09, −0.61]** | 23/25 |
+| DD | **+0.30 [+0.09, +0.50]** | 7/20 | **+0.31 [+0.14, +0.48]** | 8/25 |
+| pooled | **−0.50 [−0.65, −0.35]** | 74/100 | **−0.46 [−0.59, −0.32]** | 88/125 |
+
+- **H3 rule (item 4's): does not win, on both the primary and the secondary.** The pooled interval lies below zero (about
+  40% lower MMD on the geometric mean), but DD's interval lies above zero, and the rule requires that no dataset's
+  interval do so.
+- **Where EM helps:** on ring, smooth_decay and powerlaw EM's order clearly gives better graphs, mostly through the degree
+  and spectral MMDs. On ring the clustering MMD goes the other way: per-stat log ratio +1.30.
+- **Where it doesn't:** on sbm5 there is no detectable difference. On DD EM's order is reliably worse: degree +0.62,
+  orbit +0.37.
+- **Checks:** max |ΔW| between the arms is 0 in every run. Degree starts were kept on 547/1280 sbm5, 252/1280 ring,
+  2/1280 smooth_decay, 60/1280 powerlaw and 251/16480 DD training graphs. All graphs are relabelled, so the degree start
+  carries no label information.
+
+**Disclosures (runs that did not finish on the first try; every rerun was unchanged: same seed, split and settings).**
+- **Killed:** 6 DD runs (seeds 22–24, both arms) were killed mid-scoring at 15:31, with no error. This was when the
+  session that launched them was torn down. They were rerun from scratch; the partial logs are kept as
+  `logs/*.killed.log`. The launcher was then started detached (`setsid nohup`), and its job list now skips runs whose
+  result exists.
+- **Disk full:** 18 powerlaw runs failed at 18:56 when the machine's root disk filled up from other users' files, so
+  they could not write. They were rerun after space was freed (`logs/*.diskfull.log`).
+  - One of them (fiedler s18) had left an empty PARAS output file, so its first rerun stopped at PARAS's
+    overwrite guard (`logs/*.stale.log`). The empty file was set aside and the run repeated.
+- **Launcher fix:** one empty-queue job (GNU `xargs` runs its command once with no input) stopped at the argument check
+  and wrote nothing. The launcher now uses `xargs -r`.
+- **Timeline: the protocol was committed before any run** (2026-12-07, local time UTC−6). All of these are local records
+  on this machine: there is no third-party timestamp, because 851cf87 was first pushed after the runs.
+  - 13:34:39–13:36:45: splits for seeds 10–29 built (data only; `stat` on the split pickles and `splits_manifest.json`).
+  - 13:36:50: the report wrapper was checked on item 4's seeds 5–9 only, while the new folder was still empty. It
+    reproduced item 4's −0.272 [−0.622, +0.078].
+  - **13:36:57: commit 851cf87** (protocol, report script, driver and splits script). Checks: `git log -1 --format=%ci 851cf87`,
+    `git reflog --date=iso`, and the change time of the commit's object file under `.git/objects/85/`.
+  - **13:36:58: launch.** The first run logs (`logs/dd_*_s10.log`, `dd_*_s11.log`) were created then: `stat -c %w`.
+  - 13:59:41: first result file.
+  - **Unchanged since the commit:** `git diff 851cf87 --` on `PROTOCOL_h3_more.md`, `src/final_h3_more_report.py`,
+    `src/final_h3_paras.py`, `src/final_h3_splits.py`, `src/final_h3_report.py` and `src/downstream_paras.py` is empty. The
+    only later change is to the launcher `h3_more_run.sh`: it skips runs whose result exists, and uses `xargs -r`.
+  - **What was fixed before the run, and what was not.** The seeds, arms, score, intervals, rule and the
+    primary/secondary split were fixed before any of the 200 runs. The decision to run the extension, and to use 20
+    seeds and two arms, was made after item 4's result was known.
+- **Storage:** gitignored data (splits, `data/`, `external/`, generated-graph pickles, GRAN logs) now lives under
+  `/array/dahlenw/graphon-em/` at the same relative paths. Each path in the repo is a symlink to it, and tracked files are
+  unchanged.
 
 ## Results so far (2026-10-02)
 

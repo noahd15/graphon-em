@@ -1,0 +1,24 @@
+[density] per-graph draw from 824 size-fit residuals, std 0.107
+  [momentnet] degree targets [0.9013, 0.7292, 0.5272, 0.3408, 0.1999] top-node share [0.0, 0.0001, 0.0002, 0.0007, 0.0021]: 5 dropped (below 1 is infeasible; hub share cap None; magnitude guard 1e+07)
+  [momentnet] ep 500: motif 0.7033 degree 0.0000 eig 0.0028
+  [momentnet] ep 1000: motif 0.7058 degree 0.0000 eig 0.0008
+  [momentnet] ep 1500: motif 0.7130 degree 0.0000 eig 0.0003
+  [momentnet] ep 2000: motif 0.6997 degree 0.0000 eig 0.0002
+  [momentnet] ep 2500: motif 0.7091 degree 0.0000 eig 0.0001
+  [momentnet] ep 3000: motif 0.6870 degree 0.0000 eig 0.0002
+[estimator] momentnet: W mean 0.0276 max 0.3188 recovery None
+[estimator] eig target [0.95 0.93 0.90 0.89] fit [0.94 0.93 0.90 0.87] loss 0.000 effrank 23.7
+[final_h3] fiedler: placed 824 training graphs in 88.6s; starts {'fiedler': 628, 'degree': 13, 'angular': 183}; mean ll/pair used -0.20586 fiedler -0.20586 constant -0.11916; MAP cells used 56.2/64
+  step 1000: loss 0.3370
+  step 2000: loss 0.2573
+  step 3000: loss 0.2536
+  step 4000: loss 0.2451
+  step 5000: loss 0.2544
+  step 6000: loss 0.2453
+  [gen] graph 50/236 N=213 E=479 [20s]
+  [gen] graph 100/236 N=561 E=1420 [40s]
+  [gen] graph 150/236 N=537 E=1248 [55s]
+  [gen] graph 200/236 N=127 E=336 [70s]
+[clamp] global threw away 9076 of 4629735 target edges
+RESULT dd_graphon_L2_global_momentnet_k4_draw_fiedler_s26_fin: clust 0.42 (test 0.481) deg 4.94 (test 5.02) mmd {'degree': 0.067, 'clustering': 0.263, 'orbit': 0.097, 'orbit_log': 0.175, 'spectral': 0.114} [1070s]
+[final_h3] wrote /isis/home/dahlenw/repos/graphon-em/results/final_h3_more/dd_graphon_L2_global_momentnet_k4_draw_fiedler_s26_fin.json and _positions.json

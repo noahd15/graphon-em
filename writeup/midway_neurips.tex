@@ -86,8 +86,9 @@ before the runs. H3 was fixed on 2026-11-13.
   \item \emph{Cut-norm objective.} The proposal's pooled form $\|\hat W(R)-W\|_\cut$ is degenerate
     (Proposition~\ref{prop:degenerate}), so I use the per-graph form~\eqref{eq:cut}.
   \item \emph{Starts.} The proposal fixed one initialization. Exploration showed that the start decides the ring
-    result, so a fixed start would test the start, not the objective. EM now runs from the Fiedler, degree and an added
-    \emph{angular} start (the angle in the plane of eigenvectors 2--3 of $D^{-1/2}AD^{-1/2}$). Each graph keeps the run
+    result, so a fixed start would test the start, not the objective. EM now runs from the Fiedler (eigenvector 2 of
+    $N=D^{-1/2}AD^{-1/2}$, not of $D-A$), degree and an added \emph{angular} start (the angle in the plane of
+    eigenvectors 2--3 of the same $N$). Each graph keeps the run
     with the highest~\eqref{eq:elbo}; this uses no truth.
   \item \emph{Score.} $e$ uses bilinear weights for point positions, which removes a 0.06--0.09 floor that one-hot cells
     left on the sharp-edged families.

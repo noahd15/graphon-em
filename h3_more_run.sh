@@ -17,11 +17,14 @@ gpu)
   mkdir -p "$HERE/$H3_DIR/logs"
   job_list() {   # DD first (the longest runs), then the synthetic families; both arms, every seed
     for ds in dd gph_sbm5_n300 gph_ring_n300 gph_smooth_decay_n300 gph_powerlaw_n300; do
-      for s in $(seq 10 29); do for arm in fiedler em_rank; do echo "$ds $arm $s"; done; done
+      for s in $(seq 10 29); do for arm in fiedler em_rank; do   # skip runs whose result exists (resume after a kill)
+        suf=_fin; [ $arm = em_rank ] && suf=_fin_emrank
+        [ -f "$HERE/$H3_DIR/${ds}_graphon_L2_global_momentnet_k4_draw_fiedler_s${s}${suf}.json" ] || echo "$ds $arm $s"
+      done; done
     done
   }
   run_queue() {   # $1: GPU; reads "dataset arm seed" lines
-    xargs -P 3 -L 1 bash -c 'cd ~/repos/paras && LD_PRELOAD=/array/dahlenw/miniconda3/envs/digress/lib/libgomp.so.1 CUDA_VISIBLE_DEVICES='"$1"' \
+    xargs -r -P 3 -L 1 bash -c 'cd ~/repos/paras && LD_PRELOAD=/array/dahlenw/miniconda3/envs/digress/lib/libgomp.so.1 CUDA_VISIBLE_DEVICES='"$1"' \
       ARM=$1 SEED=$2 '"$PY"' '"$HERE"'/src/final_h3_paras.py $0 > '"$HERE/$H3_DIR"'/logs/$0_$1_s$2.log 2>&1; rc=$?; echo "$(date +%T) $0 $1 s$2 exit $rc"'
   }
   job_list | awk 'NR % 2 == 1' | run_queue 0 &

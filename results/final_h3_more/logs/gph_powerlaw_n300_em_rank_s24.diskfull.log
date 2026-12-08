@@ -1,0 +1,41 @@
+[density] per-graph draw from 64 size-fit residuals, std 0.026
+  [momentnet] ep 500: motif 0.0095 degree 0.0091 eig 0.0334
+  [momentnet] ep 1000: motif 0.0584 degree 0.0043 eig 0.0360
+  [momentnet] ep 1500: motif 0.0462 degree 0.0072 eig 0.0359
+  [momentnet] ep 2000: motif 0.0096 degree 0.0024 eig 0.0354
+  [momentnet] ep 2500: motif 0.0018 degree 0.0007 eig 0.0362
+  [momentnet] ep 3000: motif 0.0013 degree 0.0005 eig 0.0359
+[estimator] momentnet: W mean 0.0335 max 0.2810 recovery {'degree_sorted': 0.14935734868049622, 'spectral': 0.01996121183037758}
+[estimator] eig target [-0.46 -0.13 -0.12 -0.12] fit [-0.16 0.04 -0.03 -0.01] loss 0.036 effrank 2.4
+[final_h3] em_rank: placed 64 training graphs in 4.2s; starts {'fiedler': 56, 'degree': 5, 'angular': 3}; mean ll/pair used -0.13076 fiedler -0.15527 constant -0.14672; MAP cells used 60.8/64
+  step 1000: loss 0.2411
+  step 2000: loss 0.1885
+  step 3000: loss 0.1808
+  step 4000: loss 0.1836
+  step 5000: loss 0.1843
+  step 6000: loss 0.1824
+Traceback (most recent call last):
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/site-packages/torch/serialization.py", line 944, in save
+    _save(
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/site-packages/torch/serialization.py", line 1216, in _save
+    zip_file.write_record(name, storage, num_bytes)
+RuntimeError: [enforce fail at inline_container.cc:815] . PytorchStreamWriter failed writing file data/14: file write failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/isis/home/dahlenw/repos/graphon-em/src/final_h3_paras.py", line 94, in <module>
+    ns = runpy.run_path(str(PARAS / "scripts/run_experiment.py"), run_name="__main__")
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/isis/home/dahlenw/repos/paras/scripts/run_experiment.py", line 236, in <module>
+    torch.save({"model": model.state_dict(), "rate": torch.as_tensor(rate)}, ROOT / f"results/misc/local_smoke/ckpt/{tag}.pt")   # ~200 KB
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/site-packages/torch/serialization.py", line 943, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/array/dahlenw/miniconda3/envs/digress/lib/python3.10/site-packages/torch/serialization.py", line 784, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:626] . unexpected pos 8064 vs 7888

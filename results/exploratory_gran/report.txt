@@ -1,0 +1,38 @@
+=== em against default: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em) ===
+gph_sbm5_n300          n 3  D -0.091 [-1.022, +0.840]  1/3 favour em  per stat degre +1.63 clust -1.46 orbit -0.20 spect -0.33
+gph_ring_n300          n 3  D -1.016 [-1.833, -0.198]  3/3 favour em  per stat degre -2.30 clust -0.72 orbit -0.41 spect -0.64
+dd                     n 3  D -0.108 [-1.629, +1.413]  1/3 favour em  per stat degre -0.46 clust +0.11 orbit -0.23 spect +0.15
+pooled                 n 9  D -0.405 [-0.870, +0.060]  5/9 favour em
+
+=== em against fiedler: D = mean log MMD ratio over ['degree', 'clustering', 'orbit', 'spectral'] (negative favours em) ===
+gph_sbm5_n300          n 3  D +0.032 [-0.487, +0.551]  1/3 favour em  per stat degre +0.61 clust -0.38 orbit -0.35 spect +0.26
+gph_ring_n300          n 3  D +0.068 [-2.788, +2.923]  2/3 favour em  per stat degre -0.70 clust +0.58 orbit +0.15 spect +0.24
+dd                     n 3  D -0.099 [-1.303, +1.106]  2/3 favour em  per stat degre +0.71 clust -0.06 orbit -0.87 spect -0.17
+pooled                 n 9  D +0.000 [-0.489, +0.490]  5/9 favour em
+
+=== mean MMD over seeds [degree, clustering, orbit, spectral] ===
+gph_sbm5_n300          default  n 3  0.0378 0.0911 0.3888 0.3261  final loss 0.1169
+gph_sbm5_n300          fiedler  n 3  0.0721 0.0364 0.4719 0.1932  final loss 0.1665
+gph_sbm5_n300          em       n 3  0.1442 0.0279 0.3498 0.2536  final loss 0.1704
+gph_ring_n300          default  n 3  0.5235 0.0544 0.4979 0.6083  final loss 0.1248
+gph_ring_n300          fiedler  n 3  0.1140 0.0145 0.3369 0.2210  final loss 0.1693
+gph_ring_n300          em       n 3  0.0515 0.0257 0.3238 0.2644  final loss 0.1525
+dd                     default  n 3  0.5601 1.4637 0.6221 0.2974  final loss 0.0698
+dd                     fiedler  n 3  0.2863 1.7317 1.1061 0.3539  final loss 0.0879
+dd                     em       n 3  0.2759 1.6261 0.4744 0.3018  final loss 0.0772
+
+=== training loss (mean over the 100 steps ending at step k), mean over seeds ===
+gph_sbm5_n300          default  100: 0.1865 500: 0.1530 1000: 0.1422 1500: 0.1307 2000: 0.1265 2500: 0.1232 3000: 0.1222
+gph_sbm5_n300          fiedler  100: 0.1932 500: 0.1608 1000: 0.1493 1500: 0.1468 2000: 0.1447 2500: 0.1499 3000: 0.1480
+gph_sbm5_n300          em       100: 0.1949 500: 0.1615 1000: 0.1462 1500: 0.1455 2000: 0.1425 2500: 0.1476 3000: 0.1466
+gph_ring_n300          default  100: 0.1852 500: 0.1525 1000: 0.1446 1500: 0.1300 2000: 0.1266 2500: 0.1230 3000: 0.1234
+gph_ring_n300          fiedler  100: 0.1959 500: 0.1615 1000: 0.1478 1500: 0.1461 2000: 0.1440 2500: 0.1495 3000: 0.1488
+gph_ring_n300          em       100: 0.1950 500: 0.1600 1000: 0.1477 1500: 0.1469 2000: 0.1433 2500: 0.1481 3000: 0.1485
+dd                     default  100: 0.1589 500: 0.1107 1000: 0.1004 1500: 0.0832 2000: 0.0762 2500: 0.0761 3000: 0.0712
+dd                     fiedler  100: 0.1619 500: 0.1141 1000: 0.1031 1500: 0.0933 2000: 0.0902 2500: 0.0910 3000: 0.0883
+dd                     em       100: 0.1619 500: 0.1156 1000: 0.0906 1500: 0.0822 2000: 0.0807 2500: 0.0790 3000: 0.0777
+
+=== em orders: start kept, and on ring the cut on the circle ===
+gph_sbm5_n300          starts {'fiedler': 99, 'degree': 46, 'angular': 47}
+gph_ring_n300          starts {'fiedler': 140, 'degree': 41, 'angular': 11}; cut away from the order's own ends on 0/192 graphs; edges crossing the seam mean 4.8
+dd                     starts {'fiedler': 1622, 'degree': 2, 'angular': 313}
