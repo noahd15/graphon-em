@@ -16,7 +16,7 @@ mkdir -p "$OUT/logs"
 fit() {
   jobs_fit() { for s in $(seq 10 29); do [ -f "$OUT/sigl_W/dd_s$s.npz" ] || echo "$s"; done; }
   q() { xargs -r -P 10 -L 1 bash -c 'until [ $(df --output=avail -k / | tail -1) -ge 2000000 ]; do sleep 60; done; cd ~/repos/paras && OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES='"$1"' FIT=1 SEED=$0 '"$PY"' '"$HERE"'/src/dd_sigl_paras.py dd \
-          > '"$OUT"'/logs/fit_s$0.log 2>&1; echo "$(date +%T) fit s$0 exit $?"'; }
+          > '"$OUT"'/logs/fit_s$0.log 2>&1; rc=$?; echo "$(date +%T) fit s$0 exit $rc"'; }
   jobs_fit | awk 'NR % 2 == 1' | q 0 &
   jobs_fit | awk 'NR % 2 == 0' | q 1 &
   wait; echo "fits done $(date +%T)"
@@ -29,7 +29,7 @@ gpu() {
     done; done
   }
   q() { xargs -r -P 3 -L 1 bash -c 'until [ $(df --output=avail -k / | tail -1) -ge 2000000 ]; do sleep 60; done; cd ~/repos/paras && CUDA_VISIBLE_DEVICES='"$1"' ARM=$0 SEED=$1 '"$PY"' '"$HERE"'/src/dd_sigl_paras.py dd \
-          > '"$OUT"'/logs/dd_$0_s$1.log 2>&1; echo "$(date +%T) dd $0 s$1 exit $?"'; }
+          > '"$OUT"'/logs/dd_$0_s$1.log 2>&1; rc=$?; echo "$(date +%T) dd $0 s$1 exit $rc"'; }
   job_list | awk 'NR % 2 == 1' | q 0 &
   job_list | awk 'NR % 2 == 0' | q 1 &
   wait; echo "all done $(date +%T)"
