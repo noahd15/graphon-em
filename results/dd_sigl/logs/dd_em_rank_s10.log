@@ -1,0 +1,18 @@
+[density] per-graph draw from 824 size-fit residuals, std 0.108
+[sigl] grid read from /isis/home/dahlenw/repos/graphon-em/results/dd_sigl/sigl_W/dd_s10.npz
+[estimator] momentnet: W mean 0.0274 max 0.4878 recovery None
+[final_h3] em_rank: placed 824 training graphs in 1305.0s; starts {'fiedler': 429, 'degree': 1, 'angular': 394}; mean ll/pair used -0.08787 fiedler -0.10012 constant -0.11920; MAP cells used 53.4/64
+  step 1000: loss 0.2307
+  step 2000: loss 0.1674
+  step 3000: loss 0.1600
+  step 4000: loss 0.1563
+  step 5000: loss 0.1519
+  step 6000: loss 0.1567
+  [gen] graph 50/236 N=139 E=262 [15s]
+  [gen] graph 100/236 N=618 E=1345 [29s]
+  [gen] graph 150/236 N=236 E=519 [43s]
+  [gen] graph 179/236 N=5748 E=15112 [51s]
+  [gen] graph 200/236 N=498 E=1080 [57s]
+[clamp] global threw away 146916 of 5423072 target edges
+RESULT dd_graphon_L2_global_momentnet_k4_draw_fiedler_s10_fin_emrank_sigl: clust 0.359 (test 0.478) deg 4.73 (test 4.97) mmd {'degree': 0.2, 'clustering': 0.52, 'orbit': 0.12, 'orbit_log': 0.229, 'spectral': 0.132} [2225s]
+[dd_sigl] wrote /isis/home/dahlenw/repos/graphon-em/results/dd_sigl/dd_graphon_L2_global_momentnet_k4_draw_fiedler_s10_fin_emrank_sigl.json and _positions.json

@@ -1,0 +1,3 @@
+[sigl] fitted in 4193s, grid saved to /isis/home/dahlenw/repos/graphon-em/results/dd_sigl/sigl_W/dd_s25.npz
+{"estimator": "sigl", "stage1_loss": 21.559895719285123, "stage1_secs": 353.3234703540802, "stage2_secs": 3839.872123003006, "pooled_pairs": 3822258, "pooled_target_mean": 0.011166839860379696, "seed": 25, "cache": "fitted"}
+grid mean 0.0034 (training density 0.0281), min 0.0002 max 0.0387, symmetric True, row-mean spread 0.0003

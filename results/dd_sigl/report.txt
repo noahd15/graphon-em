@@ -1,0 +1,25 @@
+=== D = mean log MMD ratio over degree, clustering, orbit, spectral (negative favours the first) ===
+A  PRIMARY  em_rank vs fiedler, SIGL W                     n 20  D +0.183 [-0.003, +0.369] (spans 0)  8/20 favour em_rank  per stat degre +0.50 clust +0.10 orbit +0.13 spect +0.01
+   (reference) em_rank vs fiedler, momentnet W             n 20  D +0.296 [+0.089, +0.503] (above 0)  7/20 favour em_rank  per stat degre +0.62 clust +0.09 orbit +0.37 spect +0.10
+B  A minus the same under momentnet                        n 20  D -0.113 [-0.418, +0.191] (spans 0)  13/20 favour SIGL  per stat degre +nan clust +nan orbit +nan spect +nan
+C1 fiedler: SIGL vs momentnet                              n 20  D +0.543 [+0.341, +0.746] (above 0)  2/20 favour first  per stat degre +0.57 clust +0.75 orbit +0.59 spect +0.27
+C2 em_rank: SIGL vs momentnet                              n 20  D +0.430 [+0.224, +0.636] (above 0)  2/20 favour first  per stat degre +0.45 clust +0.75 orbit +0.35 spect +0.17
+C3 em_rank+SIGL vs fiedler+momentnet (default)             n 20  D +0.726 [+0.587, +0.865] (above 0)  0/20 favour first  per stat degre +1.07 clust +0.84 orbit +0.72 spect +0.27
+
+PRIMARY: EM's order under SIGL's W on DD: no detectable difference (D +0.183 [-0.003, +0.369], 8/20 favour em_rank)
+
+=== mean raw MMD over seeds [degree, clustering, orbit, spectral]; grids; placements ===
+sigl      fiedler  n 20  MMD 0.142 0.537 0.173 0.146  W mean 0.0278 effrank 19.2  ll/pair used -0.1063 fiedler -0.1063 const -0.1201  starts {'fiedler': 9902, 'degree': 311, 'angular': 6267}  SIGL fit 4152s
+sigl      em_rank  n 20  MMD 0.229 0.597 0.193 0.146  W mean 0.0278 effrank 19.2  ll/pair used -0.0996 fiedler -0.1063 const -0.1201  starts {'fiedler': 9902, 'degree': 311, 'angular': 6267}  SIGL fit 4152s
+momentnet fiedler  n 20  MMD 0.081 0.270 0.093 0.112  W mean 0.0278 effrank 25.2  ll/pair used -0.2115 fiedler -0.2115 const -0.1201  starts {'fiedler': 11964, 'degree': 251, 'angular': 4265}
+momentnet em_rank  n 20  MMD 0.152 0.279 0.121 0.123  W mean 0.0278 effrank 25.2  ll/pair used -0.1479 fiedler -0.2115 const -0.1201  starts {'fiedler': 11964, 'degree': 251, 'angular': 4265}
+max |dW| between the SIGL arms: 0.0
+
+=== graphon check: DD test graphs, 20% of pairs held out; graphons rescaled to the observed density, EM placement on the observed pairs ===
+G1 SIGL minus momentnet        ll/pair +0.0774 [+0.0672, +0.0876] (above 0), n 20  (positive: the first fits better)
+G2 SIGL minus constant         ll/pair +0.0287 [+0.0275, +0.0300] (above 0), n 20  (positive: the first fits better)
+G3 momentnet minus constant    ll/pair -0.0487 [-0.0585, -0.0389] (below 0), n 20  (positive: the first fits better)
+sigl      mean ll/pair EM -0.0918  Fiedler placement -0.1080  std/mean 1.358  cut norm of W/mean - 1 0.168
+momentnet mean ll/pair EM -0.1692  Fiedler placement -0.3008  std/mean 2.931  cut norm of W/mean - 1 0.246
+constant  mean ll/pair -0.1205
+reading (protocol's table): the momentnet estimate was the bottleneck
