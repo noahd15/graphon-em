@@ -3,6 +3,7 @@
 #   ./run.sh em_positions.py gph_sbm5_n300        (a bare name is looked up in src/)
 #   ./run.sh tests/test_relabel.py                (or give a path from the repo root)
 HERE=$(dirname "$(realpath "$0")")
+mkdir -p "$HERE/results" "$HERE/writeup/figures"   # untracked output folders; a fresh clone has neither
 GRAPHDIFF=$(realpath "${GRAPHDIFF:-$HERE/../graphdiff}")
 PY=${PY:-/array/dahlenw/miniconda3/envs/digress/bin/python3}
 SCRIPT=$1; shift

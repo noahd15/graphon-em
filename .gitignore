@@ -8,3 +8,8 @@ results/exploratory_gran/gen
 results/exploratory_gran/logs
 results/final_h3_more/splits
 results/dd_sigl/sigl_W/*.lock
+
+# outputs and writeup are kept locally but not tracked; the committed copies are at af70585
+results
+writeup
+PROTOCOL_*.md

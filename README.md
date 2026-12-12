@@ -11,6 +11,9 @@ I wanted to know whether inferring the positions by EM does better, and whether 
 The full lab notebook (every protocol, amendment and exploratory run, about 1,400 lines) is the README at commit
 `10669db`. This file is the summary.
 
+The repo now holds only what's needed to run the experiments. The result files, run logs, protocols and writeup that
+back every number below are at commit `af70585` (`git checkout af70585 -- results writeup PROTOCOL_*.md`).
+
 ## Hypotheses
 
 - **H1.** On the equal-degree families (five-block, ring), at the true W, soft EM recovers positions better than the
@@ -21,7 +24,8 @@ The full lab notebook (every protocol, amendment and exploratory run, about 1,40
   MMD; negative favours EM.
 
 H1 and H2 protocols were committed on 2026-10-28 before their runs, and H3 on 2026-11-13. The final-report protocol is
-`PROTOCOL_final.md` and the 20-seed H3 extension is `PROTOCOL_h3_more.md`; both were committed before their runs.
+`PROTOCOL_final.md` and the 20-seed H3 extension is `PROTOCOL_h3_more.md` (both at `af70585`); both were committed
+before their runs.
 All intervals are paired 95% t intervals over seeds.
 
 A note on the spectral orderings: both use the normalised adjacency N = D^-1/2 A D^-1/2, not the Laplacian D − A. The
@@ -116,15 +120,13 @@ Datasets: five-block, ring, smooth and power law at n 300, plus DD proteins.
 
     src/                   all scripts (experiments, reports, figures)
     tests/                 checks for the data shuffles, the node-order fix, the GW ordering and the SDP cut bound
-    results/               result JSONs and reports; results/final_summary.md has the final report's tables
-    writeup/               midway report, bib, figures, and the appendix of prompts I gave the LLM
-    PROTOCOL_final.md      final-report protocol (items 1–5)
-    PROTOCOL_h3_more.md    20-seed H3 extension protocol
-    PROTOCOL_dd_sigl.md    DD with a SIGL graphon (exploratory)
+    results/               written by the runs (not tracked; the committed results are at af70585)
+    writeup/               figures written by the figure scripts (not tracked)
     run.sh                 CPU wrapper
     final_run.sh           final-report runs: cpu (items 1–3), gpu (item 4), report
     h3_more_run.sh         20-seed extension: splits, gpu, report
     dd_sigl_run.sh         SIGL-on-DD runs: fit, gpu, check, report
+    vae_run.sh             VAE node positions (exploratory), GPU wrapper for src/vae_positions.py
 
 Large data that isn't tracked lives in `/array/dahlenw/graphon-em/` and is symlinked into the repo at the same paths:
 - the data splits (rebuilt exactly by `final_h3_splits.py`);
