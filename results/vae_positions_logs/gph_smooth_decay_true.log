@@ -1,0 +1,26 @@
+gph_smooth_decay_n300: 64 train, 16 test graphs of n 300; true W smooth_decay at M 256, density 0.0335, max 0.122; 10% of test pairs hidden
+gph_smooth_decay_n300: SETTING=true, seeds 0..2, K 10, n 300, M 256, device cuda; encoder 4 layers x 128, 16 eigenvectors; PRE 300, STEPS 10000, lr 0.001
+  seed 0 vae_cat   e 0.414   (from fiedler 0.413, degree 0.413, angular 0.414, random 0.414)   soft EM 0.414   [134 s]
+  seed 0 vae_gauss e 0.475   (from fiedler 0.478, degree 0.475, angular 0.475)   soft EM 0.414   [325 s]
+  seed 0 ae        e 0.504   (from fiedler 0.509, degree 0.503, angular 0.686)   soft EM 0.414   [431 s]
+  seed 1 vae_cat   e 0.406   (from fiedler 0.406, degree 0.406, angular 0.407, random 0.406)   soft EM 0.406   [562 s]
+  seed 1 vae_gauss e 0.465   (from fiedler 0.466, degree 0.465, angular 0.527)   soft EM 0.406   [748 s]
+  seed 1 ae        e 0.495   (from fiedler 0.496, degree 0.494, angular 0.704)   soft EM 0.406   [857 s]
+  seed 2 vae_cat   e 0.399   (from fiedler 0.399, degree 0.399, angular 0.400, random 0.399)   soft EM 0.399   [993 s]
+  seed 2 vae_gauss e 0.457   (from fiedler 0.458, degree 0.458, angular 0.457)   soft EM 0.399   [1184 s]
+  seed 2 ae        e 0.487   (from fiedler 0.486, degree 0.485, angular 0.696)   soft EM 0.399   [1290 s]
+gph_smooth_decay_n300, true W: e (mean over seeds), and e[arm] - e[soft EM] paired over seeds
+  soft EM                e 0.406
+  vae_cat from fiedler   e 0.406
+  vae_cat from degree    e 0.406
+  vae_cat from angular   e 0.407
+  vae_cat from random    e 0.406
+  vae_cat                e 0.406   minus soft EM -0.000 [-0.001, +0.000]
+  vae_gauss from fiedler e 0.467
+  vae_gauss from degree  e 0.466
+  vae_gauss from angular e 0.486
+  vae_gauss              e 0.466   minus soft EM +0.059 [+0.056, +0.063]
+  ae from fiedler        e 0.497
+  ae from degree         e 0.494
+  ae from angular        e 0.695
+  ae                     e 0.496   minus soft EM +0.089 [+0.087, +0.092]

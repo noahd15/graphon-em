@@ -1,0 +1,25 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+gph_sbm5_n300: SETTING=learned, seeds 0..2, K 10, n 300, M 256, device cuda; encoder 4 layers x 128, 16 eigenvectors; PRE 300, STEPS 8 x 1250, lr 0.001
+  seed 0 (start angular) vae_cat   test e 0.538   train e 0.372   fine-tuned 0.328   soft EM under its W 0.303   objective -0.1432 -> -0.1393 (soft EM -0.1390)   [51 s]
+  seed 0 (start angular) vae_gauss test e 0.749   train e 0.721   fine-tuned 0.865   soft EM under its W 0.533   objective -0.1552 -> -0.1579 (soft EM -0.1476)   [146 s]
+  seed 0 (start angular) ae        test e 0.708   train e 0.657   fine-tuned 0.559   soft EM under its W 0.521   objective -0.1313 -> -0.1262 (soft EM -0.1466)   [202 s]
+  seed 1 (start angular) vae_cat   test e 0.583   train e 0.461   fine-tuned 0.483   soft EM under its W 0.465   objective -0.1440 -> -0.1412 (soft EM -0.1412)   [253 s]
+  seed 1 (start angular) vae_gauss test e 0.760   train e 0.762   fine-tuned 0.775   soft EM under its W 0.504   objective -0.1547 -> -0.1568 (soft EM -0.1483)   [354 s]
+  seed 1 (start angular) ae        test e 0.732   train e 0.680   fine-tuned 0.615   soft EM under its W 0.515   objective -0.1323 -> -0.1283 (soft EM -0.1478)   [409 s]
+  seed 2 (start angular) vae_cat   test e 0.487   train e 0.410   fine-tuned 0.350   soft EM under its W 0.278   objective -0.1423 -> -0.1391 (soft EM -0.1383)   [467 s]
+  seed 2 (start angular) vae_gauss test e 0.752   train e 0.745   fine-tuned 0.850   soft EM under its W 0.498   objective -0.1552 -> -0.1579 (soft EM -0.1474)   [563 s]
+  seed 2 (start angular) ae        test e 0.730   train e 0.686   fine-tuned 0.672   soft EM under its W 0.480   objective -0.1325 -> -0.1318 (soft EM -0.1476)   [623 s]
+gph_sbm5_n300, learned W: e (mean over seeds), and e[arm] - e[soft EM] paired over seeds
+  vae_cat                e 0.536   minus soft EM +0.254 [+0.168, +0.340]
+  vae_cat train e        e 0.415
+  vae_cat fine-tuned     e 0.387   minus soft EM +0.105 [-0.116, +0.326]
+  soft EM under vae_cat W e 0.348
+  vae_gauss              e 0.754   minus soft EM +0.472 [+0.376, +0.568]
+  vae_gauss train e      e 0.743
+  vae_gauss fine-tuned   e 0.830   minus soft EM +0.548 [+0.391, +0.706]
+  soft EM under vae_gauss W e 0.512
+  ae                     e 0.723   minus soft EM +0.442 [+0.321, +0.563]
+  ae train e             e 0.674
+  ae fine-tuned          e 0.615   minus soft EM +0.334 [+0.100, +0.567]
+  soft EM under ae W     e 0.505
+  soft EM                e 0.282

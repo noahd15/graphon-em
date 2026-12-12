@@ -1,0 +1,169 @@
+{
+ "per_seed": [
+  {
+   "start": "angular",
+   "vae_cat": 0.5380740706822726,
+   "vae_cat train e": 0.3721026130263777,
+   "vae_cat fine-tuned": 0.3278748078373455,
+   "soft EM under vae_cat W": 0.3026033527608628,
+   "vae_cat test objective": -0.14324061572551727,
+   "vae_cat fine-tuned objective": -0.13926149308681487,
+   "soft EM under vae_cat W objective": -0.13895282621289012,
+   "vae_gauss": 0.7492030312532125,
+   "vae_gauss train e": 0.7207615590968685,
+   "vae_gauss fine-tuned": 0.8646813502824127,
+   "soft EM under vae_gauss W": 0.5326796390309155,
+   "vae_gauss test objective": -0.15516851842403412,
+   "vae_gauss fine-tuned objective": -0.15788404941558837,
+   "soft EM under vae_gauss W objective": -0.14755118013781787,
+   "ae": 0.7077522788438586,
+   "ae train e": 0.6568566901170788,
+   "ae fine-tuned": 0.5593129885676441,
+   "soft EM under ae W": 0.5211713889083749,
+   "ae test objective": -0.13134248554706573,
+   "ae fine-tuned objective": -0.12624657303094863,
+   "soft EM under ae W objective": -0.1465895597516857,
+   "soft EM": 0.3143830369506165
+  },
+  {
+   "start": "angular",
+   "vae_cat": 0.5832719271902564,
+   "vae_cat train e": 0.4612234605996203,
+   "vae_cat fine-tuned": 0.48255483576386365,
+   "soft EM under vae_cat W": 0.46520609665844714,
+   "vae_cat test objective": -0.14401856064796448,
+   "vae_cat fine-tuned objective": -0.1412082478404045,
+   "soft EM under vae_cat W objective": -0.1412315426047835,
+   "vae_gauss": 0.7598799327920057,
+   "vae_gauss train e": 0.7616013098130181,
+   "vae_gauss fine-tuned": 0.7750866079143756,
+   "soft EM under vae_gauss W": 0.5040559855833858,
+   "vae_gauss test objective": -0.15473614633083344,
+   "vae_gauss fine-tuned objective": -0.1568324714899063,
+   "soft EM under vae_gauss W objective": -0.1483498980940932,
+   "ae": 0.7321613110890247,
+   "ae train e": 0.679976634281256,
+   "ae fine-tuned": 0.6148933714794168,
+   "soft EM under ae W": 0.514556597413734,
+   "ae test objective": -0.13231121003627777,
+   "ae fine-tuned objective": -0.12825675830245017,
+   "soft EM under ae W objective": -0.1478285789373071,
+   "soft EM": 0.29127496462375513
+  },
+  {
+   "start": "angular",
+   "vae_cat": 0.48657489385518027,
+   "vae_cat train e": 0.41020610545880953,
+   "vae_cat fine-tuned": 0.3499662007381219,
+   "soft EM under vae_cat W": 0.27757434607610826,
+   "vae_cat test objective": -0.1423318088054657,
+   "vae_cat fine-tuned objective": -0.13905328661203384,
+   "soft EM under vae_cat W objective": -0.13834132241251879,
+   "vae_gauss": 0.7518482106255678,
+   "vae_gauss train e": 0.7452287468587302,
+   "vae_gauss fine-tuned": 0.850463941777784,
+   "soft EM under vae_gauss W": 0.4979509140609777,
+   "vae_gauss test objective": -0.15519832074642181,
+   "vae_gauss fine-tuned objective": -0.15793048739433288,
+   "soft EM under vae_gauss W objective": -0.14739214831594555,
+   "ae": 0.7304603836580847,
+   "ae train e": 0.6860125515824322,
+   "ae fine-tuned": 0.6717750255438313,
+   "soft EM under ae W": 0.48031167019963017,
+   "ae test objective": -0.1324862539768219,
+   "ae fine-tuned objective": -0.13181061968207358,
+   "soft EM under ae W objective": -0.14762640387158493,
+   "soft EM": 0.23972662481704382
+  }
+ ],
+ "vs_soft_em": {
+  "vae_cat": {
+   "mean": 0.254178755112098,
+   "lo": 0.16788483813360838,
+   "hi": 0.34047267209058757,
+   "per_seed": [
+    0.22369103373165616,
+    0.2919969625665013,
+    0.24684826903813645
+   ]
+  },
+  "vae_cat fine-tuned": {
+   "mean": 0.10500373931597189,
+   "lo": -0.1161084170008249,
+   "hi": 0.32611589563276866,
+   "per_seed": [
+    0.013491770886729038,
+    0.19127987114010853,
+    0.11023957592107808
+   ]
+  },
+  "vae_gauss": {
+   "mean": 0.47184884942645683,
+   "lo": 0.3755816671678016,
+   "hi": 0.568116031685112,
+   "per_seed": [
+    0.43481999430259605,
+    0.4686049681682506,
+    0.512121585808524
+   ]
+  },
+  "vae_gauss fine-tuned": {
+   "mean": 0.548282424527719,
+   "lo": 0.39057235813978375,
+   "hi": 0.7059924909156543,
+   "per_seed": [
+    0.5502983133317962,
+    0.48381164329062043,
+    0.6107373169607402
+   ]
+  },
+  "ae": {
+   "mean": 0.44166311573318423,
+   "lo": 0.32071813641708624,
+   "hi": 0.5626080950492822,
+   "per_seed": [
+    0.3933692418932421,
+    0.4408863464652696,
+    0.4907337588410409
+   ]
+  },
+  "ae fine-tuned": {
+   "mean": 0.3335322530664923,
+   "lo": 0.10014170788125487,
+   "hi": 0.5669227982517298,
+   "per_seed": [
+    0.24492995161702763,
+    0.3236184068556617,
+    0.43204840072678746
+   ]
+  }
+ },
+ "config": {
+  "dataset": "gph_sbm5_n300",
+  "setting": "learned",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "K": 10,
+  "n": 300,
+  "M": 256,
+  "kinds": [
+   "vae_cat",
+   "vae_gauss",
+   "ae"
+  ],
+  "eigs": 16,
+  "hidden": 128,
+  "layers": 4,
+  "lr": 0.001,
+  "pre": 300,
+  "steps": 10000,
+  "steps_round": 1250,
+  "rounds": 8,
+  "samples": 4,
+  "ft": 500,
+  "device": "cuda"
+ }
+}

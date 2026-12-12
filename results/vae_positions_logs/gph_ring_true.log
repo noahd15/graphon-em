@@ -1,0 +1,26 @@
+gph_ring_n300: 64 train, 16 test graphs of n 300; true W ring at M 256, density 0.0334, max 0.100; 10% of test pairs hidden
+gph_ring_n300: SETTING=true, seeds 0..2, K 10, n 300, M 256, device cuda; encoder 4 layers x 128, 16 eigenvectors; PRE 300, STEPS 10000, lr 0.001
+  seed 0 vae_cat   e 0.441   (from fiedler 0.446, degree 0.442, angular 0.444, random 0.441)   soft EM 0.438   [140 s]
+  seed 0 vae_gauss e 0.536   (from fiedler 0.536, degree 0.594, angular 0.552)   soft EM 0.438   [329 s]
+  seed 0 ae        e 0.597   (from fiedler 0.597, degree 0.558, angular 0.572)   soft EM 0.438   [437 s]
+  seed 1 vae_cat   e 0.436   (from fiedler 0.438, degree 0.439, angular 0.436, random 0.434)   soft EM 0.433   [574 s]
+  seed 1 vae_gauss e 0.524   (from fiedler 0.527, degree 0.527, angular 0.555)   soft EM 0.433   [762 s]
+  seed 1 ae        e 0.577   (from fiedler 0.619, degree 0.599, angular 0.593)   soft EM 0.433   [870 s]
+  seed 2 vae_cat   e 0.438   (from fiedler 0.442, degree 0.438, angular 0.438, random 0.436)   soft EM 0.433   [999 s]
+  seed 2 vae_gauss e 0.532   (from fiedler 0.532, degree 0.531, angular 0.603)   soft EM 0.433   [1182 s]
+  seed 2 ae        e 0.585   (from fiedler 0.585, degree 0.851, angular 0.575)   soft EM 0.433   [1289 s]
+gph_ring_n300, true W: e (mean over seeds), and e[arm] - e[soft EM] paired over seeds
+  soft EM                e 0.435
+  vae_cat from fiedler   e 0.442
+  vae_cat from degree    e 0.440
+  vae_cat from angular   e 0.439
+  vae_cat from random    e 0.437
+  vae_cat                e 0.438   minus soft EM +0.004 [+0.002, +0.006]
+  vae_gauss from fiedler e 0.532
+  vae_gauss from degree  e 0.551
+  vae_gauss from angular e 0.570
+  vae_gauss              e 0.531   minus soft EM +0.096 [+0.085, +0.107]
+  ae from fiedler        e 0.600
+  ae from degree         e 0.669
+  ae from angular        e 0.580
+  ae                     e 0.586   minus soft EM +0.152 [+0.133, +0.170]

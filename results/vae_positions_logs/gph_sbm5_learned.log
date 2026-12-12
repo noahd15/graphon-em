@@ -1,0 +1,19 @@
+gph_sbm5_n300: 64 train, 16 test graphs of n 300; true W sbm5 at M 256, density 0.0333, max 0.120; 10% of test pairs hidden
+gph_sbm5_n300: SETTING=learned, seeds 0..2, K 10, n 300, M 256, device cuda; encoder 4 layers x 128, 16 eigenvectors; PRE 300, STEPS 8 x 1250, lr 0.001
+  seed 0 (start angular) vae_cat   test e 0.538   train e 0.372   [35 s]
+  seed 0 (start angular) vae_gauss test e 0.749   train e 0.721   [101 s]
+  seed 0 (start angular) ae        test e 0.708   train e 0.657   [138 s]
+  seed 1 (start angular) vae_cat   test e 0.583   train e 0.461   [172 s]
+  seed 1 (start angular) vae_gauss test e 0.760   train e 0.762   [237 s]
+  seed 1 (start angular) ae        test e 0.732   train e 0.680   [275 s]
+  seed 2 (start angular) vae_cat   test e 0.487   train e 0.410   [310 s]
+  seed 2 (start angular) vae_gauss test e 0.752   train e 0.745   [373 s]
+  seed 2 (start angular) ae        test e 0.730   train e 0.686   [412 s]
+gph_sbm5_n300, learned W: e (mean over seeds), and e[arm] - e[soft EM] paired over seeds
+  vae_cat                e 0.536   minus soft EM +0.254 [+0.168, +0.340]
+  vae_cat train e        e 0.415
+  vae_gauss              e 0.754   minus soft EM +0.472 [+0.376, +0.568]
+  vae_gauss train e      e 0.743
+  ae                     e 0.723   minus soft EM +0.442 [+0.321, +0.563]
+  ae train e             e 0.674
+  soft EM                e 0.282

@@ -1,0 +1,19 @@
+gph_powerlaw_n300: 64 train, 16 test graphs of n 300; true W powerlaw at M 256, density 0.0334, max 0.361; 10% of test pairs hidden
+gph_powerlaw_n300: SETTING=learned, seeds 0..2, K 10, n 300, M 256, device cuda; encoder 4 layers x 128, 16 eigenvectors; PRE 300, STEPS 8 x 1250, lr 0.001
+  seed 0 (start degree) vae_cat   test e 0.324   train e 0.287   [35 s]
+  seed 0 (start degree) vae_gauss test e 0.508   train e 0.483   [97 s]
+  seed 0 (start degree) ae        test e 0.733   train e 0.733   [134 s]
+  seed 1 (start degree) vae_cat   test e 0.306   train e 0.296   [169 s]
+  seed 1 (start degree) vae_gauss test e 0.528   train e 0.517   [234 s]
+  seed 1 (start degree) ae        test e 0.431   train e 0.416   [270 s]
+  seed 2 (start degree) vae_cat   test e 0.316   train e 0.293   [304 s]
+  seed 2 (start degree) vae_gauss test e 0.485   train e 0.470   [367 s]
+  seed 2 (start degree) ae        test e 0.368   train e 0.347   [403 s]
+gph_powerlaw_n300, learned W: e (mean over seeds), and e[arm] - e[soft EM] paired over seeds
+  vae_cat                e 0.315   minus soft EM +0.001 [-0.003, +0.004]
+  vae_cat train e        e 0.292
+  vae_gauss              e 0.507   minus soft EM +0.193 [+0.123, +0.262]
+  vae_gauss train e      e 0.490
+  ae                     e 0.511   minus soft EM +0.196 [-0.275, +0.668]
+  ae train e             e 0.499
+  soft EM                e 0.314
