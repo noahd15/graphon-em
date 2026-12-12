@@ -96,10 +96,21 @@ Datasets: five-block, ring, smooth and power law at n 300, plus DD proteins.
   - No method or analysis file changed after that commit; only the launcher did.
   - Some runs were killed or hit a full disk. They were rerun unchanged, and the failed logs are kept in
     `results/final_h3_more/logs/`.
+  - All 200 runs (5 datasets × 20 seeds × 2 arms) finished and are in the table. `src/check_h3_outputs.py` checks
+    each result file rather than exit codes (four finite MMDs, the right seed and split, W shared across arms, the
+    training-position file): 200/200 pass, and item 4's 100/100 pass too.
 - **GRAN test.** Exploratory only:
   - 3 seeds and 3,000 training steps;
   - DD filtered to 100–500 nodes, so not comparable to the DD rows above;
   - EM's order comes from PARAS's fitted W, which on ring has no wrap-around.
+- **SIGL graphon on DD** (exploratory, `PROTOCOL_dd_sigl.md`, pushed before the runs). The DD extension again, with
+  PARAS's graphon fit by SIGL instead of MomentNet; 20 seeds, 40 runs, all pass the output check.
+  - SIGL's W fits held-out DD pairs better than MomentNet's and better than a constant one; MomentNet's was worse than
+    constant.
+  - EM vs Fiedler: +0.18 [−0.00, +0.37], 8/20, against +0.30 under MomentNet. The change, −0.11 [−0.42, +0.19],
+    isn't resolved.
+  - SIGL's graphs are worse for both orders (+0.54 Fiedler, +0.43 EM vs MomentNet), so a better W fit didn't give
+    better graphs.
 
 ## Layout
 
@@ -109,9 +120,11 @@ Datasets: five-block, ring, smooth and power law at n 300, plus DD proteins.
     writeup/               midway report, bib, figures, and the appendix of prompts I gave the LLM
     PROTOCOL_final.md      final-report protocol (items 1–5)
     PROTOCOL_h3_more.md    20-seed H3 extension protocol
+    PROTOCOL_dd_sigl.md    DD with a SIGL graphon (exploratory)
     run.sh                 CPU wrapper
     final_run.sh           final-report runs: cpu (items 1–3), gpu (item 4), report
     h3_more_run.sh         20-seed extension: splits, gpu, report
+    dd_sigl_run.sh         SIGL-on-DD runs: fit, gpu, check, report
 
 Large data that isn't tracked lives in `/array/dahlenw/graphon-em/` and is symlinked into the repo at the same paths:
 - the data splits (rebuilt exactly by `final_h3_splits.py`);
@@ -127,6 +140,8 @@ puts graphdiff and `src/` on the path and uses the digress conda env; bare scrip
     ./run.sh tests/test_relabel.py           # a test
     ./final_run.sh cpu | gpu | report        # final-report items 1-4
     ./h3_more_run.sh splits | gpu | report   # 20-seed H3 extension
+    ./dd_sigl_run.sh fit | gpu | check | report   # SIGL graphon on DD
+    python3 src/check_h3_outputs.py item4 | more20 | sigl   # output checks
     python3 src/final_summary.py             # rebuild results/final_summary.md
     python3 src/exploratory_gran.py report   # GRAN test report (needs external/GRAN at fc9c04a)
 

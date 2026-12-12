@@ -7,3 +7,4 @@ results/exploratory_gran/work/
 results/exploratory_gran/gen
 results/exploratory_gran/logs
 results/final_h3_more/splits
+results/dd_sigl/sigl_W/*.lock
